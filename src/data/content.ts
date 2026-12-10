@@ -884,6 +884,62 @@ export const feelings: Feeling[] = [
     ],
   },
   {
+    slug: 'hate-myself',
+    label: 'I hate myself',
+    positive: 'I can be kinder to myself',
+    thought: 'Right now I feel a lot of hatred toward myself. That’s pain turned inward, not the truth about me, and I can treat myself a little more kindly even before I feel it.',
+    group: 'How I see myself',
+    title: 'That voice is cruel. It isn’t the whole truth.',
+    intro: 'Self-hatred is loud and convincing. You don’t have to argue it away. Let’s just turn it down a little.',
+    steps: [
+      {
+        title: 'If you want to hurt yourself, make it safer first.',
+        body: 'Put away anything you might use, go where other people are, or call someone now.',
+        link: HELP,
+        more: [
+          'Move blades, pills or anything else out of reach, or take yourself somewhere else: another room, outside, near other people. Hold ice or splash cold water on your face until the urge eases. If you’ve already hurt yourself and it needs care, get medical help.',
+          'Self-hatred often comes with urges to punish yourself. Those urges rise and fall, usually within minutes to hours. Putting distance between you and the means, and doing something strong and safe instead, helps you ride out the peak.',
+        ],
+      },
+      {
+        title: 'Give the critic a name.',
+        body: 'Say, “There’s the critic again.” It’s a voice in your head, not the final word on you.',
+        from: 'ACT',
+        more: [
+          'Notice the exact words it uses: “You’re pathetic,” “Everyone would be better off.” Give the voice a name, like “the critic” or “the bully.” When it starts, say “there’s the critic,” and notice you’re the one listening, not the voice itself.',
+          'ACT calls this defusion. Self-hatred feels like seeing yourself clearly, but it’s a story your mind tells, often learned from harsh words you heard long ago. Naming it puts a little space between you and it, so it’s easier not to obey.',
+        ],
+      },
+      {
+        title: 'Do one kind thing anyway.',
+        body: 'When you feel you don’t deserve care, give yourself some: a shower, a meal, warm clothes, rest.',
+        from: 'DBT',
+        more: [
+          'Pick one ordinary act of care: eat something warm, take a shower, change into comfortable clothes, sit under a blanket. Do it on purpose, the way you would for someone you love, even if part of you says you don’t deserve it.',
+          'DBT calls this opposite action: when a feeling pushes you toward something that keeps it going, you do the opposite. Self-hatred says neglect and punish. Small acts of care work against it, and the feeling often softens a little after.',
+        ],
+      },
+      {
+        title: 'Write to yourself as a friend would.',
+        body: 'Imagine someone who loves you read your thoughts. What would they write back? Write it down.',
+        from: 'CFT',
+        more: [
+          'Think of someone kind: a friend, a grandparent, a pastor, or Jesus. Write a short letter to yourself in their voice. They know what you’ve done and how you feel. What would they say? Keep it honest and warm, not flattering. Read it back slowly.',
+          'Compassion-focused therapy was built for people whose self-criticism runs deep. Writing in a compassionate voice trains a part of your mind that self-hatred has drowned out. It may feel fake at first. That’s normal, and it gets easier with practice.',
+        ],
+      },
+      {
+        title: 'God keeps count of your tears.',
+        body: 'You may hate yourself right now. He doesn’t look at you that way.',
+        verse: 'Psalm 56:8',
+        more: [
+          'Read the verse slowly. If you want to pray, say plainly how you feel about yourself, then ask God to show you how he sees you.',
+          'David wrote this psalm while hunted and afraid. He pictures God keeping every tear in a bottle and writing each one down, because none of them is wasted or unseen. You don’t have to love yourself first for God to treat you with that kind of care.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'bad-person',
     label: 'I feel like a bad person',
     positive: 'I’m not a bad person',
