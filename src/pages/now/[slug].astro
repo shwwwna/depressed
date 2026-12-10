@@ -27,7 +27,7 @@ const total = feeling.steps.length;
             <p class="step__body">{s.body}</p>
             <More about={s.title}>{s.more.map((m) => <p>{m}</p>)}</More>
             {s.verse && <Verse ref={s.verse} />}
-            {s.link && <p class="step__link"><a class="link" href={s.link.href}>{s.link.label}</a></p>}
+            {s.link && <p class="step__link"><a class="link" href={s.link.href} target={s.link.href.startsWith("http") ? "_blank" : undefined} rel={s.link.href.startsWith("http") ? "noopener noreferrer" : undefined}>{s.link.label}</a></p>}
           </li>
         ))}
       </ol>

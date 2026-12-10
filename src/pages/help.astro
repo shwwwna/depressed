@@ -71,8 +71,8 @@ import { lines, follow } from '../data/content';
               <h3>{f.name}</h3>
               <p>{f.what}</p>
               <ul class="follow-links">
-                {f.youtube && <li><a class="link" href={f.youtube}>YouTube</a></li>}
-                {f.instagram && <li><a class="link" href={f.instagram}>Instagram</a></li>}
+                {f.youtube && <li><a class="link" href={f.youtube} target="_blank" rel="noopener noreferrer">YouTube</a></li>}
+                {f.instagram && <li><a class="link" href={f.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>}
               </ul>
             </div>
           ))}

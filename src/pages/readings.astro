@@ -30,7 +30,7 @@ const text: Record<string, { n: number; text: string }[]> = web;
                 <p>{text[p.ref].map((v) => <><sup>{v.n}</sup>{v.text} </>)}</p>
                 <cite>World English Bible</cite>
               </blockquote>
-              <p><a class="link" href={p.href}>Read the chapter on Catena Bible</a></p>
+              <p><a class="link" href={p.href} target="_blank" rel="noopener noreferrer">Read the chapter on Catena Bible</a></p>
             </article>
           ))}
         </section>

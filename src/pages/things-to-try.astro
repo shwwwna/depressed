@@ -25,33 +25,36 @@ import { anchor } from '../utils/anchor';
           <h2>{g.name}</h2>
           <p>{g.line}</p>
         </div>
+        {g.sections.map((s) => (
+        <h3 class="section-name">{s.name}</h3>
         <ul class="items">
-          {g.items.map((it) => (
+          {s.items.map((it) => (
             <li id={anchor(it.title)}>
-              <h3>{it.title}</h3>
+              <h4>{it.title}</h4>
               {it.from && <a class="from" href="/about/#methods">From {it.from}</a>}
               <p>{it.body}</p>
               <More about={it.title}>{it.more.map((m) => <p>{m}</p>)}</More>
               {it.verse && <Verse ref={it.verse} />}
               {it.links && (
                 <ul class="links">
-                  {it.links.map((l) => <li><a class="link" href={l.href}>{l.label}</a></li>)}
+                  {it.links.map((l) => <li><a class="link" href={l.href} target={l.href.startsWith("http") ? "_blank" : undefined} rel={l.href.startsWith("http") ? "noopener noreferrer" : undefined}>{l.label}</a></li>)}
                 </ul>
               )}
             </li>
           ))}
         </ul>
+        ))}
       </section>
     ))}
 
     <p class="aside list-end">Want one step at a time instead? <a class="link" href="/">Pick how it feels right now</a>.</p>
   </div>
-  <Toc entries={library.map((g) => ({ id: g.slug, label: g.name, items: g.items.map((it) => ({ id: anchor(it.title), label: it.title })) }))} />
+  <Toc entries={library.map((g) => ({ id: g.slug, label: g.name, items: g.sections.flatMap((s) => s.items).map((it) => ({ id: anchor(it.title), label: it.title })) }))} />
   </div>
 </Base>
 
 <script>
-  // Tabs over the three groups; the chosen group is kept in the hash. Without script, all three show in order.
+  // Tabs over the groups; the chosen group is kept in the hash. Without script, all groups show in order.
   // The contents list shows only the open group's items; following a link to an item in another group opens that group.
   const tocEntries = [...document.querySelectorAll<HTMLElement>('.toc [data-entry]')];
   const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role="tab"]')];

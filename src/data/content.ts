@@ -945,7 +945,8 @@ export type Item = { title: string; body: string; more: string[]; verse?: string
 const yt = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 const ytm = (list: string) => `https://music.youtube.com/playlist?list=${list}`;
 const spotify = (id: string) => `https://open.spotify.com/playlist/${id}`;
-export type Group = { slug: string; name: string; tab: string; line: string; items: Item[] };
+export type Section = { name: string; items: Item[] };
+export type Group = { slug: string; name: string; tab: string; line: string; sections: Section[] };
 
 export const library: Group[] = [
   {
@@ -953,184 +954,209 @@ export const library: Group[] = [
     name: 'Almost no energy',
     tab: 'Almost none',
     line: 'Things you can do lying down.',
-    items: [
+    sections: [
       {
-        title: 'Breathe in for four, out for six',
-        body: 'Five slow rounds. The long breath out calms your body.',
-        from: 'DBT',
-        more: [
-          'Lie on your back or side with a hand on your stomach. Breathe in through your nose for four, then out slowly for six. Let your stomach rise rather than your chest. If counting is too much, just make each out-breath a bit longer than the in-breath.',
-          'Slow out-breaths switch on the part of your nervous system that calms you down, and your heart slows a little with each one. DBT uses paced breathing as one of its quickest ways to bring down a strong feeling. It takes no energy, and nobody can tell you’re doing it.',
+        name: 'Breathe',
+        items: [
+          {
+            title: 'Breathe in for four, out for six',
+            body: 'Five slow rounds. The long breath out calms your body.',
+            from: 'DBT',
+            more: [
+              'Lie on your back or side with a hand on your stomach. Breathe in through your nose for four, then out slowly for six. Let your stomach rise rather than your chest. If counting is too much, just make each out-breath a bit longer than the in-breath.',
+              'Slow out-breaths switch on the part of your nervous system that calms you down, and your heart slows a little with each one. DBT uses paced breathing as one of its quickest ways to bring down a strong feeling. It takes no energy, and nobody can tell you’re doing it.',
+            ],
+          },
+          {
+            title: 'Two breaths in, one long breath out',
+            body: 'Breathe in through your nose, take a second short breath in on top, then let it all out slowly through your mouth. In a Stanford study, five minutes of this a day lifted mood more than meditation did.',
+            more: [
+              'Breathe in through your nose until your lungs feel full, then take one more short sip of air on top. Then breathe out slowly and completely through your mouth, for longer than both in-breaths together. Repeat at your own pace for one to five minutes.',
+              'This is called cyclic sighing, and it copies the sigh your body does on its own when it needs to settle. The double breath in fills the lungs fully, and the long breath out slows your heart. In the Stanford study, people who did it for five minutes a day for a month had a bigger lift in mood than people who meditated.',
+            ],
+          },
+          {
+            title: 'Take a three-minute breathing space',
+            body: 'One minute noticing what you’re thinking and feeling. One minute following your breath. One minute feeling your whole body, lying here.',
+            from: 'MBCT',
+            more: [
+              'Lie still. In the first minute, ask “What’s going on in me right now?” and notice thoughts, feelings and sensations without changing them. In the second, focus only on your breath, low in your belly. In the third, widen your attention to your whole body lying here, and the sounds around you.',
+              'This short practice comes from MBCT, which was designed to help people who have been depressed stay well. It works like an hourglass: wide, narrow, wide. It helps you notice what’s happening before it pulls you under, and it’s short enough for the worst days.',
+            ],
+          },
         ],
       },
       {
-        title: 'Pray without words',
-        body: 'Just sigh, or say “help.” You don’t have to know what to ask for.',
-        verse: 'Romans 8:26',
-        more: [
-          'Lie still and let a sigh out. Or say one word: “help,” “please,” “Jesus.” If even that is too much, just turn your attention toward God for a moment, the way you’d glance at someone in the room. That counts.',
-          'Romans 8:26 says that when we don’t know what to pray, the Spirit prays for us “with groanings too deep for words.” Your sighs and silences aren’t failed prayers. Paul says God himself carries them.',
+        name: 'Calm your body',
+        items: [
+          {
+            title: 'Soften your face and open your hands',
+            body: 'Let your jaw go loose, the corners of your mouth lift a little, palms turned up. Your body stops bracing, and your mind often follows.',
+            from: 'DBT',
+            more: [
+              'Let your forehead go smooth, unclench your jaw, let your tongue rest. Let the corners of your mouth lift very slightly, softer rather than smiling. Then rest your hands palms up, fingers relaxed. Stay like this for a minute and breathe slowly.',
+              'DBT calls these half-smiling and willing hands. Your body and mind influence each other: a clenched jaw and fists tell your brain you’re under threat, and a soft face and open hands tell it you’re not. It’s a way to start accepting a hard moment with your body before your mind is ready.',
+            ],
+          },
+          {
+            title: 'Tense and let go',
+            body: 'Squeeze your fists for five seconds, then let go. Work through your arms, shoulders, face, stomach and legs. A body that has just let go of tension finds it hard to stay wound up.',
+            more: [
+              'Tense each area firmly but not painfully for five seconds, then let it go all at once and rest for ten. Go in order: fists, arms, shoulders, face, stomach, legs, feet. Breathe out as you let go. Skip any area that’s injured or sore.',
+              'This is progressive muscle relaxation. Low mood and anxiety both make muscles tighten without you noticing. Tensing first makes the release easier to feel, and over time you learn to spot tension and drop it on purpose.',
+            ],
+          },
+          {
+            title: 'Stretch without getting up',
+            body: 'A slow, guided 12 minutes on the floor or your bed. Stop whenever you like.',
+            links: [{ href: yt('BiWDsfZ3zbo'), label: 'Wind Down Yoga, 12 min (YouTube)' }],
+            more: [
+              'Lay a blanket on the floor, or stay in bed. Follow the video at your own pace, and skip anything that hurts or feels like too much. Breathe slowly through each stretch. If twelve minutes is too long, do the first three and stop.',
+              'Gentle stretching eases tension that builds up when you’re low or anxious, and slow movement with slow breathing calms the body. Yoga is among the kinds of exercise with good evidence for easing depression, and even gentle forms seem to help.',
+            ],
+          },
+          {
+            title: 'Put a hand on your heart',
+            body: 'Feel its warmth and let your breathing slow to a gentle rhythm. Then talk to yourself in the warm voice you’d use with someone you love: “This is hard. It makes sense that I feel this way.”',
+            from: 'CFT',
+            more: [
+              'Rest one or both hands on your chest and feel the warmth and gentle pressure. Let your breathing slow until it’s a little deeper and calmer. Then speak to yourself warmly, in your head or out loud. You can add: “I’m here. I’m not going anywhere.”',
+              'Compassion-focused therapy teaches that we all have a soothing system, the one that calms a child held by a loving parent. Warm touch, slow breathing and a kind voice can switch it on, even when the kindness comes from yourself. Depression often comes with harsh self-criticism, and this answers it directly.',
+            ],
+          },
+          {
+            title: 'Comfort your five senses',
+            body: 'A soft blanket, a warm drink, a smell you like, a familiar song, something gentle to look at. Pick one or two. Comforting yourself is a skill, not a weakness.',
+            from: 'DBT',
+            more: [
+              'Go through one sense at a time and choose something kind for it. Touch: a blanket, a warm bath, a pet. Taste: a warm drink, a favourite snack. Smell: soap, coffee, fresh air. Sound: a familiar song, rain. Sight: a photo, a candle flame, the sky.',
+              'DBT calls this self-soothing with the senses. It’s a way of getting through a painful moment without making it worse. Your senses connect straight to your body’s calming system, often faster than thoughts can.',
+            ],
+          },
+          {
+            title: 'Do a slow body scan',
+            body: 'Move your attention from your toes up to your head, a little at a time. Notice each part without trying to change it. If your mind wanders, that’s normal. Just come back.',
+            from: 'MBCT',
+            more: [
+              'Lie on your back with your arms by your sides. Start with the toes of one foot and notice whatever is there: warmth, pressure, tingling, or nothing at all. Move slowly up that leg, then the other, then your stomach, chest, arms, neck and face. Falling asleep is fine.',
+              'The body scan is one of the core MBCT practices. Depression keeps your attention stuck in thinking, especially going over problems. Moving attention through the body, without trying to change anything, trains you to step out of thinking mode and into simply noticing.',
+            ],
+          },
         ],
       },
       {
-        title: 'Let yourself rest',
-        body: 'Rest isn’t laziness. Jesus told tired people to come away and rest.',
-        verse: 'Mark 6:31',
-        more: [
-          'Choose to rest on purpose, instead of lying there feeling guilty. Give it a time, maybe thirty minutes. Get comfortable, close your eyes or look out of a window, and tell yourself: “I’m allowed to rest now.” When the guilt comes back, say it again.',
-          'Depression often brings deep tiredness and guilt about the tiredness, and the guilt makes rest less restful. In Mark 6, Jesus sees his friends worn out, with no time even to eat, and tells them to come away and rest. Rest is something he gives, not something you earn.',
+        name: 'Settle your mind',
+        items: [
+          {
+            title: 'Name five things you can see',
+            body: 'It pulls your mind back into the room.',
+            more: [
+              'Look around slowly and name five things, adding a detail to each: a colour, a shape, a texture. If you have the energy, carry on with four things you can hear, three you can feel, two you can smell and one you can taste. Say them out loud or in your head.',
+              'This is called grounding. Going through your senses one at a time pulls your attention away from heavy thoughts and back into the room. It works because it’s hard to look closely at something and spiral at the same time.',
+            ],
+          },
+          {
+            title: 'Drop anchor',
+            body: 'Notice what’s going on inside you, the thoughts and the heavy feelings. Then press your feet or back into the bed and notice that too. Then notice the room: what you can see and hear. You’re not making the storm go away, just holding steady in it.',
+            from: 'ACT',
+            more: [
+              'Go through the three parts, then repeat them a few times. Acknowledge: “There’s sadness here. There’s the thought that it’ll never get better.” Connect with your body: press down, stretch your fingers, breathe. Engage with the room: five things you can see, three you can hear, and what you’re doing right now.',
+              'This exercise from ACT is called dropping anchor. An anchor doesn’t stop a storm; it holds a boat steady until the storm passes. You don’t have to get rid of painful thoughts and feelings to stay grounded, and acknowledging them, rather than fighting them, often makes them easier to hold.',
+            ],
+          },
+          {
+            title: 'Say “I’m having the thought that…”',
+            body: 'Put it in front of a harsh thought: “I’m having the thought that I’m useless.” It puts a little space between you and the thought. Or picture each thought on a leaf, floating past on a stream.',
+            from: 'ACT',
+            more: [
+              'Notice a harsh thought and say it plainly: “I’m useless.” Then say: “I’m having the thought that I’m useless.” Then: “I notice I’m having the thought that I’m useless.” For the leaves, picture a gentle stream, place each thought on a leaf as it comes, and watch it float away.',
+              'ACT calls this defusion. When you’re tangled up in a thought, it feels like the truth. When you step back, you can see it’s words in your mind. The thought may keep coming, but it has less power to push you around.',
+            ],
+          },
+          {
+            title: 'Let the feeling rise and fall',
+            body: 'Name it: sad, scared, empty. Don’t push it away or feed it. Watch it like a wave. Feelings peak and pass more quickly when we stop fighting them.',
+            from: 'DBT',
+            more: [
+              'Name the feeling in one word and notice where it sits in your body. Then watch it, as if it were a wave: it builds, peaks and passes. Don’t push it down, and don’t feed it with more thoughts about it. If it rises again, watch the next wave the same way.',
+              'DBT calls this mindfulness of current emotion. Most strong feelings rise and fall within minutes if we don’t keep restarting them, and pushing them away or going over why we feel them keeps them going. Watching them teaches you that you can feel a lot and still get through it.',
+            ],
+          },
         ],
       },
       {
-        title: 'Listen to slow, calm music',
-        body: 'Slow music without words helps your breathing and heart rate settle. Weightless by Marconi Union was written with sound therapists for exactly this.',
-        links: [
-          { href: spotify('37i9dQZF1DX4sWSpwq3LiO'), label: 'Peaceful Piano on Spotify' },
-          { href: ytm('RDCLAK5uy_lbcexX19-ShfMgzXpxayVFh_9l4Dml-kg'), label: 'Mellow Solo Piano on YouTube Music' },
-          { href: yt('UfcAVejslrU'), label: 'Weightless on YouTube' },
-        ],
-        more: [
-          'Put on headphones or play it quietly, lie back and close your eyes. Try following one instrument through the piece. If the music starts making you sadder, switch it off or pick something else. There’s no right length; stop when you’ve had enough.',
-          'Slow music can help your breathing and heart rate slow down to match it. Weightless was made to do exactly that, and its tempo eases down as it plays. Music without lyrics gives your mind somewhere to rest without giving it words to chew on.',
-        ],
-      },
-      {
-        title: 'Watch the ocean for a while',
-        body: 'Slow footage of a coral reef, with no talking and no music. In a University of Exeter study, watching an undersea reef on an ordinary screen eased boredom and low mood.',
-        links: [
-          { href: yt('nMAzchVWTis'), label: 'The Coral Reef, BBC Earth (YouTube)' },
-          { href: yt('2QPbriKs_sI'), label: 'Planet Earth II islands, no narration, BBC (YouTube)' },
-        ],
-        more: [
-          'Watch it full screen with the sound low, lying down if you like. Don’t try to learn anything. Follow one fish, or watch the light moving on the water. Stay for as long as it feels good, even if that’s only a few minutes. If you’d like something other than the sea, the Planet Earth II footage is just as quiet.',
-          'Nature calms people even through a screen. In the Exeter study, people who were feeling bored and low watched an undersea reef and felt better afterwards. In another trial, people who watched a one-minute nature clip every day for a week brooded less and felt happier. It’s a way to get some of what nature gives when you can’t get outside.',
-        ],
-      },
-      {
-        title: 'Look at something vast',
-        body: 'Watch the Earth turning below the space station. Feeling small next to something huge is called awe, and in studies even a few minutes of it lifted mood and quieted going over things.',
-        verse: 'Psalm 8:3-4',
-        links: [
-          { href: yt('fO9e9jnhYK8'), label: 'Earth from space, live (Sen, YouTube)' },
-          { href: yt('q10jgdT4CP0'), label: '60 views of Earth from space (Sen, YouTube)' },
-        ],
-        more: [
-          'Watch full screen, with the room dim if you can. Look for city lights at night, storms from above, the thin blue line of the atmosphere. You don’t need to think anything about it. Just let it be big.',
-          'Awe is the feeling of meeting something larger than yourself. Researchers find it shrinks the sense of self, which turns down the inner voice that goes over and over your problems. Psalm 8 describes the same thing: looking up at the heavens, and being amazed that God is mindful of us at all.',
-        ],
-      },
-      {
-        title: 'Name five things you can see',
-        body: 'It pulls your mind back into the room.',
-        more: [
-          'Look around slowly and name five things, adding a detail to each: a colour, a shape, a texture. If you have the energy, carry on with four things you can hear, three you can feel, two you can smell and one you can taste. Say them out loud or in your head.',
-          'This is called grounding. Going through your senses one at a time pulls your attention away from heavy thoughts and back into the room. It works because it’s hard to look closely at something and spiral at the same time.',
+        name: 'Watch and listen',
+        items: [
+          {
+            title: 'Listen to slow, calm music',
+            body: 'Slow music without words helps your breathing and heart rate settle. Weightless by Marconi Union was written with sound therapists for exactly this.',
+            links: [
+              { href: spotify('37i9dQZF1DX4sWSpwq3LiO'), label: 'Peaceful Piano on Spotify' },
+              { href: ytm('RDCLAK5uy_lbcexX19-ShfMgzXpxayVFh_9l4Dml-kg'), label: 'Mellow Solo Piano on YouTube Music' },
+              { href: yt('UfcAVejslrU'), label: 'Weightless on YouTube' },
+            ],
+            more: [
+              'Put on headphones or play it quietly, lie back and close your eyes. Try following one instrument through the piece. If the music starts making you sadder, switch it off or pick something else. There’s no right length; stop when you’ve had enough.',
+              'Slow music can help your breathing and heart rate slow down to match it. Weightless was made to do exactly that, and its tempo eases down as it plays. Music without lyrics gives your mind somewhere to rest without giving it words to chew on.',
+            ],
+          },
+          {
+            title: 'Watch the ocean for a while',
+            body: 'Slow footage of a coral reef, with no talking and no music. In a University of Exeter study, watching an undersea reef on an ordinary screen eased boredom and low mood.',
+            links: [
+              { href: yt('nMAzchVWTis'), label: 'The Coral Reef, BBC Earth (YouTube)' },
+              { href: yt('2QPbriKs_sI'), label: 'Planet Earth II islands, no narration, BBC (YouTube)' },
+            ],
+            more: [
+              'Watch it full screen with the sound low, lying down if you like. Don’t try to learn anything. Follow one fish, or watch the light moving on the water. Stay for as long as it feels good, even if that’s only a few minutes. If you’d like something other than the sea, the Planet Earth II footage is just as quiet.',
+              'Nature calms people even through a screen. In the Exeter study, people who were feeling bored and low watched an undersea reef and felt better afterwards. In another trial, people who watched a one-minute nature clip every day for a week brooded less and felt happier. It’s a way to get some of what nature gives when you can’t get outside.',
+            ],
+          },
+          {
+            title: 'Look at something vast',
+            body: 'Watch the Earth turning below the space station. Feeling small next to something huge is called awe, and in studies even a few minutes of it lifted mood and quieted going over things.',
+            verse: 'Psalm 8:3-4',
+            links: [
+              { href: yt('fO9e9jnhYK8'), label: 'Earth from space, live (Sen, YouTube)' },
+              { href: yt('q10jgdT4CP0'), label: '60 views of Earth from space (Sen, YouTube)' },
+            ],
+            more: [
+              'Watch full screen, with the room dim if you can. Look for city lights at night, storms from above, the thin blue line of the atmosphere. You don’t need to think anything about it. Just let it be big.',
+              'Awe is the feeling of meeting something larger than yourself. Researchers find it shrinks the sense of self, which turns down the inner voice that goes over and over your problems. Psalm 8 describes the same thing: looking up at the heavens, and being amazed that God is mindful of us at all.',
+            ],
+          },
         ],
       },
       {
-        title: 'Soften your face and open your hands',
-        body: 'Let your jaw go loose, the corners of your mouth lift a little, palms turned up. Your body stops bracing, and your mind often follows.',
-        from: 'DBT',
-        more: [
-          'Let your forehead go smooth, unclench your jaw, let your tongue rest. Let the corners of your mouth lift very slightly, softer rather than smiling. Then rest your hands palms up, fingers relaxed. Stay like this for a minute and breathe slowly.',
-          'DBT calls these half-smiling and willing hands. Your body and mind influence each other: a clenched jaw and fists tell your brain you’re under threat, and a soft face and open hands tell it you’re not. It’s a way to start accepting a hard moment with your body before your mind is ready.',
-        ],
-      },
-      {
-        title: 'Cry if you need to',
-        body: 'Tears aren’t weakness. Jesus wept, and God keeps count of yours.',
-        verse: 'Psalm 56:8',
-        more: [
-          'Let it come without fighting it. Find somewhere private if you can, keep tissues close, and let it run its course. Afterwards, drink some water and wash your face. If you feel you need to cry but can’t, a sad film or song sometimes helps it come.',
-          'Crying is one of the ways your body releases strong feeling, and many people feel calmer afterwards. Jesus wept at his friend’s tomb, even knowing what he was about to do. Psalm 56:8 says God keeps your tears in his bottle. None of them are wasted.',
-        ],
-      },
-      {
-        title: 'Two breaths in, one long breath out',
-        body: 'Breathe in through your nose, take a second short breath in on top, then let it all out slowly through your mouth. In a Stanford study, five minutes of this a day lifted mood more than meditation did.',
-        more: [
-          'Breathe in through your nose until your lungs feel full, then take one more short sip of air on top. Then breathe out slowly and completely through your mouth, for longer than both in-breaths together. Repeat at your own pace for one to five minutes.',
-          'This is called cyclic sighing, and it copies the sigh your body does on its own when it needs to settle. The double breath in fills the lungs fully, and the long breath out slows your heart. In the Stanford study, people who did it for five minutes a day for a month had a bigger lift in mood than people who meditated.',
-        ],
-      },
-      {
-        title: 'Stretch without getting up',
-        body: 'A slow, guided 12 minutes on the floor or your bed. Stop whenever you like.',
-        links: [{ href: yt('BiWDsfZ3zbo'), label: 'Wind Down Yoga, 12 min (YouTube)' }],
-        more: [
-          'Lay a blanket on the floor, or stay in bed. Follow the video at your own pace, and skip anything that hurts or feels like too much. Breathe slowly through each stretch. If twelve minutes is too long, do the first three and stop.',
-          'Gentle stretching eases tension that builds up when you’re low or anxious, and slow movement with slow breathing calms the body. Yoga is among the kinds of exercise with good evidence for easing depression, and even gentle forms seem to help.',
-        ],
-      },
-      {
-        title: 'Drop anchor',
-        body: 'Notice what’s going on inside you, the thoughts and the heavy feelings. Then press your feet or back into the bed and notice that too. Then notice the room: what you can see and hear. You’re not making the storm go away, just holding steady in it.',
-        from: 'ACT',
-        more: [
-          'Go through the three parts, then repeat them a few times. Acknowledge: “There’s sadness here. There’s the thought that it’ll never get better.” Connect with your body: press down, stretch your fingers, breathe. Engage with the room: five things you can see, three you can hear, and what you’re doing right now.',
-          'This exercise from ACT is called dropping anchor. An anchor doesn’t stop a storm; it holds a boat steady until the storm passes. You don’t have to get rid of painful thoughts and feelings to stay grounded, and acknowledging them, rather than fighting them, often makes them easier to hold.',
-        ],
-      },
-      {
-        title: 'Say “I’m having the thought that…”',
-        body: 'Put it in front of a harsh thought: “I’m having the thought that I’m useless.” It puts a little space between you and the thought. Or picture each thought on a leaf, floating past on a stream.',
-        from: 'ACT',
-        more: [
-          'Notice a harsh thought and say it plainly: “I’m useless.” Then say: “I’m having the thought that I’m useless.” Then: “I notice I’m having the thought that I’m useless.” For the leaves, picture a gentle stream, place each thought on a leaf as it comes, and watch it float away.',
-          'ACT calls this defusion. When you’re tangled up in a thought, it feels like the truth. When you step back, you can see it’s words in your mind. The thought may keep coming, but it has less power to push you around.',
-        ],
-      },
-      {
-        title: 'Take a three-minute breathing space',
-        body: 'One minute noticing what you’re thinking and feeling. One minute following your breath. One minute feeling your whole body, lying here.',
-        from: 'MBCT',
-        more: [
-          'Lie still. In the first minute, ask “What’s going on in me right now?” and notice thoughts, feelings and sensations without changing them. In the second, focus only on your breath, low in your belly. In the third, widen your attention to your whole body lying here, and the sounds around you.',
-          'This short practice comes from MBCT, which was designed to help people who have been depressed stay well. It works like an hourglass: wide, narrow, wide. It helps you notice what’s happening before it pulls you under, and it’s short enough for the worst days.',
-        ],
-      },
-      {
-        title: 'Do a slow body scan',
-        body: 'Move your attention from your toes up to your head, a little at a time. Notice each part without trying to change it. If your mind wanders, that’s normal. Just come back.',
-        from: 'MBCT',
-        more: [
-          'Lie on your back with your arms by your sides. Start with the toes of one foot and notice whatever is there: warmth, pressure, tingling, or nothing at all. Move slowly up that leg, then the other, then your stomach, chest, arms, neck and face. Falling asleep is fine.',
-          'The body scan is one of the core MBCT practices. Depression keeps your attention stuck in thinking, especially going over problems. Moving attention through the body, without trying to change anything, trains you to step out of thinking mode and into simply noticing.',
-        ],
-      },
-      {
-        title: 'Put a hand on your heart',
-        body: 'Feel its warmth and let your breathing slow to a gentle rhythm. Then talk to yourself in the warm voice you’d use with someone you love: “This is hard. It makes sense that I feel this way.”',
-        from: 'CFT',
-        more: [
-          'Rest one or both hands on your chest and feel the warmth and gentle pressure. Let your breathing slow until it’s a little deeper and calmer. Then speak to yourself warmly, in your head or out loud. You can add: “I’m here. I’m not going anywhere.”',
-          'Compassion-focused therapy teaches that we all have a soothing system, the one that calms a child held by a loving parent. Warm touch, slow breathing and a kind voice can switch it on, even when the kindness comes from yourself. Depression often comes with harsh self-criticism, and this answers it directly.',
-        ],
-      },
-      {
-        title: 'Tense and let go',
-        body: 'Squeeze your fists for five seconds, then let go. Work through your arms, shoulders, face, stomach and legs. A body that has just let go of tension finds it hard to stay wound up.',
-        more: [
-          'Tense each area firmly but not painfully for five seconds, then let it go all at once and rest for ten. Go in order: fists, arms, shoulders, face, stomach, legs, feet. Breathe out as you let go. Skip any area that’s injured or sore.',
-          'This is progressive muscle relaxation. Low mood and anxiety both make muscles tighten without you noticing. Tensing first makes the release easier to feel, and over time you learn to spot tension and drop it on purpose.',
-        ],
-      },
-      {
-        title: 'Comfort your five senses',
-        body: 'A soft blanket, a warm drink, a smell you like, a familiar song, something gentle to look at. Pick one or two. Comforting yourself is a skill, not a weakness.',
-        from: 'DBT',
-        more: [
-          'Go through one sense at a time and choose something kind for it. Touch: a blanket, a warm bath, a pet. Taste: a warm drink, a favourite snack. Smell: soap, coffee, fresh air. Sound: a familiar song, rain. Sight: a photo, a candle flame, the sky.',
-          'DBT calls this self-soothing with the senses. It’s a way of getting through a painful moment without making it worse. Your senses connect straight to your body’s calming system, often faster than thoughts can.',
-        ],
-      },
-      {
-        title: 'Let the feeling rise and fall',
-        body: 'Name it: sad, scared, empty. Don’t push it away or feed it. Watch it like a wave. Feelings peak and pass more quickly when we stop fighting them.',
-        from: 'DBT',
-        more: [
-          'Name the feeling in one word and notice where it sits in your body. Then watch it, as if it were a wave: it builds, peaks and passes. Don’t push it down, and don’t feed it with more thoughts about it. If it rises again, watch the next wave the same way.',
-          'DBT calls this mindfulness of current emotion. Most strong feelings rise and fall within minutes if we don’t keep restarting them, and pushing them away or going over why we feel them keeps them going. Watching them teaches you that you can feel a lot and still get through it.',
+        name: 'Pray and rest',
+        items: [
+          {
+            title: 'Pray without words',
+            body: 'Just sigh, or say “help.” You don’t have to know what to ask for.',
+            verse: 'Romans 8:26',
+            more: [
+              'Lie still and let a sigh out. Or say one word: “help,” “please,” “Jesus.” If even that is too much, just turn your attention toward God for a moment, the way you’d glance at someone in the room. That counts.',
+              'Romans 8:26 says that when we don’t know what to pray, the Spirit prays for us “with groanings too deep for words.” Your sighs and silences aren’t failed prayers. Paul says God himself carries them.',
+            ],
+          },
+          {
+            title: 'Let yourself rest',
+            body: 'Rest isn’t laziness. Jesus told tired people to come away and rest.',
+            verse: 'Mark 6:31',
+            more: [
+              'Choose to rest on purpose, instead of lying there feeling guilty. Give it a time, maybe thirty minutes. Get comfortable, close your eyes or look out of a window, and tell yourself: “I’m allowed to rest now.” When the guilt comes back, say it again.',
+              'Depression often brings deep tiredness and guilt about the tiredness, and the guilt makes rest less restful. In Mark 6, Jesus sees his friends worn out, with no time even to eat, and tells them to come away and rest. Rest is something he gives, not something you earn.',
+            ],
+          },
+          {
+            title: 'Cry if you need to',
+            body: 'Tears aren’t weakness. Jesus wept, and God keeps count of yours.',
+            verse: 'Psalm 56:8',
+            more: [
+              'Let it come without fighting it. Find somewhere private if you can, keep tissues close, and let it run its course. Afterwards, drink some water and wash your face. If you feel you need to cry but can’t, a sad film or song sometimes helps it come.',
+              'Crying is one of the ways your body releases strong feeling, and many people feel calmer afterwards. Jesus wept at his friend’s tomb, even knowing what he was about to do. Psalm 56:8 says God keeps your tears in his bottle. None of them are wasted.',
+            ],
+          },
         ],
       },
     ],
@@ -1140,238 +1166,244 @@ export const library: Group[] = [
     name: 'A little energy',
     tab: 'A little',
     line: 'Five minutes, maybe ten.',
-    items: [
+    sections: [
       {
-        title: 'Drink a glass of water',
-        body: 'Then eat something simple: bread, fruit, crackers. Anything counts.',
-        more: [
-          'Fill a glass and drink it slowly. Then find something that needs no cooking: bread, a banana, an apple, crackers, yoghurt, leftover rice. Sit down to eat it if you can. Set a reminder to eat again in a few hours.',
-          'Depression often wrecks appetite and routine, and an empty stomach or mild dehydration makes tiredness, irritability and low mood worse. Eating and drinking won’t fix depression, but they take away one thing that makes it heavier.',
+        name: 'Look after your body',
+        items: [
+          {
+            title: 'Drink a glass of water',
+            body: 'Then eat something simple: bread, fruit, crackers. Anything counts.',
+            more: [
+              'Fill a glass and drink it slowly. Then find something that needs no cooking: bread, a banana, an apple, crackers, yoghurt, leftover rice. Sit down to eat it if you can. Set a reminder to eat again in a few hours.',
+              'Depression often wrecks appetite and routine, and an empty stomach or mild dehydration makes tiredness, irritability and low mood worse. Eating and drinking won’t fix depression, but they take away one thing that makes it heavier.',
+            ],
+          },
+          {
+            title: 'Wash your face or shower',
+            body: 'Cold water on your face for ten seconds can lift you a little.',
+            more: [
+              'If a shower feels like too much, start with your face: cold water for ten seconds. If you can manage a shower, keep it short and warm, and finish with a few seconds of cool water if you like. Put on clean clothes afterwards, even if they’re pyjamas.',
+              'Washing is often one of the first things depression takes away, and getting it back, even partly, tends to lift how you feel about yourself. Cold water wakes the body up, and a warm shower eases tension and helps you feel more like yourself.',
+            ],
+          },
+          {
+            title: 'Open a window or step outside',
+            body: 'Light and fresh air, even for a minute.',
+            more: [
+              'Open a window wide and stand next to it for a minute, breathing slowly. Or step outside the door, onto a balcony or into a garden. Look at the sky, and at something far away. If it’s sunny, let it fall on your face.',
+              'Daylight helps set your body clock, which shapes sleep, energy and mood. Outdoor light is far brighter than indoor light, even on dull days. Fresh air and a change of view also break up the sameness of a day indoors.',
+            ],
+          },
+          {
+            title: 'Do yoga made for low days',
+            body: 'Gentle and guided. Yoga is one of the kinds of exercise with the best evidence for easing depression.',
+            links: [
+              { href: yt('Sxddnugwu-8'), label: 'Yoga for Depression, 16 min (YouTube)' },
+              { href: yt('56qmbIzE3qo'), label: 'Mental Health Break, 10 min (YouTube)' },
+            ],
+            more: [
+              'Lay out a mat or a towel and follow along. Go at your own pace, skip anything that hurts, and stop when you need to. If sixteen minutes feels long, start with the ten-minute one. Notice how your body feels afterwards.',
+              'In a large review of over 200 trials, yoga was one of the forms of exercise most clearly linked to easing depression. It combines movement, stretching and slow breathing, which together calm the body and lift your energy a little.',
+            ],
+          },
+          {
+            title: 'Walk around your living room',
+            body: 'March in place along with a video. No going outside, nothing to buy.',
+            links: [{ href: yt('k_SoCdUlBvM'), label: 'Beginner 1 Mile Walk, 15 min (YouTube)' }],
+            more: [
+              'Clear a little space, put the video on and follow along. Slow down or skip moves when you need to. Fifteen minutes is the goal, but five still counts. Drink some water afterwards.',
+              'Walking is one of the forms of exercise with the strongest evidence for easing depression, and it doesn’t have to happen outside. Walking indoors removes the hardest parts: getting ready to go out, deciding where to go, and being seen.',
+            ],
+          },
         ],
       },
       {
-        title: 'Wash your face or shower',
-        body: 'Cold water on your face for ten seconds can lift you a little.',
-        more: [
-          'If a shower feels like too much, start with your face: cold water for ten seconds. If you can manage a shower, keep it short and warm, and finish with a few seconds of cool water if you like. Put on clean clothes afterwards, even if they’re pyjamas.',
-          'Washing is often one of the first things depression takes away, and getting it back, even partly, tends to lift how you feel about yourself. Cold water wakes the body up, and a warm shower eases tension and helps you feel more like yourself.',
+        name: 'Get through a hard moment',
+        items: [
+          {
+            title: 'Cool a spike down fast',
+            body: 'When a feeling is overwhelming, hold your breath and put your face in cold water, or press something cold to your eyes and cheeks, for thirty seconds. It slows your heart quickly. Skip this if you have a heart condition.',
+            from: 'DBT',
+            more: [
+              'Fill a bowl with cold water, take a breath, and hold your face in for up to thirty seconds. Or lie back with a cold pack or a bag of ice wrapped in a cloth over your eyes and cheeks. Lean forward if you can. Skip this if you have a heart condition, a slow heart rate or an eating disorder.',
+              'Cold water on the face sets off the dive reflex, which slows your heart and calms your body quickly. It’s the first of DBT’s TIPP skills, meant for when a feeling is so strong you can’t think. It buys a few minutes of calm, enough to choose what to do next.',
+            ],
+          },
+          {
+            title: 'STOP before you react',
+            body: 'Stop. Take a step back and breathe. Observe what’s happening, inside you and around you. Proceed with what will help, not what the feeling wants.',
+            from: 'DBT',
+            more: [
+              'Stop: freeze for a moment and don’t act. Take a step back, even literally, and breathe once or twice. Observe: what are you feeling, thinking and wanting to do, and what’s happening around you? Then proceed by asking what will help, and doing that.',
+              'STOP is a DBT skill for moments when a strong feeling pushes you toward something you might regret, like sending an angry message or giving up on something. A few seconds’ pause is often enough to choose a better response.',
+            ],
+          },
+          {
+            title: 'Make the moment a little better',
+            body: 'DBT counts prayer as one of its skills for getting through a hard moment, alongside picturing a calm place, finding any meaning in it, relaxing your body, doing one thing at a time, taking a short break and encouraging yourself.',
+            verse: 'Philippians 4:6-7',
+            from: 'DBT',
+            more: [
+              'Pick one or two. Picture a calm, safe place in detail. Ask whether anything good or meaningful could come from this. Pray, handing the moment to God. Relax your shoulders and jaw. Give all your attention to one small task. Take a short break, even five minutes. Tell yourself, “I can get through this.”',
+              'In DBT these are called IMPROVE skills, ways to get through a moment you can’t change right now without making it worse. Philippians 4:6–7 frames prayer the same way: bring everything to God, and his peace will guard your heart, even while the situation stays the same.',
+            ],
+          },
+          {
+            title: 'Distract yourself on purpose',
+            body: 'Distraction isn’t running away when it gets you through a wave. Do something absorbing, help someone, watch something funny, count every blue thing in the room. Come back to the problem when you’re steadier.',
+            from: 'DBT',
+            more: [
+              'Choose something that takes your full attention: a puzzle, a game, a funny video, a phone call, cleaning, helping someone. Give it a set time, like thirty minutes. When the time is up, check in. If the feeling has dropped, come back to the problem. If it hasn’t, give it a little longer.',
+              'DBT teaches distraction as a skill for getting through a crisis. It’s different from avoidance because it’s on purpose and time-limited. At the peak of a feeling it’s very hard to think clearly, and distraction lets the wave pass so you can deal with things from steadier ground.',
+            ],
+          },
+          {
+            title: 'Text one person',
+            body: '“Having a hard day” is enough. You don’t need to explain.',
+            verse: 'Ecclesiastes 4:10',
+            more: [
+              'Choose someone safe. Copy the message or write your own, and send it before you overthink it. You can add what you need: “Can you call later?” or “Just distract me with something.” If you don’t hear back, try someone else.',
+              'Ecclesiastes 4 warns about falling with no one there to help you up. Depression pulls you away from people just when you need them most. A short text is the smallest step back toward them, and it gives them a way to help.',
+            ],
+          },
         ],
       },
       {
-        title: 'Open a window or step outside',
-        body: 'Light and fresh air, even for a minute.',
-        more: [
-          'Open a window wide and stand next to it for a minute, breathing slowly. Or step outside the door, onto a balcony or into a garden. Look at the sky, and at something far away. If it’s sunny, let it fall on your face.',
-          'Daylight helps set your body clock, which shapes sleep, energy and mood. Outdoor light is far brighter than indoor light, even on dull days. Fresh air and a change of view also break up the sameness of a day indoors.',
+        name: 'Untangle your thoughts',
+        items: [
+          {
+            title: 'Write your thoughts down',
+            body: 'As a messy list. Getting them out of your head makes room.',
+            more: [
+              'Grab paper or your phone and write without stopping for five minutes. Spelling and sense don’t matter. When you’re done, you can tear it up, keep it, or circle one thing worth acting on.',
+              'Writing thoughts and feelings down, often called expressive writing, has been studied for decades, and many people find it eases stress. Once thoughts are on paper, your mind doesn’t have to keep holding them, and they’re easier to look at from the outside.',
+            ],
+          },
+          {
+            title: 'Check one harsh thought',
+            body: 'Write it down. Under it, write what shows it’s true and what shows it isn’t. Then write a fairer way to say it.',
+            from: 'CBT',
+            more: [
+              'Pick the thought that hurts most, like “I’m a failure.” Rate how much you believe it, from 0 to 100. Make two columns, evidence for and evidence against, and be as fair as a judge. Then write a balanced thought that fits all the evidence, like “I failed at this, and I’ve done other things well.” Rate the original thought again.',
+              'This is a thought record, one of the main tools in CBT. Depression produces thoughts that feel true but leave out half the facts. Writing the evidence down, instead of arguing in your head, makes the fuller picture easier to see.',
+            ],
+          },
+          {
+            title: 'Name the thinking trap',
+            body: 'Depression and anxiety bend thoughts in familiar ways: expecting the worst, mind-reading, all-or-nothing, “should” rules, calling yourself names. Spot which one a thought fits. Naming it loosens its grip.',
+            from: 'CBT',
+            more: [
+              'When a painful thought shows up, write it down and ask which trap it fits. Expecting the worst: “This will be a disaster.” Mind-reading: “They think I’m stupid.” All-or-nothing: “If it isn’t perfect, it’s a failure.” “Should” rules: “I should be over this by now.” Name-calling: “I’m pathetic.” Write the trap’s name next to it.',
+              'CBT calls these cognitive distortions: predictable ways depression and anxiety bend thinking. Naming the pattern puts a little distance between you and the thought. Once you can see it as a trap, it’s easier to look for a fairer view.',
+            ],
+          },
+          {
+            title: 'Give your worries an appointment',
+            body: 'Pick fifteen minutes later today as worry time. When a worry shows up before then, jot it down and tell it, “Not now, later.” When the time comes, many won’t seem urgent anymore.',
+            from: 'CBT',
+            more: [
+              'Choose the same fifteen-minute slot each day, not too close to bedtime. During the day, jot down worries as they come and say “later.” At worry time, go through the list: plan what you can do something about, and let the rest go. When the time is up, stop, even mid-worry.',
+              'This CBT technique is called worry postponement. Stopping worry is hard, but delaying it is easier. Many people find that by the time worry time comes, most of the list feels less urgent. It also shows you that you have more say over worry than it seems.',
+            ],
+          },
+          {
+            title: 'Write to yourself as a kind friend would',
+            body: 'Imagine someone wise and warm who knows everything you’re going through. Write a short letter from them to you. What would they notice? What would they want for you?',
+            from: 'CFT',
+            more: [
+              'Picture someone wise, warm and strong who understands everything you’re going through and never judges. They can be real or imagined. Write a short letter from them to you: let them name what’s hard, what they see in you, and what they hope for you. Read it back slowly.',
+              'Compassion-focused therapy uses this to build a kinder inner voice. People who are hard on themselves often find it easier to imagine kindness coming from someone else first. Writing it down gives you something to come back to when the inner critic gets loud.',
+            ],
+          },
         ],
       },
       {
-        title: 'Text one person',
-        body: '“Having a hard day” is enough. You don’t need to explain.',
-        verse: 'Ecclesiastes 4:10',
-        more: [
-          'Choose someone safe. Copy the message or write your own, and send it before you overthink it. You can add what you need: “Can you call later?” or “Just distract me with something.” If you don’t hear back, try someone else.',
-          'Ecclesiastes 4 warns about falling with no one there to help you up. Depression pulls you away from people just when you need them most. A short text is the smallest step back toward them, and it gives them a way to help.',
+        name: 'Notice the good',
+        items: [
+          {
+            title: 'Do one thing slowly',
+            body: 'Drink a cup of tea or wash your hands with all your attention: the warmth, the smell, the feel. When your mind wanders, bring it back. That’s the whole practice.',
+            from: 'MBCT',
+            more: [
+              'Pick an everyday task: drinking tea, washing your hands, eating a piece of fruit. Do it at half your usual speed. Notice what you can see, smell, feel and taste. When your mind drifts, notice where it went and gently bring it back.',
+              'This is mindful activity, a practice from MBCT. Depression often runs on autopilot, with the mind stuck going over things while the body goes through the motions. Giving full attention to something simple trains your mind to come back to the present.',
+            ],
+          },
+          {
+            title: 'Savour one good moment',
+            body: 'When something is even slightly nice, like sunlight or a good bite of food, stop for thirty seconds and really notice it. Depression skips over good moments. Savouring catches them.',
+            more: [
+              'When something is even a little bit nice, stop and stay with it for thirty seconds. Notice the details, and tell yourself what you like about it. Later, you can tell someone about it or write it down, which helps the moment last.',
+              'Depression makes the brain quick to notice what’s wrong and slow to notice what’s good. Savouring deliberately slows down for the good. Research suggests it can strengthen good feelings and help them last longer.',
+            ],
+          },
+          {
+            title: 'Look back at one good day',
+            body: 'Find a photo from a day that was good. Stay with it: where you were, who was there, what you could hear. Remembering one specific good time can ease stress and low mood.',
+            more: [
+              'Scroll back through your photos and pick one from a day you’d gladly live again. Then remember it in detail: the weather, the food, what someone said, what made you laugh. If a photo brings up grief or makes today feel worse by comparison, put it down and choose another, or try this another day.',
+              'Depression makes good memories feel blurry and far away, and hard ones sharp. In studies, recalling specific happy memories lowered the body’s stress response, and teenagers who were better at it were less likely to become depressed later. A photo is a way in to the detail.',
+            ],
+          },
+          {
+            title: 'Write three good things',
+            body: 'Before bed, write three things that went well today and why. Tiny counts: a warm meal, a kind text. In studies, people who did this for a week still felt better months later.',
+            more: [
+              'Each night, write three things that went well, however small. Next to each one, write why it happened: “The tea was good because I took time to make it.” “She texted because she cares.” Keep going for a week.',
+              'This comes from positive psychology. In a 2005 study, people who did it for one week were happier and less depressed six months later. Depression filters out good things, and writing them down, along with why they happened, trains your attention to notice them again.',
+            ],
+          },
         ],
       },
       {
-        title: 'Write your thoughts down',
-        body: 'As a messy list. Getting them out of your head makes room.',
-        more: [
-          'Grab paper or your phone and write without stopping for five minutes. Spelling and sense don’t matter. When you’re done, you can tear it up, keep it, or circle one thing worth acting on.',
-          'Writing thoughts and feelings down, often called expressive writing, has been studied for decades, and many people find it eases stress. Once thoughts are on paper, your mind doesn’t have to keep holding them, and they’re easier to look at from the outside.',
-        ],
-      },
-      {
-        title: 'Check one harsh thought',
-        body: 'Write it down. Under it, write what shows it’s true and what shows it isn’t. Then write a fairer way to say it.',
-        from: 'CBT',
-        more: [
-          'Pick the thought that hurts most, like “I’m a failure.” Rate how much you believe it, from 0 to 100. Make two columns, evidence for and evidence against, and be as fair as a judge. Then write a balanced thought that fits all the evidence, like “I failed at this, and I’ve done other things well.” Rate the original thought again.',
-          'This is a thought record, one of the main tools in CBT. Depression produces thoughts that feel true but leave out half the facts. Writing the evidence down, instead of arguing in your head, makes the fuller picture easier to see.',
-        ],
-      },
-      {
-        title: 'Read a psalm out loud',
-        body: 'Psalm 42 was written by someone who felt like this too.',
-        verse: 'Psalm 42:11',
-        more: [
-          'Read the whole of Psalm 42 slowly, out loud if you can. Notice where the writer talks to their own soul: “Why are you cast down, O my soul?” Then read Psalm 43, which carries on the same prayer. Pause on any line that sounds like you.',
-          'The psalm was written by someone far from home, mocked, and cut off from worship. They don’t pretend things are fine. They speak honestly to God and then turn to their own soul and point it toward hope. Reading aloud slows you down and lends you words when you don’t have your own.',
-        ],
-      },
-      {
-        title: 'Do yoga made for low days',
-        body: 'Gentle and guided. Yoga is one of the kinds of exercise with the best evidence for easing depression.',
-        links: [
-          { href: yt('Sxddnugwu-8'), label: 'Yoga for Depression, 16 min (YouTube)' },
-          { href: yt('56qmbIzE3qo'), label: 'Mental Health Break, 10 min (YouTube)' },
-        ],
-        more: [
-          'Lay out a mat or a towel and follow along. Go at your own pace, skip anything that hurts, and stop when you need to. If sixteen minutes feels long, start with the ten-minute one. Notice how your body feels afterwards.',
-          'In a large review of over 200 trials, yoga was one of the forms of exercise most clearly linked to easing depression. It combines movement, stretching and slow breathing, which together calm the body and lift your energy a little.',
-        ],
-      },
-      {
-        title: 'Walk around your living room',
-        body: 'March in place along with a video. No going outside, nothing to buy.',
-        links: [{ href: yt('k_SoCdUlBvM'), label: 'Beginner 1 Mile Walk, 15 min (YouTube)' }],
-        more: [
-          'Clear a little space, put the video on and follow along. Slow down or skip moves when you need to. Fifteen minutes is the goal, but five still counts. Drink some water afterwards.',
-          'Walking is one of the forms of exercise with the strongest evidence for easing depression, and it doesn’t have to happen outside. Walking indoors removes the hardest parts: getting ready to go out, deciding where to go, and being seen.',
-        ],
-      },
-      {
-        title: 'Write three good things',
-        body: 'Before bed, write three things that went well today and why. Tiny counts: a warm meal, a kind text. In studies, people who did this for a week still felt better months later.',
-        more: [
-          'Each night, write three things that went well, however small. Next to each one, write why it happened: “The tea was good because I took time to make it.” “She texted because she cares.” Keep going for a week.',
-          'This comes from positive psychology. In a 2005 study, people who did it for one week were happier and less depressed six months later. Depression filters out good things, and writing them down, along with why they happened, trains your attention to notice them again.',
-        ],
-      },
-      {
-        title: 'Let music meet you, then lift you',
-        body: 'Music therapists start with a song that matches your mood, then play slightly brighter ones. Try one song that sounds how you feel, then move to these. If sad songs keep you stuck, skip straight here.',
-        links: [
-          { href: spotify('37i9dQZF1DX3rxVfibe1L0'), label: 'Mood Booster on Spotify' },
-          { href: ytm('RDCLAK5uy_mAN54iG7e4mH1GxlhPRHopQCW5eXg17LI'), label: 'Ultimate Feel-Good on YouTube Music' },
-        ],
-        more: [
-          'Start with one song that sounds the way you feel. Then choose one a little brighter, then a little brighter again. Over about fifteen minutes, let the music carry you up gradually instead of jumping straight to upbeat songs that might feel jarring.',
-          'Music therapists call this the iso principle: start with music that matches your mood, then shift it bit by bit. Jumping straight from sad to cheerful can feel fake and leave you feeling more alone. Matching first, then lifting, brings your mood along with the music.',
-        ],
-      },
-      {
-        title: 'Watch something that makes you laugh',
-        body: 'Put on a comedy you already love: a sitcom, a stand-up set, a funny film. In trials, laughing more often eased depression a little.',
-        more: [
-          'Pick something familiar rather than new. An old favourite takes less effort, and you already know it makes you laugh. One episode is enough. If nothing feels funny today, that’s the depression, not you. Try again another day, or laugh on purpose for a minute, even if it feels silly. Laughing on purpose often turns into real laughing.',
-          'Reviews of laughter trials found that laughing regularly over a few weeks eased depression a little. The biggest effects came from laughing on purpose, as in laughter yoga, more than from jokes, so think of the comedy as an easy way to start laughing.',
-        ],
-      },
-      {
-        title: 'Read a short illustrated guide',
-        body: 'Doing What Matters in Times of Stress is free from the World Health Organization, with short audio exercises to listen along. A few pages a day is enough. In trials, it helped people feel less distressed.',
-        links: [{ href: 'https://www.who.int/publications/i/item/9789240003927', label: 'Doing What Matters (WHO, free download)' }],
-        from: 'ACT',
-        more: [
-          'Download it and read one section a day. Each section is short, with simple drawings, and the audio exercises can be done with your eyes closed. Try them even if they seem too simple. Come back to the ones that help.',
-          'The guide is based on ACT, and the WHO wrote it for people under heavy stress, including people living through war and displacement. It teaches skills like grounding, unhooking from difficult thoughts and acting on your values. In trials of the course built on it, people reported less distress.',
-        ],
-      },
-      {
-        title: 'Watch a short film about depression',
-        body: 'A few minutes, made by the World Health Organization. Seeing depression explained plainly can make it feel less like your fault, and easier to tell someone about.',
-        links: [{ href: yt('XiCrniLQGYc'), label: 'I Had a Black Dog (WHO, YouTube)' }],
-        more: [
-          'Watch it through; it only takes a few minutes. If it rings true, send it to someone you trust with a line like, “This is what it’s been like for me.” That can be easier than explaining it yourself.',
-          'I Had a Black Dog was written and illustrated by Matthew Johnstone, who lived with depression himself, and made with the WHO. It shows depression as an illness, not a weakness. Seeing that can ease shame and make asking for help feel more possible.',
-        ],
-      },
-      {
-        title: 'Name the thinking trap',
-        body: 'Depression and anxiety bend thoughts in familiar ways: expecting the worst, mind-reading, all-or-nothing, “should” rules, calling yourself names. Spot which one a thought fits. Naming it loosens its grip.',
-        from: 'CBT',
-        more: [
-          'When a painful thought shows up, write it down and ask which trap it fits. Expecting the worst: “This will be a disaster.” Mind-reading: “They think I’m stupid.” All-or-nothing: “If it isn’t perfect, it’s a failure.” “Should” rules: “I should be over this by now.” Name-calling: “I’m pathetic.” Write the trap’s name next to it.',
-          'CBT calls these cognitive distortions: predictable ways depression and anxiety bend thinking. Naming the pattern puts a little distance between you and the thought. Once you can see it as a trap, it’s easier to look for a fairer view.',
-        ],
-      },
-      {
-        title: 'Give your worries an appointment',
-        body: 'Pick fifteen minutes later today as worry time. When a worry shows up before then, jot it down and tell it, “Not now, later.” When the time comes, many won’t seem urgent anymore.',
-        from: 'CBT',
-        more: [
-          'Choose the same fifteen-minute slot each day, not too close to bedtime. During the day, jot down worries as they come and say “later.” At worry time, go through the list: plan what you can do something about, and let the rest go. When the time is up, stop, even mid-worry.',
-          'This CBT technique is called worry postponement. Stopping worry is hard, but delaying it is easier. Many people find that by the time worry time comes, most of the list feels less urgent. It also shows you that you have more say over worry than it seems.',
-        ],
-      },
-      {
-        title: 'Cool a spike down fast',
-        body: 'When a feeling is overwhelming, hold your breath and put your face in cold water, or press something cold to your eyes and cheeks, for thirty seconds. It slows your heart quickly. Skip this if you have a heart condition.',
-        from: 'DBT',
-        more: [
-          'Fill a bowl with cold water, take a breath, and hold your face in for up to thirty seconds. Or lie back with a cold pack or a bag of ice wrapped in a cloth over your eyes and cheeks. Lean forward if you can. Skip this if you have a heart condition, a slow heart rate or an eating disorder.',
-          'Cold water on the face sets off the dive reflex, which slows your heart and calms your body quickly. It’s the first of DBT’s TIPP skills, meant for when a feeling is so strong you can’t think. It buys a few minutes of calm, enough to choose what to do next.',
-        ],
-      },
-      {
-        title: 'STOP before you react',
-        body: 'Stop. Take a step back and breathe. Observe what’s happening, inside you and around you. Proceed with what will help, not what the feeling wants.',
-        from: 'DBT',
-        more: [
-          'Stop: freeze for a moment and don’t act. Take a step back, even literally, and breathe once or twice. Observe: what are you feeling, thinking and wanting to do, and what’s happening around you? Then proceed by asking what will help, and doing that.',
-          'STOP is a DBT skill for moments when a strong feeling pushes you toward something you might regret, like sending an angry message or giving up on something. A few seconds’ pause is often enough to choose a better response.',
-        ],
-      },
-      {
-        title: 'Make the moment a little better',
-        body: 'DBT counts prayer as one of its skills for getting through a hard moment, alongside picturing a calm place, finding any meaning in it, relaxing your body, doing one thing at a time, taking a short break and encouraging yourself.',
-        verse: 'Philippians 4:6-7',
-        from: 'DBT',
-        more: [
-          'Pick one or two. Picture a calm, safe place in detail. Ask whether anything good or meaningful could come from this. Pray, handing the moment to God. Relax your shoulders and jaw. Give all your attention to one small task. Take a short break, even five minutes. Tell yourself, “I can get through this.”',
-          'In DBT these are called IMPROVE skills, ways to get through a moment you can’t change right now without making it worse. Philippians 4:6–7 frames prayer the same way: bring everything to God, and his peace will guard your heart, even while the situation stays the same.',
-        ],
-      },
-      {
-        title: 'Distract yourself on purpose',
-        body: 'Distraction isn’t running away when it gets you through a wave. Do something absorbing, help someone, watch something funny, count every blue thing in the room. Come back to the problem when you’re steadier.',
-        from: 'DBT',
-        more: [
-          'Choose something that takes your full attention: a puzzle, a game, a funny video, a phone call, cleaning, helping someone. Give it a set time, like thirty minutes. When the time is up, check in. If the feeling has dropped, come back to the problem. If it hasn’t, give it a little longer.',
-          'DBT teaches distraction as a skill for getting through a crisis. It’s different from avoidance because it’s on purpose and time-limited. At the peak of a feeling it’s very hard to think clearly, and distraction lets the wave pass so you can deal with things from steadier ground.',
-        ],
-      },
-      {
-        title: 'Write to yourself as a kind friend would',
-        body: 'Imagine someone wise and warm who knows everything you’re going through. Write a short letter from them to you. What would they notice? What would they want for you?',
-        from: 'CFT',
-        more: [
-          'Picture someone wise, warm and strong who understands everything you’re going through and never judges. They can be real or imagined. Write a short letter from them to you: let them name what’s hard, what they see in you, and what they hope for you. Read it back slowly.',
-          'Compassion-focused therapy uses this to build a kinder inner voice. People who are hard on themselves often find it easier to imagine kindness coming from someone else first. Writing it down gives you something to come back to when the inner critic gets loud.',
-        ],
-      },
-      {
-        title: 'Do one thing slowly',
-        body: 'Drink a cup of tea or wash your hands with all your attention: the warmth, the smell, the feel. When your mind wanders, bring it back. That’s the whole practice.',
-        from: 'MBCT',
-        more: [
-          'Pick an everyday task: drinking tea, washing your hands, eating a piece of fruit. Do it at half your usual speed. Notice what you can see, smell, feel and taste. When your mind drifts, notice where it went and gently bring it back.',
-          'This is mindful activity, a practice from MBCT. Depression often runs on autopilot, with the mind stuck going over things while the body goes through the motions. Giving full attention to something simple trains your mind to come back to the present.',
-        ],
-      },
-      {
-        title: 'Savour one good moment',
-        body: 'When something is even slightly nice, like sunlight or a good bite of food, stop for thirty seconds and really notice it. Depression skips over good moments. Savouring catches them.',
-        more: [
-          'When something is even a little bit nice, stop and stay with it for thirty seconds. Notice the details, and tell yourself what you like about it. Later, you can tell someone about it or write it down, which helps the moment last.',
-          'Depression makes the brain quick to notice what’s wrong and slow to notice what’s good. Savouring deliberately slows down for the good. Research suggests it can strengthen good feelings and help them last longer.',
-        ],
-      },
-      {
-        title: 'Look back at one good day',
-        body: 'Find a photo from a day that was good. Stay with it: where you were, who was there, what you could hear. Remembering one specific good time can ease stress and low mood.',
-        more: [
-          'Scroll back through your photos and pick one from a day you’d gladly live again. Then remember it in detail: the weather, the food, what someone said, what made you laugh. If a photo brings up grief or makes today feel worse by comparison, put it down and choose another, or try this another day.',
-          'Depression makes good memories feel blurry and far away, and hard ones sharp. In studies, recalling specific happy memories lowered the body’s stress response, and teenagers who were better at it were less likely to become depressed later. A photo is a way in to the detail.',
-        ],
-      },
-      {
-        title: 'Watch something that makes you laugh',
-        body: 'Put on a comedy, a clip or a show that has made you laugh before. Laughing loosens tension in the body, and in small trials, regular laughter eased depression a little.',
-        more: [
-          'Pick something you already know you find funny, so you don’t have to hunt. A favourite sitcom episode, a comedian, old videos with friends. Give it twenty minutes. If you don’t feel like laughing, that’s fine; let it be company.',
-          'Laughter relaxes muscles and calms the body’s stress response. Reviews of laughter and humour programmes have found small improvements in depression, mostly in short trials. It won’t fix things, but it can give you a break from the weight for a while.',
-        ],
-      },
-      {
-        title: 'Keep the same wake-up time',
-        body: 'Get up at the same time every day, even after a bad night, even on weekends. It’s one of the most reliable ways to steady your sleep, and your mood with it.',
-        from: 'CBT',
-        more: [
-          'Pick a time you can keep every day, including weekends, and put the alarm across the room. Get up when it goes, even after a bad night, and get some daylight soon after. Avoid long naps. If you need one, keep it under thirty minutes and before mid-afternoon.',
-          'Your body clock likes regularity. A fixed wake-up time anchors it, so you start getting sleepy at a steadier time at night. This is part of CBT for insomnia, and steadier sleep often brings steadier mood with it.',
+        name: 'Watch, listen or read',
+        items: [
+          {
+            title: 'Let music meet you, then lift you',
+            body: 'Music therapists start with a song that matches your mood, then play slightly brighter ones. Try one song that sounds how you feel, then move to these. If sad songs keep you stuck, skip straight here.',
+            links: [
+              { href: spotify('37i9dQZF1DX3rxVfibe1L0'), label: 'Mood Booster on Spotify' },
+              { href: ytm('RDCLAK5uy_mAN54iG7e4mH1GxlhPRHopQCW5eXg17LI'), label: 'Ultimate Feel-Good on YouTube Music' },
+            ],
+            more: [
+              'Start with one song that sounds the way you feel. Then choose one a little brighter, then a little brighter again. Over about fifteen minutes, let the music carry you up gradually instead of jumping straight to upbeat songs that might feel jarring.',
+              'Music therapists call this the iso principle: start with music that matches your mood, then shift it bit by bit. Jumping straight from sad to cheerful can feel fake and leave you feeling more alone. Matching first, then lifting, brings your mood along with the music.',
+            ],
+          },
+          {
+            title: 'Watch something that makes you laugh',
+            body: 'Put on a comedy you already love: a sitcom, a stand-up set, a funny film. In trials, laughing more often eased depression a little.',
+            more: [
+              'Pick something familiar rather than new. An old favourite takes less effort, and you already know it makes you laugh. One episode is enough. If nothing feels funny today, that’s the depression, not you. Try again another day, or laugh on purpose for a minute, even if it feels silly. Laughing on purpose often turns into real laughing.',
+              'Reviews of laughter trials found that laughing regularly over a few weeks eased depression a little. The biggest effects came from laughing on purpose, as in laughter yoga, more than from jokes, so think of the comedy as an easy way to start laughing.',
+            ],
+          },
+          {
+            title: 'Watch something that makes you laugh',
+            body: 'Put on a comedy, a clip or a show that has made you laugh before. Laughing loosens tension in the body, and in small trials, regular laughter eased depression a little.',
+            more: [
+              'Pick something you already know you find funny, so you don’t have to hunt. A favourite sitcom episode, a comedian, old videos with friends. Give it twenty minutes. If you don’t feel like laughing, that’s fine; let it be company.',
+              'Laughter relaxes muscles and calms the body’s stress response. Reviews of laughter and humour programmes have found small improvements in depression, mostly in short trials. It won’t fix things, but it can give you a break from the weight for a while.',
+            ],
+          },
+          {
+            title: 'Watch a short film about depression',
+            body: 'A few minutes, made by the World Health Organization. Seeing depression explained plainly can make it feel less like your fault, and easier to tell someone about.',
+            links: [{ href: yt('XiCrniLQGYc'), label: 'I Had a Black Dog (WHO, YouTube)' }],
+            more: [
+              'Watch it through; it only takes a few minutes. If it rings true, send it to someone you trust with a line like, “This is what it’s been like for me.” That can be easier than explaining it yourself.',
+              'I Had a Black Dog was written and illustrated by Matthew Johnstone, who lived with depression himself, and made with the WHO. It shows depression as an illness, not a weakness. Seeing that can ease shame and make asking for help feel more possible.',
+            ],
+          },
+          {
+            title: 'Read a psalm out loud',
+            body: 'Psalm 42 was written by someone who felt like this too.',
+            verse: 'Psalm 42:11',
+            more: [
+              'Read the whole of Psalm 42 slowly, out loud if you can. Notice where the writer talks to their own soul: “Why are you cast down, O my soul?” Then read Psalm 43, which carries on the same prayer. Pause on any line that sounds like you.',
+              'The psalm was written by someone far from home, mocked, and cut off from worship. They don’t pretend things are fine. They speak honestly to God and then turn to their own soul and point it toward hope. Reading aloud slows you down and lends you words when you don’t have your own.',
+            ],
+          },
         ],
       },
     ],
@@ -1381,196 +1413,253 @@ export const library: Group[] = [
     name: 'Some energy',
     tab: 'Some',
     line: 'For a slightly better hour.',
-    items: [
+    sections: [
       {
-        title: 'Walk for ten minutes',
-        body: 'No destination needed. Movement is one of the most reliable things that helps. A brisker pace helps more.',
-        links: [{ href: yt('X3q5e1pV4pc'), label: 'Raining? 1 Mile Happy Walk at home, 15 min (YouTube)' }],
-        more: [
-          'Step outside and walk anywhere, with no goal. Try to go fast enough that you’re breathing harder but could still talk. If it’s raining or you can’t go out, use the indoor walk. Aim for most days of the week.',
-          'In a large review of over 200 trials, walking or jogging was among the most effective kinds of exercise for depression, and more vigorous exercise helped more. You don’t need to feel like it first. The lift in mood tends to come during or after.',
+        name: 'Move your body',
+        items: [
+          {
+            title: 'Walk for ten minutes',
+            body: 'No destination needed. Movement is one of the most reliable things that helps. A brisker pace helps more.',
+            links: [{ href: yt('X3q5e1pV4pc'), label: 'Raining? 1 Mile Happy Walk at home, 15 min (YouTube)' }],
+            more: [
+              'Step outside and walk anywhere, with no goal. Try to go fast enough that you’re breathing harder but could still talk. If it’s raining or you can’t go out, use the indoor walk. Aim for most days of the week.',
+              'In a large review of over 200 trials, walking or jogging was among the most effective kinds of exercise for depression, and more vigorous exercise helped more. You don’t need to feel like it first. The lift in mood tends to come during or after.',
+            ],
+          },
+          {
+            title: 'Try a short strength workout',
+            body: 'Ten minutes, low impact, no equipment. Strength training is another kind of exercise with strong evidence for easing depression.',
+            links: [{ href: yt('zGf-9VVgCDw'), label: '10 Minute Beginners Workout, low impact (YouTube)' }],
+            more: [
+              'Follow along with the video, using just your body weight. Go at your own pace, and do fewer repetitions or skip moves when you need to. Try it two or three times a week, and notice whether you can do a little more each time.',
+              'Strength training was among the most effective kinds of exercise for depression in the large 2024 review. It also gives you progress you can see and feel, which helps when depression insists nothing ever changes.',
+            ],
+          },
+          {
+            title: 'Dance to three songs',
+            body: 'In a review of over 200 trials, dancing was among the kinds of exercise that eased depression most. Nobody has to see.',
+            links: [
+              { href: spotify('37i9dQZF1DXaXB8fQg7xif'), label: 'Dance Party on Spotify' },
+              { href: ytm('RDCLAK5uy_lvhDOHjoj-PTrwErtypf8M1FMmSiVpjkI'), label: 'Dance Pop Fitness on YouTube Music' },
+            ],
+            more: [
+              'Close the door, put on three songs you like, and move however you want. It doesn’t need to look good or follow any steps. If three feels like too many, do one. If you’d like company, ask someone to join you.',
+              'Dancing combines exercise, music and often other people, and each of those helps mood in its own way. That may be why it did so well in the review: it gets you moving without feeling like a workout.',
+            ],
+          },
         ],
       },
       {
-        title: 'Do one thing you used to enjoy',
-        body: 'Badly, briefly, without needing to enjoy it. Joy often comes back after the doing.',
-        from: 'CBT',
-        more: [
-          'Make a list of things you used to enjoy, big and small. Pick the easiest and do it for a short time, even badly. Afterwards, rate from 0 to 10 how much you enjoyed it and how much you felt you’d achieved. Plan another one for tomorrow.',
-          'This is behavioural activation, a central part of CBT for depression. Depression waits to feel enjoyment before acting, but enjoyment usually returns after you act. Rating it afterwards often shows it went a bit better than you expected.',
+        name: 'Act before you feel like it',
+        items: [
+          {
+            title: 'Do one thing you used to enjoy',
+            body: 'Badly, briefly, without needing to enjoy it. Joy often comes back after the doing.',
+            from: 'CBT',
+            more: [
+              'Make a list of things you used to enjoy, big and small. Pick the easiest and do it for a short time, even badly. Afterwards, rate from 0 to 10 how much you enjoyed it and how much you felt you’d achieved. Plan another one for tomorrow.',
+              'This is behavioural activation, a central part of CBT for depression. Depression waits to feel enjoyment before acting, but enjoyment usually returns after you act. Rating it afterwards often shows it went a bit better than you expected.',
+            ],
+          },
+          {
+            title: 'Tidy one small surface',
+            body: 'One table, one shelf. A small win you can see.',
+            more: [
+              'Pick one small area: a bedside table, one shelf, the sink. Set a timer for five minutes. Throw away rubbish, put things where they belong, wipe it down. When the timer goes, stop, and look at what you’ve done.',
+              'Clutter can feel like a visible reminder of how hard things have been. Clearing one small space gives you a quick, concrete win you see every time you walk past. Keeping it small stops it turning into another overwhelming job.',
+            ],
+          },
+          {
+            title: 'Do the opposite of what it tells you',
+            body: 'If depression says stay in, go out for ten minutes. If it says cancel, go anyway and leave early if you need to. Acting against the feeling can slowly change it.',
+            from: 'DBT',
+            more: [
+              'Notice the urge: hide, cancel, stay in bed, push people away. Ask whether acting on it will help. If it won’t, do the opposite, and do it fully: go out, reply, stand up straight, speak in a steady voice. Start small, and keep going until the feeling eases a little.',
+              'DBT calls this opposite action. Every emotion comes with an urge, and acting on the urge feeds the emotion. Depression urges withdrawal, which deepens depression. Acting against it, fully, is one of the most dependable ways to change how you feel.',
+            ],
+          },
+          {
+            title: 'Take one step toward what matters',
+            body: 'Ask what kind of person you want to be: kind, faithful, brave, creative. Pick one and do one tiny thing today that fits it. You can act on what matters before you feel better.',
+            from: 'ACT',
+            more: [
+              'Ask yourself: if depression weren’t in the way, how would I want to live? Choose one word, like kind, faithful, brave or creative. Then pick one tiny action today that fits it: an encouraging message, a prayer, a sketch. Do it, even if the feelings haven’t changed.',
+              'ACT calls this committed action, guided by your values. Instead of waiting to feel better before living well, you act on what matters now. That brings back a sense of meaning, which depression strips away.',
+            ],
+          },
+          {
+            title: 'Plan tomorrow’s one thing',
+            body: 'Write down one small task for tomorrow, so morning-you doesn’t have to decide.',
+            from: 'CBT',
+            more: [
+              'Before bed, write one small task for tomorrow on a sticky note or in your phone. Make it specific: not “sort my life out” but “send that email at 10.” Put it where you’ll see it first thing. When it’s done, tick it off.',
+              'Depression makes decisions feel exhausting, especially in the morning. Deciding the night before takes that weight off. CBT for depression uses planning like this because following a plan is easier than making a decision.',
+            ],
+          },
         ],
       },
       {
-        title: 'Tidy one small surface',
-        body: 'One table, one shelf. A small win you can see.',
-        more: [
-          'Pick one small area: a bedside table, one shelf, the sink. Set a timer for five minutes. Throw away rubbish, put things where they belong, wipe it down. When the timer goes, stop, and look at what you’ve done.',
-          'Clutter can feel like a visible reminder of how hard things have been. Clearing one small space gives you a quick, concrete win you see every time you walk past. Keeping it small stops it turning into another overwhelming job.',
+        name: 'Lean on people',
+        items: [
+          {
+            title: 'Spend time with someone',
+            body: 'Coffee, a walk, sitting together at church. Let people carry this with you.',
+            verse: 'Galatians 6:2',
+            more: [
+              'Ask someone to do something simple with you: coffee, a walk, a meal, sitting together after church. You don’t have to talk about how you’re feeling unless you want to. Being together counts.',
+              'Galatians 6:2 tells Christians to carry each other’s burdens, and that includes letting others carry part of yours. Isolation feeds depression, and time with people, even quiet time, is one of the most reliable protections against it.',
+            ],
+          },
+          {
+            title: 'Reconnect with someone you’ve drifted from',
+            body: 'Depression shrinks your world. Message one person you used to be close to. Keep it light: “Saw this and thought of you.” Small contact rebuilds connection.',
+            from: 'IPT',
+            more: [
+              'Think of someone you used to be close to. Send a short, light message: a memory, a photo, a song that reminded you of them. Don’t expect a long conversation straight away. If they reply warmly, suggest a call or meeting up.',
+              'Interpersonal therapy works on rebuilding relationships, because isolation and depression feed each other. Small, low-pressure contact is the easiest way back in, and most people are glad to be remembered.',
+            ],
+          },
+          {
+            title: 'Do something kind for someone',
+            body: 'Bake something, send an encouraging message, help a neighbour. Doing good for others is one of the more reliable ways to lift your own mood.',
+            more: [
+              'Choose something small and specific: bake for a neighbour, send a thank-you message, help someone with a job, give an honest compliment, give something away. Do it without expecting anything back, then notice how you feel.',
+              'Studies of kindness often find that helping others lifts the helper’s mood too. It turns your attention outward, gives you a sense of purpose, and builds connection, all things depression wears away.',
+            ],
+          },
+          {
+            title: 'Ask for what you need',
+            body: 'Describe the situation plainly. Say how you feel. Ask clearly for one thing, and say why it would help. Stay on track, keep your voice steady, and be open to meeting halfway.',
+            from: 'DBT',
+            more: [
+              'Write it out first if that helps, then practise it once. Stick to facts when you describe the situation. Use “I feel” rather than blaming. Ask for one specific thing. If the conversation drifts, calmly come back to your request. If they can’t do all of it, ask what they could do.',
+              'DBT calls this DEAR MAN: Describe, Express, Assert, Reinforce, stay Mindful, Appear confident, Negotiate. It’s a skill for asking for things or saying no while keeping the relationship. Depression often makes people keep quiet about their needs, which leads to resentment and loneliness. A clear structure makes speaking up easier.',
+            ],
+          },
+          {
+            title: 'Book an appointment',
+            body: 'With a doctor, psychologist or counsellor. Getting help is a strong thing to do.',
+            links: [{ href: '/help/#longer', label: 'Where to start' }],
+            more: [
+              'Call or message a doctor, psychologist or counsellor, or ask your barangay health center where to start. Before you go, write a few notes: how long you’ve felt this way, and how it affects your sleep, work and relationships. Bring someone with you if that helps.',
+              'Depression is common and treatable, but it often doesn’t lift on its own. A professional can look at what’s going on, check for physical causes, and offer treatments that work, like talking therapy and, if needed, medicine. Booking is often the hardest step.',
+            ],
+          },
         ],
       },
       {
-        title: 'Do the opposite of what it tells you',
-        body: 'If depression says stay in, go out for ten minutes. If it says cancel, go anyway and leave early if you need to. Acting against the feeling can slowly change it.',
-        from: 'DBT',
-        more: [
-          'Notice the urge: hide, cancel, stay in bed, push people away. Ask whether acting on it will help. If it won’t, do the opposite, and do it fully: go out, reply, stand up straight, speak in a steady voice. Start small, and keep going until the feeling eases a little.',
-          'DBT calls this opposite action. Every emotion comes with an urge, and acting on the urge feeds the emotion. Depression urges withdrawal, which deepens depression. Acting against it, fully, is one of the most dependable ways to change how you feel.',
+        name: 'Work a problem through',
+        items: [
+          {
+            title: 'Solve one problem on paper',
+            body: 'Write the problem in one sentence. List every possible fix, even silly ones. Cross out the worst, pick one, and write down its first step. Do the step, then see how it went.',
+            from: 'CBT',
+            more: [
+              'Write the problem in one clear sentence. List every possible solution without judging any of them. Note a pro and a con for each. Pick the most workable one, break it into small steps, and do the first. Afterwards, ask whether it helped. If not, try the next one on the list.',
+              'This is problem-solving, a structured approach with good evidence for depression. Depression makes problems feel huge and tangled. Breaking one down on paper makes it manageable and turns worry into a plan.',
+            ],
+          },
+          {
+            title: 'Test a prediction',
+            body: 'Write down what you expect, like “If I ask, they’ll be annoyed.” Then try it and see what actually happens. Depression and anxiety make confident predictions that often turn out wrong.',
+            from: 'CBT',
+            more: [
+              'Write the prediction down and rate how strongly you believe it, from 0 to 100. Plan a small, safe test. Do it, then write down what actually happened and rate the prediction again. Try it a few times with different predictions.',
+              'CBT calls these behavioural experiments. Arguing with a thought only goes so far, and real experience is much more convincing. Depression and anxiety predict rejection and failure, and testing those predictions often shows they were wrong, or that you coped better than expected.',
+            ],
+          },
+          {
+            title: 'Name what’s changed',
+            body: 'Depression often follows a big change: a loss, a move, a breakup, a new job, a conflict that won’t settle. Name yours and talk it through with someone. Grief and change need to be felt, not just pushed through.',
+            from: 'IPT',
+            more: [
+              'Think back to when the low mood started. What happened around then? A death, a move, a breakup, a new job, retirement, an illness, a falling-out? Write it down, along with what you lost and what you miss. Then talk it through with someone you trust.',
+              'Interpersonal therapy looks at how depression connects with big life changes and relationships. Naming the change helps the feeling make sense, and talking through grief or change helps you move through it instead of staying stuck.',
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'steadier',
+    name: 'When you’re steadier',
+    tab: 'Steadier',
+    line: 'Things to build over days and weeks.',
+    sections: [
+      {
+        name: 'Build steadier days',
+        items: [
+          {
+            title: 'Keep the same wake-up time',
+            body: 'Get up at the same time every day, even after a bad night, even on weekends. It’s one of the most reliable ways to steady your sleep, and your mood with it.',
+            from: 'CBT',
+            more: [
+              'Pick a time you can keep every day, including weekends, and put the alarm across the room. Get up when it goes, even after a bad night, and get some daylight soon after. Avoid long naps. If you need one, keep it under thirty minutes and before mid-afternoon.',
+              'Your body clock likes regularity. A fixed wake-up time anchors it, so you start getting sleepy at a steadier time at night. This is part of CBT for insomnia, and steadier sleep often brings steadier mood with it.',
+            ],
+          },
+          {
+            title: 'Look after the basics',
+            body: 'Treat any illness, eat regular meals, go easy on alcohol and caffeine, keep your sleep steady and move a little each day. A run-down body makes every feeling harder to handle.',
+            from: 'DBT',
+            more: [
+              'Pick one area this week: see a doctor about an illness you’ve been ignoring, eat three times a day, cut back on alcohol or caffeine, go to bed and get up at the same times, or walk for ten minutes a day. Add another area the following week.',
+              'DBT calls these PLEASE skills, and they lower what it calls emotional vulnerability. When you’re ill, hungry, tired or hungover, every feeling hits harder and every skill is harder to use. Looking after your body gives your mind a steadier base.',
+            ],
+          },
+          {
+            title: 'Plan a few things for the week',
+            body: 'Put three small things in your calendar: one you enjoy, one that gives you a sense of getting something done, and one with another person. Do them whether you feel like it or not.',
+            from: 'CBT',
+            more: [
+              'Open your calendar and give each of the three a specific day and time. Keep them small enough that you’ll actually do them. Afterwards, rate each from 0 to 10 for how much you enjoyed it and how much you got done. Use what you learn to plan next week.',
+              'This is activity scheduling, a key part of behavioural activation. Planned things are far more likely to happen than things you wait to feel like doing. The mix matters too, because pleasure, achievement and connection each help mood in their own way.',
+            ],
+          },
+          {
+            title: 'Track what lifts you',
+            body: 'For a few days, write down what you did every few hours and rate your mood from 0 to 10. Patterns show up: what helps and what drains you. Do more of what helps.',
+            from: 'CBT',
+            more: [
+              'Use a notebook or your phone. Every two or three hours, write a few words about what you were doing and a mood rating. After three or four days, look back. Circle what came before the higher numbers, and what came before the lower ones.',
+              'Activity monitoring is the first step of behavioural activation. Depression blurs days together until it feels as if nothing makes a difference. Writing it down shows what actually helps and what drains you, so you can plan more of the first and less of the second.',
+            ],
+          },
         ],
       },
       {
-        title: 'Spend time with someone',
-        body: 'Coffee, a walk, sitting together at church. Let people carry this with you.',
-        verse: 'Galatians 6:2',
-        more: [
-          'Ask someone to do something simple with you: coffee, a walk, a meal, sitting together after church. You don’t have to talk about how you’re feeling unless you want to. Being together counts.',
-          'Galatians 6:2 tells Christians to carry each other’s burdens, and that includes letting others carry part of yours. Isolation feeds depression, and time with people, even quiet time, is one of the most reliable protections against it.',
-        ],
-      },
-      {
-        title: 'Book an appointment',
-        body: 'With a doctor, psychologist or counsellor. Getting help is a strong thing to do.',
-        links: [{ href: '/help/#longer', label: 'Where to start' }],
-        more: [
-          'Call or message a doctor, psychologist or counsellor, or ask your barangay health center where to start. Before you go, write a few notes: how long you’ve felt this way, and how it affects your sleep, work and relationships. Bring someone with you if that helps.',
-          'Depression is common and treatable, but it often doesn’t lift on its own. A professional can look at what’s going on, check for physical causes, and offer treatments that work, like talking therapy and, if needed, medicine. Booking is often the hardest step.',
-        ],
-      },
-      {
-        title: 'Plan tomorrow’s one thing',
-        body: 'Write down one small task for tomorrow, so morning-you doesn’t have to decide.',
-        from: 'CBT',
-        more: [
-          'Before bed, write one small task for tomorrow on a sticky note or in your phone. Make it specific: not “sort my life out” but “send that email at 10.” Put it where you’ll see it first thing. When it’s done, tick it off.',
-          'Depression makes decisions feel exhausting, especially in the morning. Deciding the night before takes that weight off. CBT for depression uses planning like this because following a plan is easier than making a decision.',
-        ],
-      },
-      {
-        title: 'Try a short strength workout',
-        body: 'Ten minutes, low impact, no equipment. Strength training is another kind of exercise with strong evidence for easing depression.',
-        links: [{ href: yt('zGf-9VVgCDw'), label: '10 Minute Beginners Workout, low impact (YouTube)' }],
-        more: [
-          'Follow along with the video, using just your body weight. Go at your own pace, and do fewer repetitions or skip moves when you need to. Try it two or three times a week, and notice whether you can do a little more each time.',
-          'Strength training was among the most effective kinds of exercise for depression in the large 2024 review. It also gives you progress you can see and feel, which helps when depression insists nothing ever changes.',
-        ],
-      },
-      {
-        title: 'Dance to three songs',
-        body: 'In a review of over 200 trials, dancing was among the kinds of exercise that eased depression most. Nobody has to see.',
-        links: [
-          { href: spotify('37i9dQZF1DXaXB8fQg7xif'), label: 'Dance Party on Spotify' },
-          { href: ytm('RDCLAK5uy_lvhDOHjoj-PTrwErtypf8M1FMmSiVpjkI'), label: 'Dance Pop Fitness on YouTube Music' },
-        ],
-        more: [
-          'Close the door, put on three songs you like, and move however you want. It doesn’t need to look good or follow any steps. If three feels like too many, do one. If you’d like company, ask someone to join you.',
-          'Dancing combines exercise, music and often other people, and each of those helps mood in its own way. That may be why it did so well in the review: it gets you moving without feeling like a workout.',
-        ],
-      },
-      {
-        title: 'Work through a self-help course',
-        body: 'In many trials, self-help books based on CBT eased mild to moderate depression. Living Life to the Full is a free online course in the same style; it asks you to sign up. If you’d rather read a book, Feeling Good by David Burns has the most research behind it.',
-        links: [{ href: 'https://llttf.com/course', label: 'Living Life to the Full (free course)' }],
-        from: 'CBT',
-        more: [
-          'Sign up and work through one short module a week. Do the worksheets, even if they feel basic. If you choose Feeling Good instead, read a chapter at a time and do the exercises, not just the reading. Telling someone you’re doing it helps you keep going.',
-          'Self-help based on CBT teaches you to spot unhelpful thoughts and change patterns of behaviour, skills you keep after the course ends. Most of the change comes from doing the exercises, not from reading about them.',
-        ],
-      },
-      {
-        title: 'Climb a fear ladder',
-        body: 'List the things anxiety makes you avoid and rate each from 0 to 10. Start with one around 3. Do it, and stay until the fear drops. Repeat until it feels easy, then take the next rung. For fears tied to trauma or OCD, do this with a counsellor.',
-        from: 'CBT',
-        more: [
-          'Write down the situations you avoid and give each one a fear rating. Put them in order, from least to most frightening. Start low, and stay in the situation until your fear has dropped by about half. Try not to lean on safety behaviours, like leaving early or holding your phone the whole time, since they stop the fear from shrinking.',
-          'This is graded exposure, one of the most effective treatments for anxiety. Avoidance keeps fear alive. Facing it step by step teaches your brain that the situation is safe and that you can cope, so the fear gets smaller.',
-        ],
-      },
-      {
-        title: 'Test a prediction',
-        body: 'Write down what you expect, like “If I ask, they’ll be annoyed.” Then try it and see what actually happens. Depression and anxiety make confident predictions that often turn out wrong.',
-        from: 'CBT',
-        more: [
-          'Write the prediction down and rate how strongly you believe it, from 0 to 100. Plan a small, safe test. Do it, then write down what actually happened and rate the prediction again. Try it a few times with different predictions.',
-          'CBT calls these behavioural experiments. Arguing with a thought only goes so far, and real experience is much more convincing. Depression and anxiety predict rejection and failure, and testing those predictions often shows they were wrong, or that you coped better than expected.',
-        ],
-      },
-      {
-        title: 'Solve one problem on paper',
-        body: 'Write the problem in one sentence. List every possible fix, even silly ones. Cross out the worst, pick one, and write down its first step. Do the step, then see how it went.',
-        from: 'CBT',
-        more: [
-          'Write the problem in one clear sentence. List every possible solution without judging any of them. Note a pro and a con for each. Pick the most workable one, break it into small steps, and do the first. Afterwards, ask whether it helped. If not, try the next one on the list.',
-          'This is problem-solving, a structured approach with good evidence for depression. Depression makes problems feel huge and tangled. Breaking one down on paper makes it manageable and turns worry into a plan.',
-        ],
-      },
-      {
-        title: 'Plan a few things for the week',
-        body: 'Put three small things in your calendar: one you enjoy, one that gives you a sense of getting something done, and one with another person. Do them whether you feel like it or not.',
-        from: 'CBT',
-        more: [
-          'Open your calendar and give each of the three a specific day and time. Keep them small enough that you’ll actually do them. Afterwards, rate each from 0 to 10 for how much you enjoyed it and how much you got done. Use what you learn to plan next week.',
-          'This is activity scheduling, a key part of behavioural activation. Planned things are far more likely to happen than things you wait to feel like doing. The mix matters too, because pleasure, achievement and connection each help mood in their own way.',
-        ],
-      },
-      {
-        title: 'Track what lifts you',
-        body: 'For a few days, write down what you did every few hours and rate your mood from 0 to 10. Patterns show up: what helps and what drains you. Do more of what helps.',
-        from: 'CBT',
-        more: [
-          'Use a notebook or your phone. Every two or three hours, write a few words about what you were doing and a mood rating. After three or four days, look back. Circle what came before the higher numbers, and what came before the lower ones.',
-          'Activity monitoring is the first step of behavioural activation. Depression blurs days together until it feels as if nothing makes a difference. Writing it down shows what actually helps and what drains you, so you can plan more of the first and less of the second.',
-        ],
-      },
-      {
-        title: 'Take one step toward what matters',
-        body: 'Ask what kind of person you want to be: kind, faithful, brave, creative. Pick one and do one tiny thing today that fits it. You can act on what matters before you feel better.',
-        from: 'ACT',
-        more: [
-          'Ask yourself: if depression weren’t in the way, how would I want to live? Choose one word, like kind, faithful, brave or creative. Then pick one tiny action today that fits it: an encouraging message, a prayer, a sketch. Do it, even if the feelings haven’t changed.',
-          'ACT calls this committed action, guided by your values. Instead of waiting to feel better before living well, you act on what matters now. That brings back a sense of meaning, which depression strips away.',
-        ],
-      },
-      {
-        title: 'Ask for what you need',
-        body: 'Describe the situation plainly. Say how you feel. Ask clearly for one thing, and say why it would help. Stay on track, keep your voice steady, and be open to meeting halfway.',
-        from: 'DBT',
-        more: [
-          'Write it out first if that helps, then practise it once. Stick to facts when you describe the situation. Use “I feel” rather than blaming. Ask for one specific thing. If the conversation drifts, calmly come back to your request. If they can’t do all of it, ask what they could do.',
-          'DBT calls this DEAR MAN: Describe, Express, Assert, Reinforce, stay Mindful, Appear confident, Negotiate. It’s a skill for asking for things or saying no while keeping the relationship. Depression often makes people keep quiet about their needs, which leads to resentment and loneliness. A clear structure makes speaking up easier.',
-        ],
-      },
-      {
-        title: 'Look after the basics',
-        body: 'Treat any illness, eat regular meals, go easy on alcohol and caffeine, keep your sleep steady and move a little each day. A run-down body makes every feeling harder to handle.',
-        from: 'DBT',
-        more: [
-          'Pick one area this week: see a doctor about an illness you’ve been ignoring, eat three times a day, cut back on alcohol or caffeine, go to bed and get up at the same times, or walk for ten minutes a day. Add another area the following week.',
-          'DBT calls these PLEASE skills, and they lower what it calls emotional vulnerability. When you’re ill, hungry, tired or hungover, every feeling hits harder and every skill is harder to use. Looking after your body gives your mind a steadier base.',
-        ],
-      },
-      {
-        title: 'Name what’s changed',
-        body: 'Depression often follows a big change: a loss, a move, a breakup, a new job, a conflict that won’t settle. Name yours and talk it through with someone. Grief and change need to be felt, not just pushed through.',
-        from: 'IPT',
-        more: [
-          'Think back to when the low mood started. What happened around then? A death, a move, a breakup, a new job, retirement, an illness, a falling-out? Write it down, along with what you lost and what you miss. Then talk it through with someone you trust.',
-          'Interpersonal therapy looks at how depression connects with big life changes and relationships. Naming the change helps the feeling make sense, and talking through grief or change helps you move through it instead of staying stuck.',
-        ],
-      },
-      {
-        title: 'Reconnect with someone you’ve drifted from',
-        body: 'Depression shrinks your world. Message one person you used to be close to. Keep it light: “Saw this and thought of you.” Small contact rebuilds connection.',
-        from: 'IPT',
-        more: [
-          'Think of someone you used to be close to. Send a short, light message: a memory, a photo, a song that reminded you of them. Don’t expect a long conversation straight away. If they reply warmly, suggest a call or meeting up.',
-          'Interpersonal therapy works on rebuilding relationships, because isolation and depression feed each other. Small, low-pressure contact is the easiest way back in, and most people are glad to be remembered.',
-        ],
-      },
-      {
-        title: 'Do something kind for someone',
-        body: 'Bake something, send an encouraging message, help a neighbour. Doing good for others is one of the more reliable ways to lift your own mood.',
-        more: [
-          'Choose something small and specific: bake for a neighbour, send a thank-you message, help someone with a job, give an honest compliment, give something away. Do it without expecting anything back, then notice how you feel.',
-          'Studies of kindness often find that helping others lifts the helper’s mood too. It turns your attention outward, gives you a sense of purpose, and builds connection, all things depression wears away.',
+        name: 'Learn a skill step by step',
+        items: [
+          {
+            title: 'Read a short illustrated guide',
+            body: 'Doing What Matters in Times of Stress is free from the World Health Organization, with short audio exercises to listen along. A few pages a day is enough. In trials, it helped people feel less distressed.',
+            links: [{ href: 'https://www.who.int/publications/i/item/9789240003927', label: 'Doing What Matters (WHO, free download)' }],
+            from: 'ACT',
+            more: [
+              'Download it and read one section a day. Each section is short, with simple drawings, and the audio exercises can be done with your eyes closed. Try them even if they seem too simple. Come back to the ones that help.',
+              'The guide is based on ACT, and the WHO wrote it for people under heavy stress, including people living through war and displacement. It teaches skills like grounding, unhooking from difficult thoughts and acting on your values. In trials of the course built on it, people reported less distress.',
+            ],
+          },
+          {
+            title: 'Work through a self-help course',
+            body: 'In many trials, self-help books based on CBT eased mild to moderate depression. Living Life to the Full is a free online course in the same style; it asks you to sign up. If you’d rather read a book, Feeling Good by David Burns has the most research behind it.',
+            links: [{ href: 'https://llttf.com/course', label: 'Living Life to the Full (free course)' }],
+            from: 'CBT',
+            more: [
+              'Sign up and work through one short module a week. Do the worksheets, even if they feel basic. If you choose Feeling Good instead, read a chapter at a time and do the exercises, not just the reading. Telling someone you’re doing it helps you keep going.',
+              'Self-help based on CBT teaches you to spot unhelpful thoughts and change patterns of behaviour, skills you keep after the course ends. Most of the change comes from doing the exercises, not from reading about them.',
+            ],
+          },
+          {
+            title: 'Climb a fear ladder',
+            body: 'List the things anxiety makes you avoid and rate each from 0 to 10. Start with one around 3. Do it, and stay until the fear drops. Repeat until it feels easy, then take the next rung. For fears tied to trauma or OCD, do this with a counsellor.',
+            from: 'CBT',
+            more: [
+              'Write down the situations you avoid and give each one a fear rating. Put them in order, from least to most frightening. Start low, and stay in the situation until your fear has dropped by about half. Try not to lean on safety behaviours, like leaving early or holding your phone the whole time, since they stop the fear from shrinking.',
+              'This is graded exposure, one of the most effective treatments for anxiety. Avoidance keeps fear alive. Facing it step by step teaches your brain that the situation is safe and that you can cope, so the fear gets smaller.',
+            ],
+          },
         ],
       },
     ],
