@@ -3,7 +3,21 @@
 
 // Steps drawn from a named therapy carry a small "From CBT" (etc.) tag that links to the
 // explanation on the About page. Every method here needs a paragraph there.
-export type Method = 'CBT' | 'DBT' | 'ACT' | 'MBCT' | 'CFT' | 'IPT';
+export type Method =
+  | 'CBT'
+  | 'DBT'
+  | 'ACT'
+  | 'MBCT'
+  | 'CFT'
+  | 'IPT'
+  | 'BA'
+  | 'PST'
+  | 'MCT'
+  | 'RCBT'
+  | 'somatic therapy'
+  | 'art therapy'
+  | 'dance therapy'
+  | 'music therapy';
 
 // `more` is the detail behind "Read more", closed until asked for: first how to do it, then why it helps.
 // Every step and item has one, so the short `body` can stay short.
@@ -179,7 +193,7 @@ export const feelings: Feeling[] = [
       {
         title: 'Pick one next thing.',
         body: 'Clean clothes, something to eat, a minute outside. Doing it badly still counts.',
-        from: 'CBT',
+        from: 'BA',
         more: [
           'Choose something you can finish in five minutes: put on clean clothes, eat something, stand outside the door. Do it before you feel ready. When it’s done, notice that it’s done. You can stop there, or pick another.',
           'This comes from behavioural activation, one of the best-tested parts of CBT for depression. Depression makes us wait for motivation before we act, but motivation usually comes after we start. Small actions build momentum, and each one is a little proof that you can still do things.',
@@ -231,7 +245,7 @@ export const feelings: Feeling[] = [
       {
         title: 'Do one thing you used to like.',
         body: 'One song, one page, five minutes. You don’t have to enjoy it yet.',
-        from: 'CBT',
+        from: 'BA',
         more: [
           'Pick something small and easy to start: a favourite song, a few pages of a book you loved, a minute in the garden, a tea you like. Do it for five minutes. Afterwards, rate from 0 to 10 how much you enjoyed it, even if it’s a 1.',
           'Depression flattens pleasure, so the things you used to love feel pointless and you stop doing them, which flattens things further. Behavioural activation breaks that loop by doing them anyway. Enjoyment often comes back slowly, as a 1, then a 2. Writing the numbers down helps you notice when it does.',
@@ -258,6 +272,7 @@ export const feelings: Feeling[] = [
       {
         title: 'Press your feet into the floor.',
         body: 'Feel the floor holding you up. You’re here, in this room, right now.',
+        from: 'somatic therapy',
         more: [
           'Sit or stand with both feet flat. Press down gently, as if you were pushing the floor away. Notice the pressure in your heels, the edges of your feet, your toes. Then notice your weight in the chair, and your hands resting on your legs.',
           'When thoughts race, most of your attention lives in your head and in the future. Feeling your body’s contact with the ground brings some of it back to here and now. It’s a simple grounding skill, and you can do it anywhere without anyone noticing.',
@@ -336,6 +351,7 @@ export const feelings: Feeling[] = [
       {
         title: 'Feel your feet on the floor.',
         body: 'Press down. Then name five things you can see. You’re here, in this room, and you’re safe.',
+        from: 'somatic therapy',
         more: [
           'Press your feet down and feel the floor push back. Then name five things you can see, out loud if you can, with a detail for each: “a grey chair, a light switch, my bag on the table.” If you’re sitting, feel the chair holding you up too.',
           'Panic pulls your attention inward, onto your heartbeat and breathing, and forward, into what might happen. Grounding turns it outward and back to the present. The alarm is less likely to keep ringing when your mind is busy taking in the room.',
@@ -608,7 +624,7 @@ export const feelings: Feeling[] = [
       {
         title: 'Do one thing you can finish.',
         body: 'Small and done beats big and waiting. Rinse a cup, send one reply, make the bed.',
-        from: 'CBT',
+        from: 'BA',
         more: [
           'Pick something that takes under five minutes and has a clear end. Do it, then say to yourself, “That’s done.” If you can, write it down. Tomorrow, pick another.',
           'Helpless and useless are feelings, but they shape what we do: we stop trying, and then it seems to prove the point. Behavioural activation breaks that loop with small, finished tasks. Each one is a bit of evidence that you can still act on your world.',
@@ -617,6 +633,7 @@ export const feelings: Feeling[] = [
       {
         title: 'Argue back, like the psalmist.',
         body: 'He talks to his own downcast soul and tells it where to look.',
+        from: 'RCBT',
         verse: 'Psalm 42:11',
         more: [
           'Read the verse slowly, then say it in your own words: “Why are you so low, soul? Hold on. This isn’t the end.” You don’t have to feel hopeful to say it. You’re choosing where to point your attention.',
@@ -846,7 +863,7 @@ export const feelings: Feeling[] = [
       {
         title: 'Do the smallest useful thing.',
         body: 'Wash one cup. Reply to one message. Then stop, if you want to.',
-        from: 'CBT',
+        from: 'BA',
         more: [
           'Look around and pick something that takes under two minutes: wash one cup, throw away one piece of rubbish, reply to one message, straighten your bed. Do it, then notice that it’s done. If you want to, do one more.',
           'Behavioural activation, a core part of CBT for depression, works by building small wins. Depression says nothing is worth doing, and a finished task, however tiny, is a small piece of evidence against that. Small actions also tend to lead to slightly bigger ones.',
@@ -1042,6 +1059,24 @@ export const library: Group[] = [
               'The body scan is one of the core MBCT practices. Depression keeps your attention stuck in thinking, especially going over problems. Moving attention through the body, without trying to change anything, trains you to step out of thinking mode and into simply noticing.',
             ],
           },
+          {
+            title: 'Find the part that feels okay',
+            body: 'Somewhere in your body probably feels all right, even now: your hands, your feet, your earlobes. Rest your attention there for a while.',
+            from: 'somatic therapy',
+            more: [
+              'Lie still and look for one place that feels neutral or comfortable. It doesn’t need to feel good, just not bad. Notice what’s there: warmth, weight, the touch of the sheet. If your attention drifts to a part that hurts or feels heavy, visit it briefly, then come back to the part that feels okay.',
+              'Somatic therapists call this finding a resource. When you feel awful, it can seem as if every part of you feels awful. Noticing a place that doesn’t gives your body a small signal of safety, and moving gently between it and the hard places helps your body settle without being flooded.',
+            ],
+          },
+          {
+            title: 'Rock gently',
+            body: 'Lying on your side or sitting with your arms around your knees, rock slowly back and forth. Let it be as small as you like.',
+            from: 'dance therapy',
+            more: [
+              'Find a slow, steady rhythm, about as fast as a calm breath. You can rock side to side, forward and back, or sway your head on the pillow. Hum along if you like. Keep going for a minute or two, or for as long as it feels soothing.',
+              'Rhythm is one of the first things dance movement therapists work with. Slow, repeated movement is how we soothe babies, and it still calms the body in adults. It’s movement you can do with almost no energy, and it reminds your body that it can still move and be comforted.',
+            ],
+          },
         ],
       },
       {
@@ -1080,6 +1115,15 @@ export const library: Group[] = [
             more: [
               'Name the feeling in one word and notice where it sits in your body. Then watch it, as if it were a wave: it builds, peaks and passes. Don’t push it down, and don’t feed it with more thoughts about it. If it rises again, watch the next wave the same way.',
               'DBT calls this mindfulness of current emotion. Most strong feelings rise and fall within minutes if we don’t keep restarting them, and pushing them away or going over why we feel them keeps them going. Watching them teaches you that you can feel a lot and still get through it.',
+            ],
+          },
+          {
+            title: 'Colour something in',
+            body: 'A colouring page, a doodle, or a pattern you fill in square by square. It gives your hands and eyes one gentle job.',
+            from: 'art therapy',
+            more: [
+              'Use whatever is near: a colouring book, a printed page, the edge of a notebook, or a drawing app on your phone. Pick colours you like and fill the shapes slowly. Staying inside the lines doesn’t matter. Stop whenever you want.',
+              'Art therapists use simple, repetitive making like this to help people settle. It holds your attention lightly, so there’s less room for heavy thoughts, without asking you to think hard or talk about anything. Finishing even a small corner gives you something you made today.',
             ],
           },
         ],
@@ -1258,6 +1302,24 @@ export const library: Group[] = [
             ],
           },
           {
+            title: 'Shake it out',
+            body: 'Stand up and shake your hands, then your arms, shoulders and legs, for about a minute. Then stand still and notice how your body feels.',
+            from: 'somatic therapy',
+            more: [
+              'Start with your hands, loose at the wrists, then let the shaking spread up your arms and into your shoulders. Bounce gently on your knees. Let your jaw go loose. After a minute, stop, stand still, and notice what you feel: tingling, warmth, a heartbeat slowing down.',
+              'Animals often shake after a scare, and somatic therapists use gentle shaking to help the body come down from alarm. Strong feelings show up as tension and restlessness. Shaking gives that energy somewhere to go, and the stillness afterwards helps you feel the change.',
+            ],
+          },
+          {
+            title: 'Hum one song',
+            body: 'Hum a song you know well, slowly, from start to finish. Feel the buzz in your chest and face.',
+            from: 'music therapy',
+            more: [
+              'Pick something slow and familiar: a hymn, a lullaby, a song from when you were young. Hum it softly with your mouth closed, letting each note last. If you’d like, put a hand on your chest to feel the vibration. Sing the words instead if you’re somewhere you can.',
+              'Music therapists use singing and humming because they shape your breathing. Each line is a long, slow breath out, which helps your heart rate settle. A familiar tune also gives your mind something easy and comforting to follow.',
+            ],
+          },
+          {
             title: 'Text one person',
             body: '“Having a hard day” is enough. You don’t need to explain.',
             verse: 'Ecclesiastes 4:10',
@@ -1277,6 +1339,15 @@ export const library: Group[] = [
             more: [
               'Grab paper or your phone and write without stopping for five minutes. Spelling and sense don’t matter. When you’re done, you can tear it up, keep it, or circle one thing worth acting on.',
               'Writing thoughts and feelings down, often called expressive writing, has been studied for decades, and many people find it eases stress. Once thoughts are on paper, your mind doesn’t have to keep holding them, and they’re easier to look at from the outside.',
+            ],
+          },
+          {
+            title: 'Draw how it feels',
+            body: 'If the feeling were a colour and a shape, what would it be? Put it on paper. It doesn’t need to look like anything.',
+            from: 'art therapy',
+            more: [
+              'Take any paper and whatever you have to draw with. Choose a colour for how you feel and let your hand move: scribbles, a heavy block, a tangle, a storm. When it’s done, look at it for a moment. If you like, draw a second picture of what you wish you felt, or add one small thing that helps.',
+              'Art therapists use drawing because some feelings are hard to put into words. Getting the feeling out onto paper puts a little distance between you and it, so you can look at it instead of being inside it. Skill doesn’t matter at all. What helps is the making, not how it turns out.',
             ],
           },
           {
@@ -1300,10 +1371,29 @@ export const library: Group[] = [
           {
             title: 'Give your worries an appointment',
             body: 'Pick fifteen minutes later today as worry time. When a worry shows up before then, jot it down and tell it, “Not now, later.” When the time comes, many won’t seem urgent anymore.',
-            from: 'CBT',
+            from: 'MCT',
             more: [
               'Choose the same fifteen-minute slot each day, not too close to bedtime. During the day, jot down worries as they come and say “later.” At worry time, go through the list: plan what you can do something about, and let the rest go. When the time is up, stop, even mid-worry.',
-              'This CBT technique is called worry postponement. Stopping worry is hard, but delaying it is easier. Many people find that by the time worry time comes, most of the list feels less urgent. It also shows you that you have more say over worry than it seems.',
+              'This is called worry postponement, and it’s used in both metacognitive therapy and CBT. Stopping worry is hard, but delaying it is easier. Many people find that by the time worry time comes, most of the list feels less urgent. It also shows you that you have more say over worry than it seems.',
+            ],
+          },
+          {
+            title: 'Ask if the worrying is helping',
+            body: 'Going over things can feel useful, even responsible. Ask honestly: has it solved anything yet? If not, you’re allowed to leave it alone.',
+            from: 'MCT',
+            more: [
+              'Write down what you believe the worrying does for you: “It keeps me prepared,” “If I stop, I’ll miss something,” “It shows I care.” Then look back over the last few days. Did it actually prepare you, or just wear you out? Next time a worry arrives, try leaving it alone for ten minutes, without arguing with it, and see what really happens.',
+              'Metacognitive therapy works on beliefs about thinking itself. Many people keep worrying and brooding because, underneath, they believe it helps, or that they couldn’t stop if they tried. Testing those beliefs shows you that a thought can be left alone, and that you have more say over worry than it feels.',
+            ],
+          },
+          {
+            title: 'Weigh a harsh thought against what God says',
+            body: 'Write down the harshest thing depression says about you. Next to it, write what Scripture says to people who feel this way. Then write what you actually believe.',
+            verse: 'Psalm 34:18',
+            from: 'RCBT',
+            more: [
+              'Pick one thought, like “God must be tired of me” or “I’m beyond help.” Write it at the top of a page. Underneath, write a verse that speaks to it, such as Psalm 34:18. Then ask: if this verse is true, what does it say about my thought? Write a fairer version in your own words, like “I feel crushed, and God is near to the crushed.”',
+              'This is how religiously integrated CBT works: the same steps as a thought record, with your own faith as part of the evidence. Depression often turns faith into accusation, saying God is disappointed or far away. Checking those thoughts against what Scripture actually says can loosen their grip.',
             ],
           },
           {
@@ -1361,6 +1451,7 @@ export const library: Group[] = [
           {
             title: 'Let music meet you, then lift you',
             body: 'Music therapists start with a song that matches your mood, then play slightly brighter ones. Try one song that sounds how you feel, then move to these. If sad songs keep you stuck, skip straight here.',
+            from: 'music therapy',
             links: [
               { href: spotify('37i9dQZF1DX3rxVfibe1L0'), label: 'Mood Booster on Spotify' },
               { href: ytm('RDCLAK5uy_mAN54iG7e4mH1GxlhPRHopQCW5eXg17LI'), label: 'Ultimate Feel-Good on YouTube Music' },
@@ -1438,6 +1529,7 @@ export const library: Group[] = [
           {
             title: 'Dance to three songs',
             body: 'In a review of over 200 trials, dancing was among the kinds of exercise that eased depression most. Nobody has to see.',
+            from: 'dance therapy',
             links: [
               { href: spotify('37i9dQZF1DXaXB8fQg7xif'), label: 'Dance Party on Spotify' },
               { href: ytm('RDCLAK5uy_lvhDOHjoj-PTrwErtypf8M1FMmSiVpjkI'), label: 'Dance Pop Fitness on YouTube Music' },
@@ -1445,6 +1537,15 @@ export const library: Group[] = [
             more: [
               'Close the door, put on three songs you like, and move however you want. It doesn’t need to look good or follow any steps. If three feels like too many, do one. If you’d like company, ask someone to join you.',
               'Dancing combines exercise, music and often other people, and each of those helps mood in its own way. That may be why it did so well in the review: it gets you moving without feeling like a workout.',
+            ],
+          },
+          {
+            title: 'Move the way you feel',
+            body: 'Put on a song that matches your mood and let your body show how you feel. Then put on a brighter song and let the movement change with it.',
+            from: 'dance therapy',
+            more: [
+              'Close the door. For the first song, move the way the feeling wants to: slow, heavy, curled up, restless, whatever is true. For the second, choose something a little lighter and let your movements grow a little bigger. Stop after two or three songs, and notice whether anything has shifted.',
+              'Dance movement therapists see the body and feelings as closely linked: how you feel shows in how you move, and changing how you move can change how you feel. Starting with your mood as it is, then shifting, means you don’t have to pretend to be fine first.',
             ],
           },
         ],
@@ -1455,7 +1556,7 @@ export const library: Group[] = [
           {
             title: 'Do one thing you used to enjoy',
             body: 'Badly, briefly, without needing to enjoy it. Joy often comes back after the doing.',
-            from: 'CBT',
+            from: 'BA',
             more: [
               'Make a list of things you used to enjoy, big and small. Pick the easiest and do it for a short time, even badly. Afterwards, rate from 0 to 10 how much you enjoyed it and how much you felt you’d achieved. Plan another one for tomorrow.',
               'This is behavioural activation, a central part of CBT for depression. Depression waits to feel enjoyment before acting, but enjoyment usually returns after you act. Rating it afterwards often shows it went a bit better than you expected.',
@@ -1490,10 +1591,10 @@ export const library: Group[] = [
           {
             title: 'Plan tomorrow’s one thing',
             body: 'Write down one small task for tomorrow, so morning-you doesn’t have to decide.',
-            from: 'CBT',
+            from: 'BA',
             more: [
               'Before bed, write one small task for tomorrow on a sticky note or in your phone. Make it specific: not “sort my life out” but “send that email at 10.” Put it where you’ll see it first thing. When it’s done, tick it off.',
-              'Depression makes decisions feel exhausting, especially in the morning. Deciding the night before takes that weight off. CBT for depression uses planning like this because following a plan is easier than making a decision.',
+              'Depression makes decisions feel exhausting, especially in the morning. Deciding the night before takes that weight off. Behavioural activation uses planning like this because following a plan is easier than making a decision.',
             ],
           },
         ],
@@ -1553,7 +1654,7 @@ export const library: Group[] = [
           {
             title: 'Solve one problem on paper',
             body: 'Write the problem in one sentence. List every possible fix, even silly ones. Cross out the worst, pick one, and write down its first step. Do the step, then see how it went.',
-            from: 'CBT',
+            from: 'PST',
             more: [
               'Write the problem in one clear sentence. List every possible solution without judging any of them. Note a pro and a con for each. Pick the most workable one, break it into small steps, and do the first. Afterwards, ask whether it helped. If not, try the next one on the list.',
               'This is problem-solving, a structured approach with good evidence for depression. Depression makes problems feel huge and tangled. Breaking one down on paper makes it manageable and turns worry into a plan.',
@@ -1611,7 +1712,7 @@ export const library: Group[] = [
           {
             title: 'Plan a few things for the week',
             body: 'Put three small things in your calendar: one you enjoy, one that gives you a sense of getting something done, and one with another person. Do them whether you feel like it or not.',
-            from: 'CBT',
+            from: 'BA',
             more: [
               'Open your calendar and give each of the three a specific day and time. Keep them small enough that you’ll actually do them. Afterwards, rate each from 0 to 10 for how much you enjoyed it and how much you got done. Use what you learn to plan next week.',
               'This is activity scheduling, a key part of behavioural activation. Planned things are far more likely to happen than things you wait to feel like doing. The mix matters too, because pleasure, achievement and connection each help mood in their own way.',
@@ -1620,10 +1721,19 @@ export const library: Group[] = [
           {
             title: 'Track what lifts you',
             body: 'For a few days, write down what you did every few hours and rate your mood from 0 to 10. Patterns show up: what helps and what drains you. Do more of what helps.',
-            from: 'CBT',
+            from: 'BA',
             more: [
               'Use a notebook or your phone. Every two or three hours, write a few words about what you were doing and a mood rating. After three or four days, look back. Circle what came before the higher numbers, and what came before the lower ones.',
               'Activity monitoring is the first step of behavioural activation. Depression blurs days together until it feels as if nothing makes a difference. Writing it down shows what actually helps and what drains you, so you can plan more of the first and less of the second.',
+            ],
+          },
+          {
+            title: 'Make a playlist for hard days',
+            body: 'On a better day, build a playlist that starts where a low day sits and climbs slowly toward hope. Then it’s ready when you need it.',
+            from: 'music therapy',
+            more: [
+              'Start with two or three songs that sound how a hard day feels. Follow them with songs that are a little steadier, then a little warmer, and end with a few that lift you or remind you what you’re living for. Worship songs work well near the end. Keep it to about twenty minutes, and save it somewhere you can find quickly.',
+              'This builds the music therapist’s iso principle into something you can use on your own: meet the mood first, then move it gently. On a low day it’s hard to choose anything, so making the choices ahead of time means all you have to do is press play.',
             ],
           },
         ],
