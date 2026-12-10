@@ -9,3 +9,7 @@ not_found_handling = "404-page"
 [[routes]]
 pattern = "depressed.bysnstudio.com"
 custom_domain = true
+
+[[routes]]
+pattern = "takejoy.bysnstudio.com"
+custom_domain = true

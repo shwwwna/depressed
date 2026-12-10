@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { feelings } from '../data/content';
+
+const pages = [
+  { href: '/', label: 'Home' },
+  { href: '/things-to-try/', label: 'Things to try' },
+  { href: '/readings/', label: 'Something to read' },
+  { href: '/plan/', label: 'Your safety plan' },
+  { href: '/help/', label: 'Get help now' },
+  { href: '/about/', label: 'About' },
+];
+---
+<Base title="Sitemap" description="Every page on the site in one list.">
+  <Fragment slot="head">
+    <h1>Sitemap</h1>
+    <p class="lead">Every page on the site in one list.</p>
+  </Fragment>
+  <div class="wrap">
+    <div class="prose">
+      <section aria-labelledby="pages">
+        <h2 id="pages">Pages</h2>
+        <ul>
+          {pages.map((p) => <li><a class="link" href={p.href}>{p.label}</a></li>)}
+        </ul>
+      </section>
+      <section aria-labelledby="now">
+        <h2 id="now">What’s it like right now?</h2>
+        <ul>
+          {feelings.map((f) => <li><a class="link" href={`/now/${f.slug}/`}>{f.label}</a></li>)}
+        </ul>
+      </section>
+    </div>
+  </div>
+</Base>
