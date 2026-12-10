@@ -10,7 +10,7 @@ interface Props { title: string; description: string; current?: 'try' | 'read' |
 const { title, description, current } = Astro.props;
 const site = 'https://depressed.bysnstudio.com';
 const canonical = new URL(Astro.url.pathname, site).href;
-const fullTitle = Astro.url.pathname === '/' ? title : `${title} | depressed`;
+const fullTitle = Astro.url.pathname === '/' ? title : `${title} | Take joy`;
 ---
 <!doctype html>
 <html lang="en">
@@ -27,11 +27,12 @@ const fullTitle = Astro.url.pathname === '/' ? title : `${title} | depressed`;
     <meta property="og:image" content={`${site}/icons/og.png`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="depressed: One small step for a heavy day." />
+    <meta property="og:image:alt" content="Take joy: One small step for a heavy day." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#f9f6f1" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#060b14" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <script is:inline>
@@ -50,7 +51,7 @@ const fullTitle = Astro.url.pathname === '/' ? title : `${title} | depressed`;
     <a class="skip" href="#main">Skip to content</a>
     <header class="bar">
       <div class="wrap bar__in">
-        <a class="wordmark" href="/" aria-label="depressed, home">depressed</a>
+        <a class="wordmark" href="/" aria-label="Take joy, home">Take joy</a>
         <nav aria-label="Main">
           <ul class="nav">
             <li><a href="/things-to-try/" aria-current={current === 'try' ? 'page' : undefined}>Things to try</a></li>

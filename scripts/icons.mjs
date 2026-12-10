@@ -1,29 +1,54 @@
 // Renders the app icons and the share image into public/icons. Run: `node scripts/icons.mjs`.
-// The mark: night over a low horizon, one window still lit.
+// The mark: a sunset behind a ridge, in the colours of the dawn photo at the top of every page.
 import sharp from 'sharp';
 import { mkdir, writeFile } from 'node:fs/promises';
 
-const NIGHT = '#070c16', LAND = '#03060d', HILL = '#1a2234', WINDOW = '#f0cf96'; // the app mark
+const TOP = '#4d6f8f', MID = '#9b8aa8', LOW = '#eea58f', GLOW = '#ffd9b0', SUN = '#fff0d8', RIDGE = '#33465f';
 const out = new URL('../public/icons/', import.meta.url);
 await mkdir(out, { recursive: true });
 
-const mark = (size, pad = 0) => {
-  const s = size, p = pad;
-  const inner = s - p * 2;
-  const y = p + inner * 0.66;
+// pad > 0 is the maskable icon: square, with the art inside the safe zone. Otherwise rounded corners.
+const mark = (s, pad = 0) => {
+  const inner = s - pad * 2, cx = s / 2, y = pad + inner * 0.66, r = inner * 0.2;
+  const ridge = `M0 ${y + inner * 0.02} C ${s * 0.18} ${y - inner * 0.06} ${s * 0.3} ${y - inner * 0.05} ${s * 0.45} ${y + inner * 0.005} S ${s * 0.75} ${y - inner * 0.07} ${s} ${y - inner * 0.01} V ${s} H 0 Z`;
+  const round = !pad;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${s} ${s}" width="${s}" height="${s}">
-  <rect width="${s}" height="${s}" rx="${pad ? 0 : s * 0.22}" fill="${NIGHT}"/>
-  <path d="M0 ${y} Q ${s * 0.5} ${y - inner * 0.07} ${s} ${y} V ${s} H 0 Z" fill="${LAND}"/>
-  <path d="M0 ${y} Q ${s * 0.5} ${y - inner * 0.07} ${s} ${y}" fill="none" stroke="${HILL}" stroke-width="${s * 0.012}"/>
-  <rect x="${p + inner * 0.6}" y="${y - inner * 0.17}" width="${inner * 0.07}" height="${inner * 0.07}" rx="${inner * 0.008}" fill="${WINDOW}"/>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${TOP}"/><stop offset="${(y / s) * 0.6}" stop-color="${MID}"/><stop offset="${y / s}" stop-color="${LOW}"/></linearGradient>
+    <radialGradient id="glow" cx="${cx}" cy="${y}" r="${inner * 0.42}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${GLOW}" stop-opacity="0.7"/><stop offset="1" stop-color="${GLOW}" stop-opacity="0"/></radialGradient>
+    ${round ? `<clipPath id="c"><rect width="${s}" height="${s}" rx="${s * 0.22}"/></clipPath>` : ''}
+  </defs>
+  <g${round ? ' clip-path="url(#c)"' : ''}>
+    <rect width="${s}" height="${s}" fill="url(#sky)"/>
+    <rect width="${s}" height="${s}" fill="url(#glow)"/>
+    <circle cx="${cx}" cy="${y}" r="${r}" fill="${SUN}"/>
+    <path d="${ridge}" fill="${RIDGE}"/>
+  </g>
 </svg>`;
 };
 
 await writeFile(new URL('icon.svg', out), mark(512));
 for (const [name, size, pad] of [['icon-192.png', 192, 0], ['icon-512.png', 512, 0], ['apple-touch-icon.png', 180, 0], ['icon-maskable-512.png', 512, 80]]) {
-  const svg = pad ? mark(size, pad).replace(/rx="0"/, '') : mark(size).replace(/rx="[^"]+"/, ''); // PNGs are square; the OS rounds them
+  const svg = pad ? mark(size, pad) : mark(size).replace(/ clip-path="url\(#c\)"/, ''); // PNGs are square; the OS rounds them
   await sharp(Buffer.from(svg)).png().toFile(new URL(name, out).pathname.replace(/^\/(\w:)/, '$1'));
 }
+
+// Favicons at the site root: a new address from the old /icons/icon.svg, so browsers and the service
+// worker don't keep showing a cached old mark, plus favicon.ico for browsers that ask for it by name.
+const root = new URL('../public/', import.meta.url);
+await writeFile(new URL('favicon.svg', root), mark(512));
+const sizes = [16, 32, 48];
+const pngs = await Promise.all(sizes.map((z) => sharp(Buffer.from(mark(512))).resize(z, z).png().toBuffer()));
+const head = Buffer.alloc(6 + 16 * sizes.length);
+head.writeUInt16LE(1, 2); head.writeUInt16LE(sizes.length, 4); // ICO header: type 1 (icon), image count
+let offset = head.length;
+sizes.forEach((z, i) => { // one directory entry per PNG: size, colour planes, bits per pixel, byte length, offset
+  const e = 6 + 16 * i;
+  head.writeUInt8(z, e); head.writeUInt8(z, e + 1); head.writeUInt16LE(1, e + 4); head.writeUInt16LE(32, e + 6);
+  head.writeUInt32LE(pngs[i].length, e + 8); head.writeUInt32LE(offset, e + 12);
+  offset += pngs[i].length;
+});
+await writeFile(new URL('favicon.ico', root), Buffer.concat([head, ...pngs]));
 
 // Share image: the dawn photo from the top of every page, under the same light haze, with the
 // headline in the page's ink. Colours are the light-theme tokens in src/styles/tokens.css, as hex.
