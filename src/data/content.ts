@@ -320,6 +320,59 @@ export const feelings: Feeling[] = [
     ],
   },
   {
+    slug: 'dont-want-anything',
+    label: 'I don’t want to do anything',
+    positive: 'I can do one small thing',
+    thought: 'Not wanting to do anything is a symptom, not a flaw in me. I don’t have to want to. I can do one small thing and let the wanting catch up later, and real rest is allowed too.',
+    group: 'Heavy and stuck',
+    title: 'You don’t have to want to.',
+    intro: 'Depression takes away the wanting first. We’ll work around it, not wait for it.',
+    steps: [
+      {
+        title: 'Check what your body needs.',
+        body: 'Are you hungry, thirsty, exhausted or unwell? Look after that first. It may be rest you need, not a push.',
+        more: [
+          'Ask yourself four quick questions: When did I last eat? Have I had water? How did I sleep? Am I ill or in pain? If one of those is the problem, deal with it first: eat, drink, nap for twenty minutes, take what you need for the pain.',
+          'Not wanting to do anything can come from depression, but it can also be a body that’s run down. Sorting out the basics tells you which it is. If you still don’t want to do anything once they’re met, the next steps are for that.',
+        ],
+      },
+      {
+        title: 'Change your state, not your to-do list.',
+        body: 'Put on a song, stand up, open a window. Shift how your body feels before asking it to do anything.',
+        more: [
+          'Pick one: put on a song with a beat, stand up and stretch, open a window and breathe the air, step outside for a minute, splash water on your face. Don’t try to be productive. Just change how your body feels.',
+          'When you’re flat, even small tasks feel like climbing a hill. Music, movement, fresh air and light all nudge your energy up a little. It’s often easier to do something once your body is a notch more awake.',
+        ],
+      },
+      {
+        title: 'Follow the plan, not the mood.',
+        body: 'Decide one thing and a time for it, like “3pm: walk to the shop.” When the time comes, do it whether you feel like it or not.',
+        from: 'BA',
+        more: [
+          'Write down one small activity and a set time: “11am: shower,” “4pm: call Mum,” “after lunch: ten minutes outside.” When the time comes, do it, even if you don’t feel like it. Afterwards, rate your mood from 0 to 10, before and after.',
+          'Behavioural activation teaches you to act on a plan rather than on how you feel, because depression makes the feeling of “I don’t want to” almost constant. People often find their mood rises a little after doing the thing, even when they didn’t want to start.',
+        ],
+      },
+      {
+        title: 'Do it next to someone.',
+        body: 'Ask someone to sit with you, call while you tidy, or come for a short walk.',
+        more: [
+          'Message someone: “I’m having a flat day. Would you come for a walk, or stay on the phone while I make lunch?” You can also go somewhere with other people around, like a café or library, and do one small thing there.',
+          'It’s much easier to do something with someone beside you. Company adds a little energy and accountability without pressure, and time with people is itself one of the things depression makes us drop.',
+        ],
+      },
+      {
+        title: 'Rest on purpose.',
+        body: 'If you rest, call it rest and give it an end. Jesus told his tired friends to come away and rest a while.',
+        verse: 'Mark 6:31',
+        more: [
+          'If you decide to rest, do it properly: set a time, like forty minutes, and choose something restful rather than numbing, such as lying down with quiet music, sitting outside, or reading something gentle. When the time is up, do one small thing.',
+          'Jesus didn’t shame his disciples for being worn out. He took them somewhere quiet. Rest you choose, with an end, refreshes you. Drifting without a plan usually leaves you feeling worse. The difference is often just deciding.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'stuck',
     label: 'I can’t make myself start',
     positive: 'I can make a start',
