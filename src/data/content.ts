@@ -254,6 +254,60 @@ export const feelings: Feeling[] = [
     ],
   },
   {
+    slug: 'why-bother',
+    label: 'Why bother? Life is not worth it, I don’t want to put in the effort',
+    positive: 'Life is worth it, and I can put in a little effort',
+    title: 'You don’t have to want to.',
+    intro: 'Depression drains the point out of everything first. We’ll go small enough that the effort barely counts.',
+    steps: [
+      {
+        title: 'Check how dark it is.',
+        body: 'If “not worth it” has turned into thinking about ending your life, please talk to someone today.',
+        link: HELP,
+        more: [
+          'Ask yourself honestly: is this “I can’t be bothered,” or is it “I don’t want to be here”? If it’s the second, tell someone now: a friend, a family member, a pastor, a doctor or a helpline. If you think you might act on it, go to the nearest emergency room or ask someone to take you.',
+          'Feeling that life isn’t worth it is common in depression, and it often comes before thoughts of suicide. Naming it early, while it’s still “why bother,” makes it much easier to get help in time.',
+        ],
+      },
+      {
+        title: 'Hear it as depression talking.',
+        body: 'Say, “I’m having the thought that nothing is worth it.” It’s a thought, not a verdict.',
+        from: 'ACT',
+        more: [
+          'Say the thought slowly with “I’m having the thought that…” in front of it. Notice how it sounds when you hold it a little further away. You don’t have to argue with it or believe the opposite. Just notice it’s a thought, and that you’re the one noticing.',
+          'ACT calls this defusion. Depression doesn’t only lower mood, it lowers the sense that anything is worth doing, and it presents that as a fact about life. Seeing it as a symptom loosens its grip, even when the feeling stays.',
+        ],
+      },
+      {
+        title: 'Do it without wanting to.',
+        body: 'Pick something that takes two minutes. Do it badly, half-heartedly, unwillingly. It still counts.',
+        from: 'BA',
+        more: [
+          'Choose something tiny with a clear end: drink a glass of water, put one thing away, step outside the door. Don’t wait to feel like it. When it’s done, rate from 0 to 10 how you feel. Even a change from 2 to 3 is worth noticing.',
+          'Behavioural activation is built on the finding that motivation usually follows action, not the other way round. “Why bother” is what depression says before you start. Small, finished actions are how the reasons slowly come back.',
+        ],
+      },
+      {
+        title: 'Remember one thing that mattered.',
+        body: 'A person, a place, something you once cared about. You don’t have to feel it now, just remember it.',
+        from: 'ACT',
+        more: [
+          'Think of a time something felt worth it: someone you loved, work you were proud of, a place you felt at home. Write down what it was and why it mattered. Then ask: what’s one very small thing I could do today in that direction?',
+          'ACT calls these values: what you want your life to be about, even when you can’t feel it. Depression mutes the feeling, but the things that mattered to you are still there underneath. Acting toward them, in tiny ways, is how the feeling tends to return.',
+        ],
+      },
+      {
+        title: 'Let God hold the effort.',
+        body: 'You don’t have to have the strength today. His mercies are new every morning, whatever you manage.',
+        verse: 'Lamentations 3:22-23',
+        more: [
+          'Read the verse slowly. If you want to pray, keep it short: “I don’t have it in me today. Please carry what I can’t.” That’s enough.',
+          'Lamentations was written in the middle of ruin, by someone who had lost almost everything. Hope there isn’t built on how much they could do. It rests on God’s faithfulness, which doesn’t run out when your energy does.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'racing',
     label: 'My mind won’t slow down',
     positive: 'My mind can slow down',
