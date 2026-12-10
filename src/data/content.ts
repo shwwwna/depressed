@@ -993,6 +993,61 @@ export const feelings: Feeling[] = [
     ],
   },
   {
+    slug: 'dont-deserve',
+    label: 'I don’t deserve anything',
+    positive: 'I’m allowed good things',
+    thought: 'Food, rest, help and kindness aren’t prizes I have to earn. Everyone needs them, me included, even on days I feel I’ve done nothing right.',
+    group: 'How I see myself',
+    title: 'Care isn’t something you earn.',
+    intro: 'Depression often says you don’t deserve food, rest, help or anything good. Let’s look at where that rule comes from.',
+    steps: [
+      {
+        title: 'Find the rule underneath.',
+        body: 'Finish the sentence: “I only deserve good things if…” Then ask if you’d hold anyone else to that.',
+        from: 'CBT',
+        more: [
+          'Write down the rule as it sounds in your head: “I only deserve rest if I’ve been productive,” “I don’t deserve help unless I’ve fixed everything myself.” Then ask: would I say that to a friend? Write a fairer version, like “Everyone needs rest, whether or not the day went well.”',
+          'CBT calls these rules for living. They often formed early and feel like plain truth, but they’re harsh standards we wouldn’t apply to anyone else. Writing them down lets you see them clearly and choose a kinder rule.',
+        ],
+      },
+      {
+        title: 'Meet one need as a need, not a reward.',
+        body: 'Eat, drink, rest or wash today, not because you earned it, but because bodies need it.',
+        more: [
+          'Pick the need you’ve been putting off: a proper meal, a glass of water, sleep, a shower, a doctor’s appointment. Do it today. If the thought comes, “I haven’t earned this,” answer it: “This isn’t a reward. It’s a need.”',
+          'Feeling undeserving often shows up as quiet self-neglect: skipped meals, no rest, ignored pain. That makes depression worse. Meeting basic needs doesn’t depend on how good you’ve been, any more than a plant has to earn water.',
+        ],
+      },
+      {
+        title: 'Receive one small good thing.',
+        body: 'Let someone do something kind for you, or give yourself a small pleasure, without paying it back.',
+        from: 'CFT',
+        more: [
+          'When someone offers help or a kind word today, say “thank you” and stop there, without explaining, refusing or making up for it. Or choose one small pleasure for yourself: a favourite drink, a song, sitting in the sun. Notice the urge to push it away, and let the good thing stay anyway.',
+          'Compassion-focused therapy finds that people who are hard on themselves often struggle to receive kindness, and can even feel uneasy when it comes. Practising receiving, in small doses, makes it gradually easier to accept care from others and from yourself.',
+        ],
+      },
+      {
+        title: 'Ask for help you feel you don’t deserve.',
+        body: 'Tell one person you’re struggling. Needing help isn’t something you have to qualify for.',
+        link: HELP,
+        more: [
+          'Choose someone safe and say it simply: “I’ve been feeling like I don’t deserve anything, and it’s getting hard.” If there’s something specific you need, like a meal, a lift or company, ask for it. If the feeling has turned into thoughts of not deserving to live, tell someone today.',
+          'Feeling undeserving stops people asking for help just when they need it most. Help isn’t a prize for being good enough. It’s what people do for each other, and most people are glad to be asked.',
+        ],
+      },
+      {
+        title: 'Mercy is never deserved.',
+        body: 'That’s what makes it mercy. God’s mercies are new every morning, including this one.',
+        verse: 'Lamentations 3:22-23',
+        more: [
+          'Read the verse slowly. If you want to pray, say honestly: “I don’t feel I deserve anything.” Then ask God to help you receive what he gives anyway.',
+          'Mercy, by definition, isn’t earned. The Bible’s whole story of grace is about God giving good things to people who couldn’t deserve them. You don’t have to become deserving first. You’re invited to receive.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'bad-person',
     label: 'I feel like a bad person',
     positive: 'I’m not a bad person',
