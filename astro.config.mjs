@@ -7,13 +7,16 @@ import { join, relative, sep } from 'node:path';
 
 // After each build, write dist/sw.js with every built file precached, so the whole site
 // works offline after the first visit. The cache name changes whenever any file changes.
+/** @returns {import('astro').AstroIntegration} */
 function serviceWorker() {
   return {
     name: 'service-worker',
     hooks: {
       'astro:build:done': async ({ dir }) => {
         const root = fileURLToPath(dir);
+        /** @type {string[]} */
         const files = [];
+        /** @param {string} d */
         const walk = async (d) => {
           for (const e of await readdir(d, { withFileTypes: true })) {
             const p = join(d, e.name);

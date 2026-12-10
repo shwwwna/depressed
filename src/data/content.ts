@@ -308,6 +308,59 @@ export const feelings: Feeling[] = [
     ],
   },
   {
+    slug: 'world',
+    label: 'The world, the country, it’s hopeless (the economy, the climate). We’re all gonna suffer and die',
+    positive: 'There is still good to do, and hope in the world',
+    title: 'It’s heavy. You don’t have to carry all of it.',
+    intro: 'The problems are real. The certainty that it all ends badly is the part we can look at.',
+    steps: [
+      {
+        title: 'Put the news down for today.',
+        body: 'Close the feed. If you want to stay informed, pick one time and one source tomorrow.',
+        more: [
+          'Close the news and social apps, or move them off your home screen. Turn off breaking-news alerts. If you want to keep up, choose one short window a day, like fifteen minutes after lunch, and one reliable source rather than a feed.',
+          'Feeds favour the most alarming stories because they hold attention, so heavy scrolling shows you more of the worst and almost none of what’s going right. Studies link long stretches of crisis news with more anxiety and low mood. Choosing when you look puts you back in charge of how much you take in.',
+        ],
+      },
+      {
+        title: 'Separate the facts from the forecast.',
+        body: '“Prices are rising” is a fact. “We’re all doomed” is a prediction. Write each down on its own.',
+        from: 'CBT',
+        more: [
+          'Write the fear as it sounds in your head. Underline the parts that are facts you could check, and circle the parts that are predictions: “all,” “hopeless,” “nothing will ever.” For each prediction, ask: do I know this, or does it feel certain because I’m low?',
+          'Depression and anxiety turn hard facts into sure catastrophes. CBT calls this catastrophising. The problems don’t go away when you look closely, but “this is serious and uncertain” is easier to live with, and to act on, than “it’s already over.”',
+        ],
+      },
+      {
+        title: 'Do one thing within reach.',
+        body: 'Not the whole world. One bill sorted, one neighbour helped, one small change at home.',
+        from: 'PST',
+        more: [
+          'Split the worry into what you can affect and what you can’t. For the first part, pick one step for this week: look over your budget, ask about a payment plan, help someone nearby, join a local group, plant something. Write it down and do it.',
+          'Problem-solving therapy works by turning overwhelming problems into small, concrete steps. Research on climate and economic worry finds that taking action, especially alongside others, eases despair more than avoiding the subject does. You can’t fix everything. You can do your part.',
+        ],
+      },
+      {
+        title: 'Find people who care too.',
+        body: 'Despair grows in isolation. Talk to someone who shares the worry, or join people doing something about it.',
+        more: [
+          'Tell a friend, family member or someone at church what’s been weighing on you. Ask how they hold it. If you can, find a group working on what worries you: a community garden, a food bank, a savings circle, a local campaign.',
+          'Big problems feel hopeless when we face them alone. Working with others spreads the weight and shows that people are still trying, which is one of the most reliable sources of hope there is. If the despair has turned into not wanting to be here, please tell someone today.',
+        ],
+        link: HELP,
+      },
+      {
+        title: 'Remember who walks through it with you.',
+        body: 'The psalmist doesn’t pretend the valley isn’t dark. He says he won’t walk it alone.',
+        verse: 'Psalm 23:4',
+        more: [
+          'Read the verse slowly. If you want to pray, name what frightens you about the world, plainly, then say: “You are with me.”',
+          'Scripture doesn’t promise an easy world. It was written through famine, war, exile and collapse. Its hope isn’t that nothing bad will happen, but that God is present in it and hasn’t given up on the world he made. That’s a hope you can hold without ignoring the news.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'racing',
     label: 'My mind won’t slow down',
     positive: 'My mind can slow down',
