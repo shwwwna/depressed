@@ -10,6 +10,7 @@ const REFS = [
   'Isaiah 42:3', 'Lamentations 3:22-23', 'Mark 6:31', 'Romans 8:26', '1 Peter 5:7', 'Deuteronomy 31:8',
   'Ecclesiastes 4:10', 'Galatians 6:2', 'Psalm 56:3', 'Matthew 6:34', 'Psalm 94:19', 'Isaiah 43:18-19',
   'Philippians 4:6-7', 'Psalm 8:3-4',
+  '1 John 1:9', '2 Corinthians 12:9', 'Ephesians 2:10', 'Galatians 6:9', 'Isaiah 26:3', 'Isaiah 41:10', 'Jeremiah 29:7', 'John 14:27', 'Joshua 1:9', 'Matthew 11:28', 'Matthew 6:26', 'Philippians 3:13-14', 'Proverbs 16:3', 'Psalm 103:14', 'Psalm 127:2', 'Psalm 139:14', 'Psalm 139:9-10', 'Psalm 30:5', 'Psalm 40:1-2', 'Psalm 46:10', 'Romans 15:13', 'Zephaniah 3:17',
 ];
 const PARAMS = {
   'include-passage-references': 'false', 'include-verse-numbers': 'false', 'include-first-verse-numbers': 'false',
@@ -20,7 +21,7 @@ const PARAMS = {
 // Quoting part of a passage leaves loose edges; trim them without changing the wording.
 function tidy(ref, text) {
   let t = text;
-  if (ref.startsWith('Psalm 13:')) t = t.replace(/^To the choirmaster\. A Psalm of David\. /, ''); // superscription, not the verse
+  if (/^Psalm \d+:1\b/.test(ref)) t = t.replace(/^To the choirmaster\. A Psalm of David\. /, ''); // superscription, not the verse
   const opens = (t.match(/“/g) || []).length, closes = (t.match(/”/g) || []).length;
   if (closes > opens) t = t.replace(/”$/, ''); // quote that opened in an earlier verse
   if (opens > closes) t = t.replace(/^“/, ''); // quote that closes in a later verse
@@ -31,7 +32,12 @@ const out = {};
 for (const ref of REFS) {
   const qs = new URLSearchParams({ q: ref, ...PARAMS });
   // The proxy only answers allowed origins; localhost is on its list for development.
-  const res = await fetch(`${PROXY}?${qs}`, { headers: { Origin: 'http://localhost' } });
+  const get = () => fetch(`${PROXY}?${qs}`, { headers: { Origin: 'http://localhost' } });
+  let res = await get();
+  while (res.status === 429) {
+    await new Promise((r) => setTimeout(r, 10_000)); // rate limited: wait and try again
+    res = await get();
+  }
   if (!res.ok) throw new Error(`${ref}: ESV proxy ${res.status}`);
   const json = await res.json();
   // A reference with a gap (e.g. "1-2, 5") comes back as several passages; mark the gap with an ellipsis.

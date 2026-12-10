@@ -184,6 +184,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Let some light in.',
+        verse: 'Psalm 30:5',
         body: 'Open the curtains or switch on a light. Light tells your body it’s daytime.',
         more: [
           'Open the curtains wide, or sit near a window for a few minutes. If it’s still dark outside, switch on the brightest light you have. Later, if you can, step outside. Even a cloudy morning is far brighter than indoor light.',
@@ -229,6 +230,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Name five things you can see.',
+        verse: 'Psalm 46:10',
         body: 'Then four you can hear, three you can touch, two you can smell, one you can taste. Say them out loud if you can.',
         more: [
           'Go slowly. For each thing, add a detail: not just “a cup” but “a blue cup with a chip on the handle.” If you lose count, start again. It’s fine if it feels silly, or if you feel nothing while you do it.',
@@ -292,6 +294,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Do it without wanting to.',
+        verse: 'Galatians 6:9',
         body: 'Pick something that takes two minutes. Do it badly, half-heartedly, unwillingly. It still counts.',
         from: 'BA',
         more: [
@@ -330,6 +333,7 @@ export const feelings: Feeling[] = [
     steps: [
       {
         title: 'Check what your body needs.',
+        verse: 'Psalm 103:14',
         body: 'Are you hungry, thirsty, exhausted or unwell? Look after that first. It may be rest you need, not a push.',
         more: [
           'Ask yourself four quick questions: When did I last eat? Have I had water? How did I sleep? Am I ill or in pain? If one of those is the problem, deal with it first: eat, drink, nap for twenty minutes, take what you need for the pain.',
@@ -391,6 +395,7 @@ export const feelings: Feeling[] = [
     steps: [
       {
         title: 'Shrink it until it’s silly.',
+        verse: 'Proverbs 16:3',
         body: 'Not “write the report.” Just open the laptop. Just write one sentence.',
         from: 'BA',
         more: [
@@ -470,6 +475,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Stop counting the hours.',
+        verse: 'Psalm 127:2',
         body: 'Don’t check the time. Resting with your eyes closed still does you good.',
         from: 'CBT',
         more: [
@@ -533,6 +539,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Watch them pass. Don’t chase them.',
+        verse: 'Isaiah 26:3',
         body: 'You don’t have to solve every thought your mind makes. Notice it, let it go by, and skip the searching online.',
         from: 'MCT',
         more: [
@@ -596,6 +603,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Swap “why” for “what now”.',
+        verse: 'Philippians 3:13-14',
         body: 'Instead of “Why did I say that?”, ask “What can I do now?” If there’s something, like apologising or asking a question, write down the first step. If there isn’t, let the question go.',
         from: 'CBT',
         more: [
@@ -652,6 +660,7 @@ export const feelings: Feeling[] = [
     steps: [
       {
         title: 'Name it.',
+        verse: 'Isaiah 41:10',
         body: 'Say to yourself: “This is panic. My body’s alarm has gone off by mistake. It will pass.” The racing heart, shaky hands and tight chest are the alarm, not a sign of danger.',
         from: 'CBT',
         more: [
@@ -761,6 +770,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Then go, even scared.',
+        verse: 'Joshua 1:9',
         body: 'Avoiding it brings relief now and more dread later. Going anyway, nervous, is how fear shrinks. Afterwards, notice what actually happened.',
         from: 'CBT',
         more: [
@@ -814,6 +824,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Take three minutes.',
+        verse: 'John 14:27',
         body: 'Minute one: notice what you’re thinking and feeling, without changing it. Minute two: follow your breath in and out. Minute three: widen your attention to your whole body, sitting here.',
         from: 'MBCT',
         more: [
@@ -860,6 +871,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Do one thing within reach.',
+        verse: 'Jeremiah 29:7',
         body: 'Not the whole world. One bill sorted, one neighbour helped, one small change at home.',
         from: 'PST',
         more: [
@@ -916,6 +928,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Do one thing you can finish.',
+        verse: 'Ephesians 2:10',
         body: 'Small and done beats big and waiting. Rinse a cup, send one reply, make the bed.',
         from: 'BA',
         more: [
@@ -982,6 +995,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Write to yourself as a friend would.',
+        verse: 'Zephaniah 3:17',
         body: 'Imagine someone who loves you read your thoughts. What would they write back? Write it down.',
         from: 'CFT',
         more: [
@@ -1020,6 +1034,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Meet one need as a need, not a reward.',
+        verse: 'Matthew 6:26',
         body: 'Eat, drink, rest or wash today, not because you earned it, but because bodies need it.',
         more: [
           'Pick the need you’ve been putting off: a proper meal, a glass of water, sleep, a shower, a doctor’s appointment. Do it today. If the thought comes, “I haven’t earned this,” answer it: “This isn’t a reward. It’s a need.”',
@@ -1084,6 +1099,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'If something needs putting right, put it right.',
+        verse: '1 John 1:9',
         body: 'One apology, one repair, one honest conversation. Then let it be done.',
         more: [
           'If there’s a specific thing you regret, pick one small way to repair it: a short apology, giving something back, fixing what you can. Keep the apology simple: “I’m sorry I did that. I’d like to make it right.” Then stop going over it.',
@@ -1112,6 +1128,7 @@ export const feelings: Feeling[] = [
     steps: [
       {
         title: 'Act without waiting to feel ready.',
+        verse: '2 Corinthians 12:9',
         body: 'Let the doubt come along. Do the small thing anyway, shaky and unsure.',
         from: 'ACT',
         more: [
@@ -1211,6 +1228,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Thank your body for one thing it does.',
+        verse: 'Psalm 139:14',
         body: 'It carried you here. It breathes while you sleep. Spend three minutes on what it does, not how it looks.',
         more: [
           'Write down three things your body did for you today: walked you somewhere, hugged someone, tasted your breakfast, kept your heart beating. Pick one and stay with it for three minutes. Then think of one thing you value about yourself that has nothing to do with looks: your kindness, your humour, the way you listen.',
@@ -1274,6 +1292,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Tell someone how bad it is.',
+        verse: 'Galatians 6:2',
         body: 'If “burden” thoughts are turning into thoughts of not being here, please talk to someone today.',
         link: HELP,
         more: [
@@ -1311,6 +1330,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Go where people are.',
+        verse: 'Psalm 139:9-10',
         body: 'Loneliness tells you to hide, so do the opposite. A café, a church, a mall, a park bench. You don’t have to talk to anyone. Being near people helps.',
         from: 'DBT',
         more: [
@@ -1349,6 +1369,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Put one thing down.',
+        verse: 'Matthew 11:28',
         body: 'You may be carrying too much. Cancel, postpone or hand off one thing this week.',
         more: [
           'List what you’re carrying right now: work, family, money, health, church, other people’s problems. Pick one thing that can wait, be shared or be dropped. Send the message today: “I can’t do this right now. Can we move it?” or “Could you take this one?”',
@@ -1422,6 +1443,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Make a hope box.',
+        verse: 'Romans 15:13',
         body: 'Gather a few reasons to keep going: photos, kind messages, a verse, a song. Keep them in one place.',
         from: 'CBT',
         link: { href: '/plan/', label: 'Write your reasons in a safety plan' },
@@ -1497,6 +1519,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Tell someone today.',
+        verse: 'Psalm 40:1-2',
         body: 'Please don’t keep this to yourself. Tell someone near you, or call a crisis line now.',
         link: HELP,
         more: [
