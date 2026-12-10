@@ -1267,6 +1267,61 @@ export const feelings: Feeling[] = [
     ],
   },
   {
+    slug: 'giving-up',
+    label: 'I feel like giving up',
+    positive: 'I can keep going, one day at a time',
+    thought: 'I’m worn out from trying so hard for so long. I don’t have to fight everything at once. I can put something down, rest, and take just today.',
+    group: 'Alone or hopeless',
+    title: 'You’ve been carrying a lot.',
+    intro: 'Wanting to give up usually means you’re exhausted, not that you’ve failed. Let’s make the load lighter.',
+    steps: [
+      {
+        title: 'Ask what you want to give up.',
+        body: 'Is it a task, a hope, or your life? If it’s your life, please tell someone today.',
+        link: HELP,
+        more: [
+          'Finish the sentence honestly: “I want to give up on…” If the answer is a job, a plan, a relationship or a goal, the next steps can help. If it’s living, tell someone now: a friend, a family member, a pastor, a doctor or a crisis line. If you think you might act on it, go to the nearest emergency room.',
+          '“Giving up” can mean very different things, and the difference matters. Naming it clearly tells you whether you need rest and support, or urgent help. Both are reasons to reach out, not to keep it to yourself.',
+        ],
+      },
+      {
+        title: 'Put one thing down.',
+        body: 'You may be carrying too much. Cancel, postpone or hand off one thing this week.',
+        more: [
+          'List what you’re carrying right now: work, family, money, health, church, other people’s problems. Pick one thing that can wait, be shared or be dropped. Send the message today: “I can’t do this right now. Can we move it?” or “Could you take this one?”',
+          'Wanting to give up on everything is often a sign that the load is bigger than your current strength. Giving up one thing on purpose is different from collapsing. It frees energy for what matters most.',
+        ],
+      },
+      {
+        title: 'Shrink the time you’re facing.',
+        body: 'Not the next year. Just today. If today is too much, just the next hour.',
+        from: 'DBT',
+        more: [
+          'Say to yourself: “I only have to get through the next hour.” Plan that hour: eat something, rest, one small task. When it’s over, plan the next one. Don’t think about next month unless you have to.',
+          'DBT calls this one moment at a time. Exhaustion makes the whole future feel like one long, impossible stretch. Breaking it into small pieces makes it bearable, and you only ever live one piece at a time anyway.',
+        ],
+      },
+      {
+        title: 'Count what you’ve already come through.',
+        body: 'Write down the hard things you’ve survived. You’re still here after all of them.',
+        from: 'CBT',
+        more: [
+          'Make a list of hard times you’ve already got through: losses, illnesses, bad years, days you thought you couldn’t face. Next to each, write one thing that helped, even a little. Keep the list somewhere you can find it.',
+          'When you’re exhausted, your mind forgets how much you’ve already carried. A list of what you’ve survived is real evidence of strength you don’t feel right now, and it often points to what has helped before.',
+        ],
+      },
+      {
+        title: 'Let the Spirit pray for you.',
+        body: 'Too tired even to pray? You don’t have to find the words.',
+        verse: 'Romans 8:26',
+        more: [
+          'Read the verse slowly. If you can, just sigh, or say “help.” That’s enough. You can also ask someone else to pray for you today.',
+          'Paul writes that when we don’t know what to pray, the Spirit prays for us with groans too deep for words. Faith isn’t only for strong days. When you have nothing left, you’re still held.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'hopeless',
     label: 'I feel hopeless, like nothing will ever get better',
     positive: 'There is hope, and things can get better',
