@@ -1,0 +1,11 @@
+# Serves the static Astro build. Deploy with `npm run deploy`.
+name = "depressed"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./dist"
+not_found_handling = "404-page"
+
+[[routes]]
+pattern = "depressed.bysnstudio.com"
+custom_domain = true

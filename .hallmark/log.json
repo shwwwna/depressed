@@ -1,0 +1,26 @@
+[
+ {
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "ribbon",
+  "axes": "light/grotesk-sans/chromatic-teal",
+  "hero": "night band with headline over a static horizon of lit windows",
+  "nav": "top bar, wordmark and two links",
+  "footer": "one line, two links",
+  "imagery": "generated canvas horizon, no photographs",
+  "photos": [],
+  "entry": "feeling list",
+  "sections": [
+   "night band",
+   "feeling list",
+   "crisis panel"
+  ],
+  "signature": "the one-step panel",
+  "waived": [
+   "39b"
+  ],
+  "prompt": "depressed.bysnstudio.com: what to do when depressed",
+  "date": "2026-12-10",
+  "mode": "build"
+ }
+]

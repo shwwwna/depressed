@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Chevron from '../components/Chevron.astro';
+import { feelings } from '../data/content';
+---
+<Base title="What to do when you’re depressed" description="Small, doable steps for a heavy day, one at a time, with Scripture alongside. Free, private, works offline.">
+  <Fragment slot="head">
+    <h1 id="ask">What’s it like right now?</h1>
+    <p class="lead">Pick the closest one. We’ll take it one small step at a time.</p>
+  </Fragment>
+
+  <div class="wrap home-list">
+    <ul class="feelings" aria-labelledby="ask">
+      {feelings.map((f) => (
+        <li><a href={`/now/${f.slug}/`}><span>{f.label}</span><Chevron /></a></li>
+      ))}
+    </ul>
+
+    <p class="aside">Not sure where to start? <a class="link" href="/things-to-try/">Browse things to try</a>, sorted by how much energy you have.</p>
+    <p class="aside">Looking for something to read? <a class="link" href="/readings/">Bible passages for how you feel</a>.</p>
+  </div>
+</Base>
+

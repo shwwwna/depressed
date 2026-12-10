@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import Verse from '../components/Verse.astro';
+import More from '../components/More.astro';
+import Toc from '../components/Toc.astro';
+import { library } from '../data/content';
+import { anchor } from '../utils/anchor';
+---
+<Base title="Things to try" current="try" description="Small things that help when you’re depressed or anxious, from gentle exercise to calming music, sorted by how much energy you have, with Scripture alongside.">
+  <Fragment slot="head">
+    <h1>Things to try</h1>
+    <p class="lead">Sorted by how much energy you have. Start wherever you are.</p>
+  </Fragment>
+  <div class="toc-layout">
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="How much energy you have">
+      {library.map((g, i) => (
+        <button type="button" role="tab" id={`tab-${g.slug}`} aria-controls={g.slug} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{g.tab}</button>
+      ))}
+    </div>
+
+    {library.map((g) => (
+      <section class="group" id={g.slug} role="tabpanel" aria-labelledby={`tab-${g.slug}`}>
+        <div class="group__head">
+          <h2>{g.name}</h2>
+          <p>{g.line}</p>
+        </div>
+        <ul class="items">
+          {g.items.map((it) => (
+            <li id={anchor(it.title)}>
+              <h3>{it.title}</h3>
+              {it.from && <a class="from" href="/about/#methods">From {it.from}</a>}
+              <p>{it.body}</p>
+              <More about={it.title}>{it.more.map((m) => <p>{m}</p>)}</More>
+              {it.verse && <Verse ref={it.verse} />}
+              {it.links && (
+                <ul class="links">
+                  {it.links.map((l) => <li><a class="link" href={l.href}>{l.label}</a></li>)}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <p class="aside list-end">Want one step at a time instead? <a class="link" href="/">Pick how it feels right now</a>.</p>
+  </div>
+  <Toc entries={library.map((g) => ({ id: g.slug, label: g.name, items: g.items.map((it) => ({ id: anchor(it.title), label: it.title })) }))} />
+  </div>
+</Base>
+
+<script>
+  // Tabs over the three groups; the chosen group is kept in the hash. Without script, all three show in order.
+  // The contents list shows only the open group's items; following a link to an item in another group opens that group.
+  const tocEntries = [...document.querySelectorAll<HTMLElement>('.toc [data-entry]')];
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')!)!);
+  const select = (i: number, focus: boolean, user = true) => {
+    tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; });
+    panels.forEach((p, j) => { p.hidden = i !== j; });
+    tocEntries.forEach((e) => {
+      const open = e.dataset.entry === panels[i].id;
+      e.querySelector('ul')!.hidden = !open;
+      e.querySelector('a')!.toggleAttribute('aria-current', open);
+    });
+    if (user) history.replaceState(null, '', `#${panels[i].id}`);
+    if (focus) tabs[i].focus();
+  };
+  const panelFor = (hash: string) => {
+    const target = hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+    return target ? panels.findIndex((p) => p.contains(target)) : -1;
+  };
+  select(Math.max(0, panelFor(location.hash)), false, false);
+  if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+  addEventListener('hashchange', () => {
+    const i = panelFor(location.hash);
+    if (i < 0) return;
+    select(i, false, false);
+    document.getElementById(decodeURIComponent(location.hash.slice(1)))!.scrollIntoView();
+  });
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(i, false));
+    t.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); select((i + d + tabs.length) % tabs.length, true); }
+    });
+  });
+</script>

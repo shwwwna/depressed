@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { readings } from '../data/content';
+import web from '../data/web.json';
+import Toc from '../components/Toc.astro';
+import { anchor as id } from '../utils/anchor';
+
+const text: Record<string, { n: number; text: string }[]> = web;
+---
+<Base title="Something to read" current="read" description="Bible passages for when life feels too heavy: when you need a reason to go on, when you’re exhausted, or when you feel alone.">
+  <Fragment slot="head">
+    <h1>Something to read</h1>
+    <p class="lead">Find the heading closest to how you feel.</p>
+  </Fragment>
+  <div class="toc-layout">
+  <div class="wrap">
+    <nav class="jump" aria-label="Readings">
+      <ul>
+        {readings.map((g) => <li><a href={`#${id(g.title)}`}>{g.title}</a></li>)}
+      </ul>
+    </nav>
+    <div class="readings">
+      {readings.map((g) => (
+        <section id={id(g.title)}>
+          <h2>{g.title}</h2>
+          {g.passages.map((p) => (
+            <article>
+              <h3>{p.ref}</h3>
+              <blockquote class="verse">
+                <p>{text[p.ref].map((v) => <><sup>{v.n}</sup>{v.text} </>)}</p>
+                <cite>World English Bible</cite>
+              </blockquote>
+              <p><a class="link" href={p.href}>Read the chapter on Catena Bible</a></p>
+            </article>
+          ))}
+        </section>
+      ))}
+    </div>
+  </div>
+  <Toc entries={readings.map((g) => ({ id: id(g.title), label: g.title }))} />
+  </div>
+</Base>

@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import More from '../components/More.astro';
+---
+<Base title="About" description="What this site is, what it isn’t, and how it handles your privacy.">
+  <Fragment slot="head">
+    <h1>About this site</h1>
+    <p class="lead">Small things to try on a heavy day, with Scripture alongside.</p>
+  </Fragment>
+  <div class="wrap">
+    <div class="prose">
+      <section aria-labelledby="what">
+        <h2 id="what">What it is</h2>
+        <p>A free, simple place to go when you’re depressed or anxious and don’t know what to do next. The steps are small on purpose. Many people find that practical help and Scripture belong together, so they sit side by side here.</p>
+        <p>It isn’t therapy or medical advice, and it can’t replace a doctor, a counsellor or the people who love you. If you’re in danger, <a class="link" href="/help/">please call someone now</a>.</p>
+      </section>
+      <section id="methods" aria-labelledby="methods-title">
+        <h2 id="methods-title">Where the steps come from</h2>
+        <p>Some steps are marked with the therapy they come from, like <strong>From CBT</strong>. All of these are well-studied talking therapies, and these are small pieces of them you can try on your own.</p>
+        <p><strong>CBT</strong> (cognitive behavioural therapy) looks at how thoughts, feelings and actions feed each other.</p>
+        <More about="CBT">
+          <p>Its steps here help you question harsh or fearful thoughts, face what anxiety makes you avoid, and do small things before the motivation arrives.</p>
+          <p>With a therapist, CBT usually runs for between six and twenty weekly sessions. You work on specific problems, learn to spot the thinking patterns that keep low mood or anxiety going, and practise new skills between sessions. It has more research behind it than any other talking therapy for depression and anxiety.</p>
+        </More>
+        <p><strong>DBT</strong> (dialectical behaviour therapy) teaches skills for getting through strong feelings without making things worse.</p>
+        <More about="DBT">
+          <p>Its steps here calm your body quickly, get you through a wave of feeling, and help you accept a hard moment while still acting against it.</p>
+          <p>DBT was developed by the psychologist Marsha Linehan, first for people whose feelings were overwhelming enough to put them at risk. It teaches four groups of skills: mindfulness, getting through a crisis, managing emotions, and asking for what you need in relationships. A full programme usually combines a weekly skills group with individual therapy, but the skills themselves are now used much more widely.</p>
+        </More>
+        <p><strong>ACT</strong> (acceptance and commitment therapy) helps you hold painful thoughts more loosely instead of arguing with them.</p>
+        <More about="ACT">
+          <p>It also helps you keep doing what matters to you while those thoughts are still there.</p>
+          <p>Rather than trying to get rid of difficult thoughts and feelings, ACT teaches you to make room for them, see thoughts as thoughts, and stay in the present. Alongside that, you work out your values, what you want your life to stand for, and take small steps toward them. It has been studied for depression, anxiety and long-term pain, among other things, and the World Health Organization’s free guide Doing What Matters is based on it.</p>
+        </More>
+        <p><strong>MBCT</strong> (mindfulness-based cognitive therapy) uses short mindfulness practices to notice thoughts and feelings early, without getting pulled under by them.</p>
+        <More about="MBCT">
+          <p>It was designed to help people who have been depressed stay well.</p>
+          <p>MBCT is usually taught as an eight-week group course, with daily practice at home: the body scan, mindful breathing, gentle movement and the three-minute breathing space. It combines these with ideas from CBT. Trials show it lowers the chance of depression coming back, especially for people who have had several episodes. It’s usually offered once you’re feeling somewhat better, rather than in the middle of a severe episode.</p>
+        </More>
+        <p><strong>CFT</strong> (compassion-focused therapy) helps people who are hard on themselves learn to meet their own pain with warmth instead of criticism.</p>
+        <More about="CFT">
+          <p>CFT was developed by the psychologist Paul Gilbert. It describes three systems that shape how we feel: threat (fear, anger and attacking ourselves), drive (wanting and achieving) and soothing (feeling safe and cared for). In many people with depression, the threat system is working overtime and the soothing system is barely used.</p>
+          <p>CFT uses slow breathing, imagery and a warm inner voice to strengthen the soothing system. Its steps here help you answer self-criticism with the kind of care you’d offer someone you love.</p>
+        </More>
+        <p><strong>IPT</strong> (interpersonal therapy) looks at how low mood connects with your relationships and with big changes like loss, conflict or a new season of life.</p>
+        <More about="IPT">
+          <p>IPT usually runs for twelve to sixteen weekly sessions and focuses on one or two areas: grief after a death, an ongoing conflict with someone close, a big life change such as a move, a new job, becoming a parent or retiring, and loneliness or isolation. Working on the relationship side often lifts the depression too.</p>
+          <p>It has strong evidence for depression and is one of the talking therapies the World Health Organization recommends. Its steps here help you name what has changed and reconnect with people.</p>
+        </More>
+        <p>A trained counsellor can teach any of these properly. If these help, it’s worth <a class="link" href="/help/#longer">asking for them by name</a>.</p>
+      </section>
+      <section aria-labelledby="private">
+        <h2 id="private">Private by design</h2>
+        <p>No accounts, no analytics, no cookies. Nothing you tap is saved or sent anywhere. Once you’ve opened it, it works without a connection, and you can add it to your home screen.</p>
+      </section>
+      <section aria-labelledby="scripture">
+        <h2 id="scripture">Scripture</h2>
+        <p class="notice">Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.</p>
+        <p>Made by <a class="link" href="https://bysnstudio.com">bysnstudio</a>, alongside <a class="link" href="https://verses.bysnstudio.com">Verses</a>.</p>
+      </section>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import Verse from '../components/Verse.astro';
+import More from '../components/More.astro';
+import { lines, follow } from '../data/content';
+---
+<Base title="Get help now" current="help" description="Where to find longer-term help for depression.">
+  <Fragment slot="head">
+    <h1>Get help now.</h1>
+  </Fragment>
+  <div class="wrap">
+    <div class="prose">
+      <section aria-labelledby="near">
+        <h2 id="near">Tell someone near you</h2>
+        <p>A friend, family member, pastor or teacher. You don’t need the right words. You can send this as it is:</p>
+        <blockquote class="example">I’m not okay right now and I don’t want to be alone with it. Can you call me or come over?</blockquote>
+        <More about="telling someone">
+          <p>Choose someone who has been kind to you before, even if you’re not close right now. If talking face to face is too hard, a text or voice message is fine. You don’t have to explain everything. You can say, “I don’t want to talk about why yet. I just need company.”</p>
+          <p>If the first person doesn’t respond well, they may not know what to say, or may be struggling with something of their own. That says more about them than about you. Try someone else. People who care about you would almost always rather know.</p>
+          <p>If you’re having thoughts of ending your life, say so plainly. It won’t put the idea in their head or make things worse. It helps them understand how serious it is, so they can help you stay safe.</p>
+        </More>
+      </section>
+
+      <section id="lines" aria-labelledby="lines-title">
+        <h2 id="lines-title">Call a crisis line</h2>
+        <p>If there’s no one you can reach, these lines are free and open all day and night. The people who answer are trained to listen. You don’t need to be in a crisis to call.</p>
+        <More about="crisis line numbers">
+          {lines.map((l) => (
+            <div class="hotline">
+              <h3>{l.name}</h3>
+              <p>{l.what}</p>
+              <dl class="numbers">
+                {l.numbers.map((n) => (
+                  <>
+                    <dt>{n.label}</dt>
+                    <dd><a href={`tel:${n.tel}`}>{n.dial}</a></dd>
+                  </>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </More>
+      </section>
+
+      <section id="longer" aria-labelledby="longer-title">
+        <h2 id="longer-title">When it’s more than a bad day</h2>
+        <p>If you’ve felt low or empty most days for two weeks or more, or it’s getting in the way of work, school, sleep or the people you love, please see a doctor, psychologist or psychiatrist. Depression is common and it’s treatable. The same goes for worry that won’t let up or panic attacks that keep coming back.</p>
+        <p>Your barangay health center or a public hospital can tell you where to start.</p>
+        <More about="getting longer-term help">
+          <p><strong>Signs it’s worth getting checked.</strong> Feeling low, empty or irritable most of the day. Losing interest in things you used to enjoy. Sleeping much more or much less than usual. Changes in appetite or weight. Feeling tired all the time. Trouble concentrating or making decisions. Feeling worthless or guilty. Moving or speaking more slowly, or feeling restless. Thoughts of death or suicide. You don’t need all of them.</p>
+          <p><strong>Who does what.</strong> A general doctor can check for physical causes, like thyroid problems or anaemia, and refer you on. A psychiatrist is a medical doctor who diagnoses mental illness and can prescribe medicine. A psychologist assesses and offers talking therapy, like CBT. A counsellor, including a school guidance counsellor or one at church, can listen and help you plan next steps.</p>
+          <p><strong>What to expect.</strong> At a first appointment you’ll be asked how you’ve been feeling, for how long, and how it affects your life. You may fill in a short questionnaire. It helps to write a few notes beforehand, and you can bring someone with you. If medicine is suggested, ask how it works and what side effects to look out for. Antidepressants usually take a few weeks to help, and shouldn’t be stopped suddenly without talking to your doctor.</p>
+          <p><strong>If it can’t wait.</strong> If you’re thinking about ending your life and feel you might act on it, don’t wait for an appointment. Go to the nearest hospital emergency room, or ask someone to take you.</p>
+        </More>
+        <p>Getting treatment isn’t a lack of faith. Counselling and medicine can be part of how God cares for you, alongside prayer and the people around you.</p>
+        <Verse ref="Psalm 23:4" />
+      </section>
+
+      <section id="follow" aria-labelledby="follow-title">
+        <h2 id="follow-title">Keep good things in your feed</h2>
+        <p>What you scroll past shapes how you feel. These channels and accounts are run by psychiatrists, therapists and mental-health groups. They’re a good way to learn while you wait for an appointment, but they can’t replace one.</p>
+        <More about="channels and accounts to follow">
+          {follow.map((f) => (
+            <div class="hotline">
+              <h3>{f.name}</h3>
+              <p>{f.what}</p>
+              <ul class="follow-links">
+                {f.youtube && <li><a class="link" href={f.youtube}>YouTube</a></li>}
+                {f.instagram && <li><a class="link" href={f.instagram}>Instagram</a></li>}
+              </ul>
+            </div>
+          ))}
+        </More>
+      </section>
+    </div>
+  </div>
+</Base>

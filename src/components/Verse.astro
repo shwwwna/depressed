@@ -1,0 +1,12 @@
+---
+import esv from '../data/esv.json';
+
+interface Props { ref: string }
+const { ref } = Astro.props;
+const text = (esv as Record<string, string>)[ref];
+if (!text) throw new Error(`No ESV text for "${ref}". Add it to scripts/fetch-esv.mjs and run it.`);
+---
+<blockquote class="verse">
+  <p>{text}</p>
+  <cite>{ref} (ESV)</cite>
+</blockquote>

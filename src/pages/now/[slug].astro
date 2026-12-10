@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import Verse from '../../components/Verse.astro';
+import More from '../../components/More.astro';
+import { feelings, ending } from '../../data/content';
+
+export function getStaticPaths() {
+  return feelings.map((f) => ({ params: { slug: f.slug }, props: { feeling: f } }));
+}
+const { feeling } = Astro.props;
+const total = feeling.steps.length;
+---
+<Base title={feeling.title} description={`${feeling.label}? ${feeling.intro}`}>
+  <Fragment slot="head">
+    <a class="btn btn--plain back" href="/">Pick something else</a>
+    <h1>{feeling.title}</h1>
+    <p class="lead">{feeling.intro}</p>
+  </Fragment>
+  <div class="wrap">
+    <div class="flow">
+      <ol class="steps">
+        {feeling.steps.map((s, i) => (
+          <li class="panel step" id={`step-${i + 1}`}>
+            <p class="step__count">Step {i + 1} of {total}{s.from && <> · <a class="from" href="/about/#methods">From {s.from}</a></>}</p>
+            <h2>{s.title}</h2>
+            <p class="step__body">{s.body}</p>
+            <More about={s.title}>{s.more.map((m) => <p>{m}</p>)}</More>
+            {s.verse && <Verse ref={s.verse} />}
+            {s.link && <p class="step__link"><a class="link" href={s.link.href}>{s.link.label}</a></p>}
+          </li>
+        ))}
+      </ol>
+
+      <section class="panel ending" id="done" aria-labelledby="done-title">
+        <h2 id="done-title">{ending.title}</h2>
+        <p class="muted">{ending.body}</p>
+        <Verse ref={ending.verse} />
+        <div class="ending__actions">
+          <a class="btn btn--primary" href="/things-to-try/">More things to try</a>
+          <a class="btn" href="/">Pick something else</a>
+          <a class="btn btn--plain" href="/help/">Talk to someone</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</Base>
+

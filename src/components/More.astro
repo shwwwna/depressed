@@ -1,0 +1,13 @@
+---
+// "Read more": the detail behind a step, item or section, closed until asked for.
+// A native <details>, so it works without script and offline. `about` names the topic for screen readers,
+// since a page can hold dozens of these.
+import Chevron from './Chevron.astro';
+
+interface Props { about: string }
+const { about } = Astro.props;
+---
+<details class="more">
+  <summary><span class="more__open">Read more</span><span class="more__close">Read less</span><span class="visually-hidden">: {about}</span><Chevron /></summary>
+  <div class="more__body"><slot /></div>
+</details>

@@ -1,0 +1,31 @@
+---
+// Floating table of contents. Wide screens: a sticky column to the right of the page (inside .toc-layout).
+// Narrow screens: a "Contents" button fixed to the corner that opens the same list as a popover. Works without script.
+interface Entry { id: string; label: string; items?: { id: string; label: string }[] }
+interface Props { entries: Entry[] }
+const { entries } = Astro.props;
+---
+<button class="btn toc-open" type="button" popovertarget="toc">Contents</button>
+<nav class="toc" id="toc" popover aria-labelledby="toc-title">
+  <p class="toc__title" id="toc-title">On this page</p>
+  <ul>
+    {entries.map((e) => (
+      <li data-entry={e.id}>
+        <a href={`#${e.id}`}>{e.label}</a>
+        {e.items && (
+          <ul>
+            {e.items.map((it) => <li><a href={`#${it.id}`}>{it.label}</a></li>)}
+          </ul>
+        )}
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<script>
+  // On narrow screens, close the popover once a link is chosen.
+  const toc = document.getElementById('toc')!;
+  toc.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('a') && toc.matches(':popover-open')) toc.hidePopover();
+  });
+</script>
