@@ -829,6 +829,70 @@ export const feelings: Feeling[] = [
     ],
   },
   {
+    slug: 'hopeless',
+    label: 'I feel hopeless, like nothing will ever get better',
+    positive: 'There is hope, and things can get better',
+    title: 'Hopeless is a feeling, not a forecast.',
+    intro: 'Depression is very sure about the future, and very often wrong. You don’t have to feel hopeful to do these.',
+    steps: [
+      {
+        title: 'Name it as a symptom.',
+        body: 'Say, “This is the depression talking about the future.” It feels like knowledge. It’s a symptom.',
+        from: 'CBT',
+        more: [
+          'When the thought comes, “it will always be like this,” add a label in front of it: “Depression is telling me it will always be like this.” Say it out loud if you can. You don’t need to believe the opposite yet.',
+          'Hopelessness is one of the core symptoms of depression. It colours predictions about the future, so they feel certain when they’re really guesses made on a bad day. Most people with depression do get better, including many who were sure they never would.',
+        ],
+      },
+      {
+        title: 'Look back for one time it changed.',
+        body: 'Think of a time you were sure something would never get better, and it did, even a little.',
+        from: 'CBT',
+        more: [
+          'Write down a time things felt stuck or unbearable: a loss, an illness, a bad stretch at school or work. Then write what changed afterwards, even partly. If nothing comes to mind, ask someone who knows you well to remind you.',
+          'Hopelessness only looks forward, and it forgets that your life has already changed many times, sometimes for the better. Remembering a real example doesn’t prove everything will be fine. It weakens the claim that nothing ever changes.',
+        ],
+      },
+      {
+        title: 'Put one thing on the calendar.',
+        body: 'Something small to look forward to this week: a meal, a walk, a call, a film.',
+        from: 'BA',
+        more: [
+          'Pick something modest you would have liked before: coffee with a friend, a favourite meal, a walk somewhere green, an episode of a show. Put it on a specific day and time, and tell someone if it helps you keep it. Then do it, even if you don’t feel like it when the time comes.',
+          'Depression shrinks the future to an empty, grey stretch. A planned, concrete good thing puts something back in it. Behavioural activation finds that pleasant, scheduled activities lift mood over time, and having something ahead of you is a small, real form of hope.',
+        ],
+      },
+      {
+        title: 'Make a hope box.',
+        body: 'Gather a few reasons to keep going: photos, kind messages, a verse, a song. Keep them in one place.',
+        from: 'CBT',
+        link: { href: '/plan/', label: 'Write your reasons in a safety plan' },
+        more: [
+          'Use a shoebox, an envelope or a folder on your phone. Add a photo of people you love, a kind message someone sent you, a verse, a song, a reminder of something you want to do one day. Add one thing today. Open it when hope runs low.',
+          'Therapists who work with people in deep hopelessness often build a “hope kit” with them. On the worst days you can’t think of reasons, so you gather them on a better day and keep them ready. It’s a way of letting your clearer self speak to your struggling self.',
+        ],
+      },
+      {
+        title: 'Borrow someone else’s hope.',
+        body: 'Ask someone who has been through it, or who loves you, to hold the hope for now.',
+        link: HELP,
+        more: [
+          'Say it plainly: “I can’t see how this gets better. Can you hold on to hope for me for a while?” Ask a friend, a pastor, a doctor or someone who has recovered from depression how it changed for them. If hopelessness has turned into thoughts of ending your life, tell someone today.',
+          'Hope often comes back through other people before it comes back inside us. Hopelessness is also one of the strongest warning signs of suicide, and one of the things treatment helps most. Asking for help is not giving up. It’s one of the most hopeful things you can do.',
+        ],
+      },
+      {
+        title: 'Hear what God is doing.',
+        body: 'He speaks of making a way in the wilderness. You don’t have to see it yet.',
+        verse: 'Isaiah 43:18-19',
+        more: [
+          'Read the verse slowly. If you want to pray, be honest: “I can’t see any way through. Show me one.” That counts as a prayer of hope.',
+          'These words were spoken to people in exile, who had every reason to think their story was over. God’s answer is that he’s doing something new, already springing up, though they can’t yet see it. Christian hope rests on what God does, not on how hopeful you feel.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'want-to-die',
     label: 'I want to die',
     positive: 'I want to live',
