@@ -361,6 +361,68 @@ export const feelings: Feeling[] = [
     ],
   },
   {
+    slug: 'no-confidence',
+    label: 'I have no confidence in myself',
+    positive: 'I have confidence in myself',
+    title: 'Confidence comes after, not before.',
+    intro: 'You don’t need to feel sure of yourself to start. Small actions come first, and the feeling follows.',
+    steps: [
+      {
+        title: 'Act without waiting to feel ready.',
+        body: 'Let the doubt come along. Do the small thing anyway, shaky and unsure.',
+        from: 'ACT',
+        more: [
+          'Pick one thing you’ve been holding back from because you don’t feel confident: sending a message, speaking up, trying something new. Notice the doubt, say “there’s the doubt,” and do the thing with it still there.',
+          'ACT treats confidence as something you do, not a feeling you must have first. Waiting to feel confident usually means waiting a long time, because the feeling grows from experience. Acting with doubt is how that experience is made.',
+        ],
+      },
+      {
+        title: 'Do something you’re good at.',
+        body: 'Cook a dish you know, play a song, fix something, help someone with what you know well.',
+        from: 'BA',
+        more: [
+          'Think of something you can do reasonably well, however ordinary: a recipe, a game, drawing, tidying a space, explaining something to someone. Do it for fifteen minutes today. Notice the moments where your hands or mind know what to do.',
+          'Psychologists call these mastery experiences, and they’re the strongest source of self-belief we know of. Depression makes you forget what you’re capable of. Doing something you’re good at reminds you in a way that arguing with yourself can’t.',
+        ],
+      },
+      {
+        title: 'Keep a “done” list.',
+        body: 'Each evening, write three things you did today. Small ones count.',
+        from: 'CBT',
+        more: [
+          'Keep a notebook or a note on your phone. Each evening, write three things you did or handled: got up, answered an email, stayed calm in a hard moment, helped someone. After a week, read the whole list.',
+          'Low confidence keeps a careful record of failures and throws away the successes. CBT uses a written log to collect the evidence your mind skips over. Over time, the list becomes something solid to point to when the doubt says you can’t do anything.',
+        ],
+      },
+      {
+        title: 'Climb one small step up the ladder.',
+        body: 'List things that scare you from easiest to hardest. Try the easiest one this week.',
+        from: 'CBT',
+        more: [
+          'Write five things low confidence stops you doing, from mildly hard (“ask a shop assistant a question”) to very hard (“give my opinion at a meeting”). Do the first one this week. Repeat it until it feels easier, then move to the next.',
+          'This is graded exposure. Avoiding things keeps the fear in place and quietly confirms “I can’t.” Facing them in small steps, starting low, shows you that you can cope, and confidence builds a rung at a time.',
+        ],
+      },
+      {
+        title: 'Ask someone what they see in you.',
+        body: '“What do you think I’m good at?” Write their answer down, and believe it a little.',
+        more: [
+          'Ask someone who knows you and is usually kind: a friend, a family member, a pastor, a colleague. You can text it: “I’m struggling with confidence. What do you think I’m good at?” Write down exactly what they say, and keep it somewhere you’ll see it.',
+          'When confidence is low, your own view of yourself is the least reliable one. Other people often see strengths you’ve stopped noticing. Hearing them named, in someone else’s words, gives your mind evidence it can’t easily dismiss.',
+        ],
+      },
+      {
+        title: 'You don’t go alone.',
+        body: 'Confidence doesn’t have to rest on you alone. God goes before you.',
+        verse: 'Deuteronomy 31:8',
+        more: [
+          'Read the verse slowly before the thing you’re afraid of. If you want to pray, keep it simple: “I don’t feel able. Go before me.” Then take the next small step.',
+          'These words were spoken to Joshua, who had to lead a people after Moses, with every reason to feel he wasn’t enough. God’s answer wasn’t “you’re great,” but “I will be with you.” Confidence that rests on that doesn’t depend on how capable you feel today.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'bad-person',
     label: 'I’ve lost my confidence, I can’t trust myself, I’m a bad person',
     positive: 'I can trust myself again, and I’m not a bad person',
