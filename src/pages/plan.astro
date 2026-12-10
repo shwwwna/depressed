@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import { plan, lines } from '../data/content';
+---
+<Base title="Your safety plan" description="Write a safety plan for the worst moments: your warning signs, what calms you, who to call and your reasons to keep living. Saved only on your device.">
+  <Fragment slot="head">
+    <h1>Your safety plan</h1>
+    <p class="lead">A short list for the worst moments, written on a calmer day.</p>
+  </Fragment>
+  <div class="wrap">
+    <div class="plan-intro">
+      <p class="plan-now">If you might act on thoughts of ending your life right now, don’t fill this in. <a class="link" href="/help/#lines">Call a crisis line</a> or go to the nearest emergency room.</p>
+      <p>When things get very bad, it’s hard to think clearly. A safety plan does the thinking ahead of time. Work down it one step at a time. If a step doesn’t help, go on to the next, until you feel safer.</p>
+      <p>A few words in each box is enough, and it can help to fill it in with someone you trust. It follows the Stanley-Brown Safety Plan, which crisis services around the world use.</p>
+      <p class="notice">What you type is saved only in this browser on this device, and is never sent anywhere. Anyone who uses this browser can see it. Print a copy to keep by your bed or in your bag, or to give to someone you trust.</p>
+      <p class="notice plan-nojs">Saving needs JavaScript, which is off. You can still fill this in and print it.</p>
+    </div>
+
+    <ol class="plan">
+      {plan.map((p) => (
+        <li class="panel plan-part">
+          <p class="step__count">{p.kicker}</p>
+          <h2><label for={`plan-${p.id}`}>{p.title}</label></h2>
+          <p class="plan-part__prompt" id={`plan-${p.id}-prompt`}>{p.prompt}</p>
+          <p class="plan-part__example" id={`plan-${p.id}-example`}>For example: {p.example}</p>
+          <textarea id={`plan-${p.id}`} name={p.id} rows="4" aria-describedby={`plan-${p.id}-prompt plan-${p.id}-example`}></textarea>
+          <div class="plan-part__print" data-print-of={`plan-${p.id}`} aria-hidden="true"></div>
+          {p.link && <p class="plan-part__link"><a class="link" href={p.link.href}>{p.link.label}</a></p>}
+          {p.id === 'pros' && (
+            <div class="plan-lines">
+              <h3>Crisis lines, free and open all day and night</h3>
+              {lines.map((l) => (
+                <div class="hotline">
+                  <h4>{l.name}</h4>
+                  <dl class="numbers">
+                    {l.numbers.map((n) => (
+                      <>
+                        <dt>{n.label}</dt>
+                        <dd><a href={`tel:${n.tel}`}>{n.dial}</a></dd>
+                      </>
+                    ))}
+                  </dl>
+                </div>
+              ))}
+            </div>
+          )}
+        </li>
+      ))}
+    </ol>
+
+    <div class="plan-actions" hidden>
+      <button class="btn btn--primary" type="button" data-plan="print">Print my plan</button>
+      <button class="btn btn--plain" type="button" data-plan="clear">Clear my plan</button>
+      <p class="notice" role="status" data-plan="status"></p>
+    </div>
+  </div>
+</Base>
+
+<script>
+  // Each answer is kept in localStorage under one key, saved as it's typed. Nothing leaves the device.
+  // Textareas don't grow when printed, so each one's text is copied into a print-only block beside it.
+  const KEY = 'safety-plan';
+  const fields = [...document.querySelectorAll<HTMLTextAreaElement>('.plan-part textarea')];
+  const status = document.querySelector<HTMLElement>('[data-plan="status"]')!;
+  const mirror = (t: HTMLTextAreaElement) => { document.querySelector(`[data-print-of="${t.id}"]`)!.textContent = t.value; };
+
+  let saved: Record<string, string> = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') ?? {}; } catch {}
+  fields.forEach((t) => {
+    if (typeof saved[t.name] === 'string') t.value = saved[t.name];
+    mirror(t);
+  });
+
+  const save = () => {
+    const answers = Object.fromEntries(fields.filter((t) => t.value.trim()).map((t) => [t.name, t.value]));
+    try {
+      if (Object.keys(answers).length) localStorage.setItem(KEY, JSON.stringify(answers));
+      else localStorage.removeItem(KEY);
+      status.textContent = 'Saved on this device.';
+    } catch {
+      status.textContent = 'This browser won’t let us save. Print a copy so you don’t lose it.';
+    }
+  };
+  fields.forEach((t) => t.addEventListener('input', () => { mirror(t); save(); }));
+
+  document.querySelector('.plan-actions')!.removeAttribute('hidden');
+  document.querySelector('[data-plan="print"]')!.addEventListener('click', () => print());
+  document.querySelector('[data-plan="clear"]')!.addEventListener('click', () => {
+    if (!confirm('Delete everything in your safety plan on this device? This can’t be undone.')) return;
+    fields.forEach((t) => { t.value = ''; mirror(t); });
+    try { localStorage.removeItem(KEY); } catch {}
+    status.textContent = 'Your plan has been cleared.';
+  });
+</script>

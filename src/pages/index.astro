@@ -10,11 +10,33 @@ import { feelings } from '../data/content';
   </Fragment>
 
   <div class="wrap home-list">
+    <script is:inline>
+      // Apply a saved wording choice before the list paints, so it doesn't flip after load.
+      try { if (localStorage.getItem('wording') === 'positive') document.documentElement.dataset.wording = 'positive'; } catch {}
+    </script>
+    <p class="wording" hidden>
+      <button class="wording-toggle" type="button" aria-pressed="false">Positive wording</button>
+    </p>
     <ul class="feelings" aria-labelledby="ask">
       {feelings.map((f) => (
-        <li><a href={`/now/${f.slug}/`}><span>{f.label}</span><Chevron /></a></li>
+        <li><a href={`/now/${f.slug}/`}><span><span class="w-label">{f.label}</span><span class="w-positive">{f.positive}</span></span><Chevron /></a></li>
       ))}
     </ul>
+    <script is:inline>
+      (() => {
+        const btn = document.querySelector('.wording-toggle');
+        const root = document.documentElement;
+        const sync = () => btn.setAttribute('aria-pressed', String(root.dataset.wording === 'positive'));
+        btn.parentElement.hidden = false;
+        sync();
+        btn.addEventListener('click', () => {
+          const on = root.dataset.wording !== 'positive';
+          if (on) root.dataset.wording = 'positive'; else delete root.dataset.wording;
+          try { on ? localStorage.setItem('wording', 'positive') : localStorage.removeItem('wording'); } catch {}
+          sync();
+        });
+      })();
+    </script>
 
     <p class="aside">Not sure where to start? <a class="link" href="/things-to-try/">Browse things to try</a>, sorted by how much energy you have.</p>
     <p class="aside">Looking for something to read? <a class="link" href="/readings/">Bible passages for how you feel</a>.</p>

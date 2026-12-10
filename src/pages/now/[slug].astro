@@ -13,6 +13,7 @@ const total = feeling.steps.length;
 <Base title={feeling.title} description={`${feeling.label}? ${feeling.intro}`}>
   <Fragment slot="head">
     <a class="btn btn--plain back" href="/">Pick something else</a>
+    <p class="head__label">{feeling.label}</p>
     <h1>{feeling.title}</h1>
     <p class="lead">{feeling.intro}</p>
   </Fragment>
@@ -37,6 +38,7 @@ const total = feeling.steps.length;
         <Verse ref={ending.verse} />
         <div class="ending__actions">
           <a class="btn btn--primary" href="/things-to-try/">More things to try</a>
+          {feeling.slug === 'want-to-die' && <a class="btn" href="/plan/">Make a safety plan</a>}
           <a class="btn" href="/">Pick something else</a>
           <a class="btn btn--plain" href="/help/">Talk to someone</a>
         </div>

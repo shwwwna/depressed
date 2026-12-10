@@ -19,6 +19,7 @@ export type Step = {
 export type Feeling = {
   slug: string;
   label: string; // how it reads in the list on the home page, in the visitor's own words
+  positive: string; // the label turned positive, shown instead when the home page's "Positive wording" toggle is on
   title: string; // the page heading
   intro: string;
   steps: Step[];
@@ -138,6 +139,7 @@ export const feelings: Feeling[] = [
   {
     slug: 'cant-get-up',
     label: 'I can’t get out of bed',
+    positive: 'I can get out of bed',
     title: 'Not up yet. That’s all right.',
     intro: 'We won’t aim for a whole day. Just the next few minutes.',
     steps: [
@@ -188,6 +190,7 @@ export const feelings: Feeling[] = [
   {
     slug: 'numb',
     label: 'I feel numb, like nothing matters',
+    positive: 'I can feel again, and things matter',
     title: 'Numb is a feeling too.',
     intro: 'You don’t have to feel better to do these. Feelings often follow actions, not the other way round.',
     steps: [
@@ -211,7 +214,7 @@ export const feelings: Feeling[] = [
       {
         title: 'Tell God the truth.',
         body: 'You don’t need to feel anything to pray. “I feel nothing” is an honest prayer, and the Psalms are full of them.',
-        verse: 'Psalm 13:1',
+        verse: 'Psalm 13:1-2, 5',
         more: [
           'Say it however it comes: “I can’t feel you. I don’t feel anything. I’m still here.” You can say it out loud, write it down, or just think it. If you have no words at all, read Psalm 13 slowly and let it speak for you.',
           'Many of the Psalms are laments: prayers of people who felt abandoned, confused or empty, written down and kept for worship. They show that honesty with God is part of faith, not a failure of it. Psalm 13 opens with “How long?” and still ends in trust.',
@@ -239,6 +242,7 @@ export const feelings: Feeling[] = [
   {
     slug: 'racing',
     label: 'My mind won’t slow down',
+    positive: 'My mind can slow down',
     title: 'Let’s slow it down.',
     intro: 'Your body first, then your thoughts.',
     steps: [
@@ -298,6 +302,7 @@ export const feelings: Feeling[] = [
   {
     slug: 'panic',
     label: 'I think I’m having a panic attack',
+    positive: 'I can ride this out and stay calm',
     title: 'This is scary, and it will pass.',
     intro: 'Panic feels dangerous, but it can’t hurt you. It peaks and fades, usually within ten minutes. If this is your first time or you have chest pain, call 911 to be safe.',
     steps: [
@@ -359,6 +364,7 @@ export const feelings: Feeling[] = [
   {
     slug: 'dread',
     label: 'I’m dreading something coming up',
+    positive: 'I can face what’s coming up',
     title: 'Let’s make it smaller.',
     intro: 'Dread is usually bigger than the thing itself. One step at a time.',
     steps: [
@@ -420,6 +426,7 @@ export const feelings: Feeling[] = [
   {
     slug: 'on-edge',
     label: 'I feel anxious and I don’t know why',
+    positive: 'I can feel calm, even without knowing why',
     title: 'Let’s settle your body first.',
     intro: 'Anxiety doesn’t always have a clear cause. You can calm it without finding one.',
     steps: [
@@ -479,6 +486,7 @@ export const feelings: Feeling[] = [
   {
     slug: 'alone',
     label: 'I feel completely alone',
+    positive: 'I’m not alone',
     title: 'You’re not as alone as it feels.',
     intro: 'Loneliness lies about who’s around. Let’s test it.',
     steps: [
@@ -522,6 +530,7 @@ export const feelings: Feeling[] = [
   {
     slug: 'burden',
     label: 'I feel like a burden',
+    positive: 'I’m worth caring for',
     title: 'That voice isn’t telling the truth.',
     intro: 'Depression speaks in absolutes. Let’s answer it.',
     steps: [
@@ -574,6 +583,7 @@ export const feelings: Feeling[] = [
   {
     slug: 'worthless',
     label: 'I’m worthless, useless, helpless, hopeless',
+    positive: 'I’m worthy, capable, and there is hope',
     title: 'Depression is a harsh judge.',
     intro: 'Those four words are how it talks. Let’s check them one at a time.',
     steps: [
@@ -627,12 +637,14 @@ export const feelings: Feeling[] = [
   {
     slug: 'want-to-die',
     label: 'I want to die',
+    positive: 'I want to live',
     title: 'We’re glad you’re still here.',
     intro: 'Stay with us for a few minutes. If you think you might act on this tonight, go to the nearest emergency room now.',
     steps: [
       {
         title: 'Make where you are safer.',
         body: 'If there’s something you’ve thought of using, put it away, give it to someone, or go somewhere else for now.',
+        link: { href: '/plan/', label: 'Make a safety plan' },
         more: [
           'Move pills, blades, ropes or anything else you’ve thought about out of reach: another room, a locked drawer, a neighbour’s house, or into someone else’s hands. If you can’t do that, take yourself away from them instead: go outside, sit with other people, go somewhere public.',
           'The strongest urges usually rise and fall within minutes to hours. Putting distance between you and the means gives that wave time to pass. It’s one of the most effective ways to prevent suicide, and it’s a central part of safety planning.',
@@ -679,6 +691,7 @@ export const feelings: Feeling[] = [
   {
     slug: 'replay',
     label: 'I keep replaying things in my head',
+    positive: 'I can let things go',
     title: 'Going over it isn’t fixing it.',
     intro: 'Replaying the past feels like solving something, but it usually digs the hole deeper. Let’s step out of it.',
     steps: [
@@ -741,6 +754,7 @@ export const feelings: Feeling[] = [
   {
     slug: 'cant-sleep',
     label: 'It’s late and I can’t sleep',
+    positive: 'I can rest tonight',
     title: 'It’s late. Let’s get you to rest.',
     intro: 'Rest is the goal, not sleep. Sleep tends to follow.',
     steps: [
@@ -791,6 +805,7 @@ export const feelings: Feeling[] = [
   {
     slug: 'just-bad',
     label: 'I don’t know. It’s just bad.',
+    positive: 'It’s going to be okay',
     title: 'You don’t need a reason.',
     intro: 'Sometimes it’s just heavy. That’s common with depression, and it isn’t your fault.',
     steps: [
@@ -855,6 +870,64 @@ export const ending = {
   body: 'On a heavy day, small things are big things.',
   verse: 'Lamentations 3:22-23',
 };
+
+// The safety plan page (/plan/). Follows the six steps of the Stanley-Brown Safety Plan
+// (Stanley & Brown, Cogn Behav Pract 2012), plus reasons for living. The wording is our own.
+// `id` is the key each answer is saved under in localStorage, so don't rename one once it's live.
+export type PlanPart = { id: string; kicker: string; title: string; prompt: string; example: string; link?: { href: string; label: string } };
+
+export const plan: PlanPart[] = [
+  {
+    id: 'signs',
+    kicker: 'Step 1',
+    title: 'My warning signs',
+    prompt: 'Thoughts, feelings, situations or habits that tell me a crisis may be starting.',
+    example: 'Not sleeping. Staying in my room all day. Thinking “what’s the point?” Fighting with someone at home.',
+  },
+  {
+    id: 'calm',
+    kicker: 'Step 2',
+    title: 'Things I can do on my own',
+    prompt: 'Things that calm me or take my mind off it, without needing anyone else.',
+    example: 'Cold water on my face. A walk around the block. A long shower. A playlist that helps.',
+    link: { href: '/things-to-try/', label: 'Find ideas in Things to try' },
+  },
+  {
+    id: 'places',
+    kicker: 'Step 3',
+    title: 'People and places that take my mind off it',
+    prompt: 'People I can be around, and places I can go, without having to talk about how I feel.',
+    example: 'My cousin, and her number. The café near school. Youth group on Friday nights.',
+  },
+  {
+    id: 'people',
+    kicker: 'Step 4',
+    title: 'People I can ask for help',
+    prompt: 'People I can tell how I’m really doing. Write their numbers too, so I don’t have to look for them.',
+    example: 'Mama. My friend from work. The pastor at my church.',
+  },
+  {
+    id: 'pros',
+    kicker: 'Step 5',
+    title: 'Professionals and crisis lines',
+    prompt: 'My doctor, counsellor or clinic, with their numbers, and the nearest hospital emergency room.',
+    example: 'My doctor and her clinic number. The guidance office at school. The emergency room at the nearest hospital, and how I’d get there.',
+  },
+  {
+    id: 'safe',
+    kicker: 'Step 6',
+    title: 'Making my space safe',
+    prompt: 'What I might use to hurt myself, and how I’ll put it out of reach or get away from it.',
+    example: 'Give my pills to Mama to keep. Stay at my tita’s for a few days if I need to.',
+  },
+  {
+    id: 'reasons',
+    kicker: 'Remember',
+    title: 'My reasons to keep living',
+    prompt: 'People, pets, plans and hopes. Big or small, they all count.',
+    example: 'My little brother. My dog. Finishing school. Seeing the sea again.',
+  },
+];
 
 export type Item = { title: string; body: string; more: string[]; verse?: string; links?: { href: string; label: string }[]; from?: Method };
 
@@ -1510,9 +1583,6 @@ export const readings: { title: string; passages: { ref: string; href: string }[
   {
     title: 'When you wish you had never been born',
     passages: [
-      { ref: 'Job 3:1–26', href: 'https://catenabible.com/jb/3' },
-      { ref: 'Job 10:1–22', href: 'https://catenabible.com/jb/10' },
-      { ref: 'Jeremiah 20:14–18', href: 'https://catenabible.com/jer/20' },
       { ref: 'Psalm 139:13–18', href: 'https://catenabible.com/ps/139' },
     ],
   },
