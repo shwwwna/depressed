@@ -321,12 +321,12 @@ export const feelings: Feeling[] = [
   },
   {
     slug: 'dont-want-anything',
-    label: 'I don’t want to do anything',
+    label: 'I don’t want to work, put in effort, or do anything',
     positive: 'I can do one small thing',
-    thought: 'Not wanting to do anything is a symptom, not a flaw in me. I don’t have to want to. I can do one small thing and let the wanting catch up later, and real rest is allowed too.',
+    thought: 'Not wanting to work or do anything is a symptom, not a flaw in me. I don’t have to want to. I can do one small thing and let the wanting catch up later, and real rest is allowed too.',
     group: 'Heavy and stuck',
     title: 'You don’t have to want to.',
-    intro: 'Depression takes away the wanting first. We’ll work around it, not wait for it.',
+    intro: 'Depression takes away the wanting first, for work and for everything else. We’ll work around it, not wait for it.',
     steps: [
       {
         title: 'Check what your body needs.',
@@ -359,6 +359,14 @@ export const feelings: Feeling[] = [
         more: [
           'Message someone: “I’m having a flat day. Would you come for a walk, or stay on the phone while I make lunch?” You can also go somewhere with other people around, like a café or library, and do one small thing there.',
           'It’s much easier to do something with someone beside you. Company adds a little energy and accountability without pressure, and time with people is itself one of the things depression makes us drop.',
+        ],
+      },
+      {
+        title: 'If it’s work, be honest about it.',
+        body: 'If you’ve dreaded work for weeks, that’s worth telling a doctor, and maybe your manager.',
+        more: [
+          'For today, aim for the smallest acceptable version of your work: the one or two things that truly have to happen. If this has gone on for two weeks or more, book a doctor’s appointment and say, “I can’t make myself work, and I don’t want to do anything.” If you feel able, ask your manager or HR about a lighter load, flexible hours or time off.',
+          'Losing all motivation for work is one of the commonest signs of depression, and it’s also a common sign of burnout. Neither is laziness, and both can be treated. Depression is a recognised reason for sick leave and for changes at work, and getting help early usually means a quicker recovery.',
         ],
       },
       {
