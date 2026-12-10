@@ -361,6 +361,59 @@ export const feelings: Feeling[] = [
     ],
   },
   {
+    slug: 'bad-person',
+    label: 'I’ve lost my confidence, I can’t trust myself, I’m a bad person',
+    positive: 'I can trust myself again, and I’m not a bad person',
+    title: 'Low mood makes a poor witness.',
+    intro: 'Depression rewrites how you see yourself. Let’s look a little more fairly, one small step at a time.',
+    steps: [
+      {
+        title: 'Tell guilt from shame.',
+        body: '“I did something wrong” can be put right. “I am bad” is a verdict depression hands down.',
+        from: 'CFT',
+        more: [
+          'Write down what’s behind the feeling. If it’s something you did, write it as an action: “I snapped at my sister.” If you can’t find an action, only a sense of being bad, write that too: “I just feel rotten inside.” Notice which kind it is.',
+          'Guilt is about what we did, and it points toward repair. Shame is about who we are, and it makes us hide. Depression often produces shame with no clear cause. Seeing the difference helps you act on real guilt and question shame that has no evidence behind it.',
+        ],
+      },
+      {
+        title: 'Put the charge on trial.',
+        body: 'What would you say about a friend who did exactly what you did? Write the fair verdict.',
+        from: 'CBT',
+        more: [
+          'Write “I’m a bad person” at the top of a page. Underneath, list the evidence for it and the evidence against it, including the ordinary good things: you care that you might have hurt someone, you showed up, you tried. Then write a fairer summary, as you would for a friend.',
+          'Depression judges you on your worst moments and ignores the rest. CBT calls this labelling: turning a mistake into an identity. A fair verdict isn’t a flattering one. It just includes all the evidence.',
+        ],
+      },
+      {
+        title: 'If something needs putting right, put it right.',
+        body: 'One apology, one repair, one honest conversation. Then let it be done.',
+        more: [
+          'If there’s a specific thing you regret, pick one small way to repair it: a short apology, giving something back, fixing what you can. Keep the apology simple: “I’m sorry I did that. I’d like to make it right.” Then stop going over it.',
+          'Repair turns guilt into action, which is what guilt is for. Once you’ve done your part, replaying it doesn’t make you more responsible, it just keeps the wound open. If there’s nothing concrete to repair, that’s a sign the feeling is coming from depression, not from something you did.',
+        ],
+      },
+      {
+        title: 'Make one small promise and keep it.',
+        body: 'Confidence comes back the way it left: in small pieces. Say you’ll do one thing today, then do it.',
+        from: 'BA',
+        more: [
+          'Choose something small you can definitely do today: drink a glass of water at noon, reply to one message, walk round the block. Say it to yourself, or write it down. Do it, then tick it off. Tomorrow, make another, slightly bigger.',
+          'Trust in yourself, like trust in anyone, is built on promises kept. Depression makes you doubt your judgement and your ability, and waiting to feel confident first rarely works. Small, kept promises give your mind fresh evidence that you can rely on yourself.',
+        ],
+      },
+      {
+        title: 'Remember how God handles the bruised.',
+        body: 'He doesn’t snap what’s bent or put out what’s barely burning.',
+        verse: 'Isaiah 42:3',
+        more: [
+          'Read the verse slowly. If you have done wrong, tell God plainly, ask for forgiveness, and accept it. If you can’t name anything, tell him that too: “I feel bad, and I don’t know why.”',
+          'Isaiah describes someone who treats the weakest and most broken gently, and Christians read it as a picture of Jesus. The gospel doesn’t say you’re not a sinner. It says you’re forgiven and loved anyway, which is a far steadier ground for confidence than being good enough.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'racing',
     label: 'My mind won’t slow down',
     positive: 'My mind can slow down',
