@@ -315,6 +315,14 @@ export const feelings: Feeling[] = [
     intro: 'Your body first, then your thoughts.',
     steps: [
       {
+        title: 'Change where you are.',
+        body: 'Go to another room, step outside, or just sit in a different chair.',
+        more: [
+          'Get up and move, even a few metres: another room, the doorstep, the other end of the sofa. If you can, splash cold water on your face on the way. Look around the new spot and name three things you can see before you go on.',
+          'Thought loops often get tied to where they started: the bed, the desk, the same chair. A change of place interrupts the loop and gives your attention something new to take in. It’s a small reset, and it makes the next steps easier.',
+        ],
+      },
+      {
         title: 'Breathe in for four, out for six.',
         body: 'A longer breath out tells your body it’s safe. Do it five times.',
         from: 'DBT',
@@ -330,6 +338,15 @@ export const feelings: Feeling[] = [
         more: [
           'Sit or stand with both feet flat. Press down gently, as if you were pushing the floor away. Notice the pressure in your heels, the edges of your feet, your toes. Then notice your weight in the chair, and your hands resting on your legs.',
           'When thoughts race, most of your attention lives in your head and in the future. Feeling your body’s contact with the ground brings some of it back to here and now. It’s a simple grounding skill, and you can do it anywhere without anyone noticing.',
+        ],
+      },
+      {
+        title: 'Watch them pass. Don’t chase them.',
+        body: 'You don’t have to solve every thought your mind makes. Notice it, let it go by, and skip the searching online.',
+        from: 'MCT',
+        more: [
+          'Picture your thoughts as cars passing on a road, and you on the pavement watching. When one comes, say “there’s that one” and let it drive on. Don’t look things up, check symptoms or ask for reassurance just now. If a worry keeps coming back, give it a set time later: fifteen minutes this afternoon, and not before.',
+          'Metacognitive therapy calls this detached mindfulness. The trouble usually isn’t one thought, it’s the habit of engaging with each one: analysing it, searching for answers, seeking reassurance. Each answer brings relief for a moment, then the next question. Letting thoughts pass, and putting worry off until a set time, teaches your mind it doesn’t have to respond to all of them.',
         ],
       },
       {
@@ -760,6 +777,110 @@ export const feelings: Feeling[] = [
     ],
   },
   {
+    slug: 'body',
+    label: 'I hate how I look',
+    positive: 'I can be at peace with my body',
+    title: 'You’re more than how you look.',
+    intro: 'You don’t have to love your body today. Let’s aim for a little less war with it.',
+    steps: [
+      {
+        title: 'Stop checking for now.',
+        body: 'No mirrors, no photos from new angles, no hiding in baggy clothes. Just for today.',
+        from: 'CBT',
+        more: [
+          'Notice what you do when you feel bad about your body: checking the mirror, pinching, zooming in on photos, comparing angles, covering up. Pick one and skip it today. If you catch yourself mid-check, stop, look away and do something with your hands.',
+          'CBT for body image treats checking and hiding as part of the problem. Each check feels like it might settle the worry, but it trains your attention onto the parts you dislike and makes them look bigger. Doing less of it, a step at a time, is how the worry quietens.',
+        ],
+      },
+      {
+        title: 'Take a break from comparing.',
+        body: 'Mute, unfollow or log off the accounts that leave you feeling worse.',
+        more: [
+          'Scroll back through what you’ve seen today and notice which accounts leave you feeling worse about yourself. Mute or unfollow them. If that’s too much, log out for a day or move the app off your home screen.',
+          'Feeds show other people’s best angles, filtered and chosen, and our minds compare without asking. Studies link time spent comparing appearance on social media with lower body satisfaction. Fewer comparisons give your own view of yourself room to recover.',
+        ],
+      },
+      {
+        title: 'Say something fair, not flattering.',
+        body: 'If “I love my body” feels like a lie, try “This is my body today, and I can treat it kindly.”',
+        from: 'CFT',
+        more: [
+          'When a harsh thought comes, like “I look disgusting,” answer it with something true and kind, in a warm tone: “I’m having a hard day with how I look. I don’t have to fix that to deserve kindness.” If you can say something warmer and mean it, do.',
+          'Repeating praise you don’t believe can make people with low self-esteem feel worse, because the mind argues back. A fair, kind statement is easier to accept. Compassion-focused therapy aims for warmth rather than flattery, and that warmth is what eases self-criticism.',
+        ],
+      },
+      {
+        title: 'Thank your body for one thing it does.',
+        body: 'It carried you here. It breathes while you sleep. Spend three minutes on what it does, not how it looks.',
+        more: [
+          'Write down three things your body did for you today: walked you somewhere, hugged someone, tasted your breakfast, kept your heart beating. Pick one and stay with it for three minutes. Then think of one thing you value about yourself that has nothing to do with looks: your kindness, your humour, the way you listen.',
+          'Researchers call this functionality appreciation: focusing on what your body can do instead of how it appears. Even short exercises like this have been shown to improve body image. It shifts the question from “how do I look?” to “what does my body let me do?”',
+        ],
+      },
+      {
+        title: 'Remember who is looking at you.',
+        body: 'God made you and is mindful of you, as you are.',
+        verse: 'Psalm 8:3-4',
+        more: [
+          'Read the verse slowly. If you want to pray, say plainly how you feel about your body, then ask to see yourself a little more the way God sees you.',
+          'Psalm 8 sets human beings against the size of the night sky and still says God is mindful of them and cares for them. Your worth was given before you ever looked in a mirror, and it isn’t measured there.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'stuck',
+    label: 'I can’t make myself start',
+    positive: 'I can make a start',
+    title: 'Start smaller than seems reasonable.',
+    intro: 'You don’t have to finish it. You only have to begin, badly, for a few minutes.',
+    steps: [
+      {
+        title: 'Shrink it until it’s silly.',
+        body: 'Not “write the report.” Just open the laptop. Just write one sentence.',
+        from: 'BA',
+        more: [
+          'Write down the task, then keep making the first step smaller until it feels almost too easy: “do the report” becomes “open the file” becomes “open the laptop.” Do only that. If you keep going afterwards, good. If not, you’ve still started.',
+          'Behavioural activation breaks tasks into small, concrete steps because a big, vague task feels impossible to start. Once you’ve begun, the next step is usually less daunting than the first. Action tends to bring motivation with it, not the other way round.',
+        ],
+      },
+      {
+        title: 'Set a timer for five minutes.',
+        body: 'Work only until it rings. Then you’re allowed to stop.',
+        more: [
+          'Set a timer for five minutes and start the small step. Mean the promise: when it rings, you may stop with nothing left to prove. If you want to carry on, set another five. If you stop, notice that you did five minutes you couldn’t do before.',
+          'Procrastination is often less about laziness than about avoiding a bad feeling: boredom, doubt, the fear of doing it badly. Five minutes is short enough to bear the feeling. Knowing there’s a real way out makes it much easier to begin.',
+        ],
+      },
+      {
+        title: 'Notice the decoy jobs.',
+        body: 'Tidying, sorting, or answering easy emails instead can feel useful. Gently set them aside.',
+        more: [
+          'If you find yourself suddenly cleaning the kitchen or reorganising files, pause and ask: “Is this the thing, or a way around the thing?” If it’s a way around, leave it unfinished and go back to the small first step.',
+          'Decoy tasks give a little sense of progress while keeping you away from what matters. That’s why they feel so tempting. Naming them, without scolding yourself, makes it easier to turn back to the real task.',
+        ],
+      },
+      {
+        title: 'Go easy on yourself.',
+        body: 'Calling yourself lazy makes starting harder. Forgive yesterday and begin from here.',
+        from: 'CFT',
+        more: [
+          'When the critical voice starts, “you always do this,” answer it plainly and kindly: “I’ve been stuck. That’s human. I’m starting now.” If you put it off yesterday, forgive yourself for that specifically.',
+          'Harsh self-criticism raises the stress around a task, and stress is exactly what we procrastinate to avoid. Studies have found that people who forgave themselves for procrastinating on one exam procrastinated less on the next. Kindness here isn’t letting yourself off. It makes starting possible.',
+        ],
+      },
+      {
+        title: 'Only today’s part.',
+        body: 'You don’t have to carry the whole project at once. Just today’s small piece.',
+        verse: 'Matthew 6:34',
+        more: [
+          'Look at the task and ask: what’s the part for today? Write that down and leave the rest for another day. If you pray, hand over the part that isn’t yours to carry today.',
+          'Jesus tells his followers not to be anxious about tomorrow, because each day has enough of its own. A project that feels paralysing as a whole becomes something you can hold when you only take on today’s part.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'replay',
     label: 'I keep replaying things in my head',
     positive: 'I can let things go',
@@ -852,6 +973,15 @@ export const feelings: Feeling[] = [
         more: [
           'Say the verse slowly in your head, in time with your breathing: “In peace I will both lie down and sleep” on the in-breath, “for you alone, O Lord, make me dwell in safety” on the out-breath. When your mind wanders, come back to it without getting frustrated.',
           'Repeating one short line gives your mind a gentle place to rest instead of chasing worries. David wrote this psalm while in trouble, and it ends not with the trouble solved but with sleep. You don’t have to solve anything tonight to be safe.',
+        ],
+      },
+      {
+        title: 'Stop counting the hours.',
+        body: 'Don’t check the time. Resting with your eyes closed still does you good.',
+        from: 'CBT',
+        more: [
+          'Turn the clock to face the wall and leave your phone where you can’t see the time. When your mind starts the maths, “if I fall asleep now I’ll get five hours,” say to yourself: “I’m resting. That’s enough for now.” Don’t plan tomorrow or go back over today either.',
+          'Clock-watching and working out how much sleep you have left are among the most common things that keep people awake. Each check wakes your mind up and adds pressure, and pressure is the opposite of what sleep needs. Quiet rest isn’t wasted, and the less you fight for sleep, the more easily it comes.',
         ],
       },
       {
