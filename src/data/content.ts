@@ -30,10 +30,16 @@ export type Step = {
   from?: Method;
 };
 
+// Headings on the home page, in the order they appear.
+export const feelingGroups = ['Heavy and stuck', 'Anxious or restless', 'How I see myself', 'Alone or hopeless', 'Not sure'] as const;
+export type FeelingGroup = (typeof feelingGroups)[number];
+
 export type Feeling = {
   slug: string;
   label: string; // how it reads in the list on the home page, in the visitor's own words
   positive: string; // the label turned positive, shown instead when the home page's "Positive wording" toggle is on
+  thought: string; // the healthy, realistic thought behind `positive`, shown under it in positive wording (honest, not forced cheer)
+  group: FeelingGroup; // the heading it sits under on the home page
   title: string; // the page heading
   intro: string;
   steps: Step[];
@@ -154,6 +160,8 @@ export const feelings: Feeling[] = [
     slug: 'cant-get-up',
     label: 'I can’t get out of bed',
     positive: 'I can get out of bed',
+    thought: 'Getting up feels huge right now, and that’s the depression, not laziness. I don’t have to face the whole day. Sitting up counts.',
+    group: 'Heavy and stuck',
     title: 'Not up yet. That’s all right.',
     intro: 'We won’t aim for a whole day. Just the next few minutes.',
     steps: [
@@ -205,6 +213,8 @@ export const feelings: Feeling[] = [
     slug: 'numb',
     label: 'I feel numb, like nothing matters',
     positive: 'I can feel again, and things matter',
+    thought: 'Feeling nothing is part of depression, not proof that nothing matters. Feelings often come back slowly, after small actions, not before them.',
+    group: 'Heavy and stuck',
     title: 'Numb is a feeling too.',
     intro: 'You don’t have to feel better to do these. Feelings often follow actions, not the other way round.',
     steps: [
@@ -255,8 +265,10 @@ export const feelings: Feeling[] = [
   },
   {
     slug: 'why-bother',
-    label: 'Why bother? Life is not worth it, I don’t want to put in the effort',
+    label: 'Why bother? Life isn’t worth the effort',
     positive: 'Life is worth it, and I can put in a little effort',
+    thought: 'Depression drains the point out of things before I start. I don’t have to feel it’s worth it to do one small thing, and the reasons often come back once I begin.',
+    group: 'Heavy and stuck',
     title: 'You don’t have to want to.',
     intro: 'Depression drains the point out of everything first. We’ll go small enough that the effort barely counts.',
     steps: [
@@ -308,169 +320,117 @@ export const feelings: Feeling[] = [
     ],
   },
   {
-    slug: 'world',
-    label: 'The world, the country, it’s hopeless (the economy, the climate). We’re all gonna suffer and die',
-    positive: 'There is still good to do, and hope in the world',
-    title: 'It’s heavy. You don’t have to carry all of it.',
-    intro: 'The problems are real. The certainty that it all ends badly is the part we can look at.',
+    slug: 'stuck',
+    label: 'I can’t make myself start',
+    positive: 'I can make a start',
+    thought: 'I’m stuck, not lazy. I don’t have to do it all, or do it well. A five-minute, imperfect start is enough for now.',
+    group: 'Heavy and stuck',
+    title: 'Start smaller than seems reasonable.',
+    intro: 'You don’t have to finish it. You only have to begin, badly, for a few minutes.',
     steps: [
       {
-        title: 'Put the news down for today.',
-        body: 'Close the feed. If you want to stay informed, pick one time and one source tomorrow.',
-        more: [
-          'Close the news and social apps, or move them off your home screen. Turn off breaking-news alerts. If you want to keep up, choose one short window a day, like fifteen minutes after lunch, and one reliable source rather than a feed.',
-          'Feeds favour the most alarming stories because they hold attention, so heavy scrolling shows you more of the worst and almost none of what’s going right. Studies link long stretches of crisis news with more anxiety and low mood. Choosing when you look puts you back in charge of how much you take in.',
-        ],
-      },
-      {
-        title: 'Separate the facts from the forecast.',
-        body: '“Prices are rising” is a fact. “We’re all doomed” is a prediction. Write each down on its own.',
-        from: 'CBT',
-        more: [
-          'Write the fear as it sounds in your head. Underline the parts that are facts you could check, and circle the parts that are predictions: “all,” “hopeless,” “nothing will ever.” For each prediction, ask: do I know this, or does it feel certain because I’m low?',
-          'Depression and anxiety turn hard facts into sure catastrophes. CBT calls this catastrophising. The problems don’t go away when you look closely, but “this is serious and uncertain” is easier to live with, and to act on, than “it’s already over.”',
-        ],
-      },
-      {
-        title: 'Do one thing within reach.',
-        body: 'Not the whole world. One bill sorted, one neighbour helped, one small change at home.',
-        from: 'PST',
-        more: [
-          'Split the worry into what you can affect and what you can’t. For the first part, pick one step for this week: look over your budget, ask about a payment plan, help someone nearby, join a local group, plant something. Write it down and do it.',
-          'Problem-solving therapy works by turning overwhelming problems into small, concrete steps. Research on climate and economic worry finds that taking action, especially alongside others, eases despair more than avoiding the subject does. You can’t fix everything. You can do your part.',
-        ],
-      },
-      {
-        title: 'Find people who care too.',
-        body: 'Despair grows in isolation. Talk to someone who shares the worry, or join people doing something about it.',
-        more: [
-          'Tell a friend, family member or someone at church what’s been weighing on you. Ask how they hold it. If you can, find a group working on what worries you: a community garden, a food bank, a savings circle, a local campaign.',
-          'Big problems feel hopeless when we face them alone. Working with others spreads the weight and shows that people are still trying, which is one of the most reliable sources of hope there is. If the despair has turned into not wanting to be here, please tell someone today.',
-        ],
-        link: HELP,
-      },
-      {
-        title: 'Remember who walks through it with you.',
-        body: 'The psalmist doesn’t pretend the valley isn’t dark. He says he won’t walk it alone.',
-        verse: 'Psalm 23:4',
-        more: [
-          'Read the verse slowly. If you want to pray, name what frightens you about the world, plainly, then say: “You are with me.”',
-          'Scripture doesn’t promise an easy world. It was written through famine, war, exile and collapse. Its hope isn’t that nothing bad will happen, but that God is present in it and hasn’t given up on the world he made. That’s a hope you can hold without ignoring the news.',
-        ],
-      },
-    ],
-  },
-  {
-    slug: 'no-confidence',
-    label: 'I have no confidence in myself',
-    positive: 'I have confidence in myself',
-    title: 'Confidence comes after, not before.',
-    intro: 'You don’t need to feel sure of yourself to start. Small actions come first, and the feeling follows.',
-    steps: [
-      {
-        title: 'Act without waiting to feel ready.',
-        body: 'Let the doubt come along. Do the small thing anyway, shaky and unsure.',
-        from: 'ACT',
-        more: [
-          'Pick one thing you’ve been holding back from because you don’t feel confident: sending a message, speaking up, trying something new. Notice the doubt, say “there’s the doubt,” and do the thing with it still there.',
-          'ACT treats confidence as something you do, not a feeling you must have first. Waiting to feel confident usually means waiting a long time, because the feeling grows from experience. Acting with doubt is how that experience is made.',
-        ],
-      },
-      {
-        title: 'Do something you’re good at.',
-        body: 'Cook a dish you know, play a song, fix something, help someone with what you know well.',
+        title: 'Shrink it until it’s silly.',
+        body: 'Not “write the report.” Just open the laptop. Just write one sentence.',
         from: 'BA',
         more: [
-          'Think of something you can do reasonably well, however ordinary: a recipe, a game, drawing, tidying a space, explaining something to someone. Do it for fifteen minutes today. Notice the moments where your hands or mind know what to do.',
-          'Psychologists call these mastery experiences, and they’re the strongest source of self-belief we know of. Depression makes you forget what you’re capable of. Doing something you’re good at reminds you in a way that arguing with yourself can’t.',
+          'Write down the task, then keep making the first step smaller until it feels almost too easy: “do the report” becomes “open the file” becomes “open the laptop.” Do only that. If you keep going afterwards, good. If not, you’ve still started.',
+          'Behavioural activation breaks tasks into small, concrete steps because a big, vague task feels impossible to start. Once you’ve begun, the next step is usually less daunting than the first. Action tends to bring motivation with it, not the other way round.',
         ],
       },
       {
-        title: 'Keep a “done” list.',
-        body: 'Each evening, write three things you did today. Small ones count.',
-        from: 'CBT',
+        title: 'Set a timer for five minutes.',
+        body: 'Work only until it rings. Then you’re allowed to stop.',
         more: [
-          'Keep a notebook or a note on your phone. Each evening, write three things you did or handled: got up, answered an email, stayed calm in a hard moment, helped someone. After a week, read the whole list.',
-          'Low confidence keeps a careful record of failures and throws away the successes. CBT uses a written log to collect the evidence your mind skips over. Over time, the list becomes something solid to point to when the doubt says you can’t do anything.',
+          'Set a timer for five minutes and start the small step. Mean the promise: when it rings, you may stop with nothing left to prove. If you want to carry on, set another five. If you stop, notice that you did five minutes you couldn’t do before.',
+          'Procrastination is often less about laziness than about avoiding a bad feeling: boredom, doubt, the fear of doing it badly. Five minutes is short enough to bear the feeling. Knowing there’s a real way out makes it much easier to begin.',
         ],
       },
       {
-        title: 'Climb one small step up the ladder.',
-        body: 'List things that scare you from easiest to hardest. Try the easiest one this week.',
-        from: 'CBT',
+        title: 'Notice the decoy jobs.',
+        body: 'Tidying, sorting, or answering easy emails instead can feel useful. Gently set them aside.',
         more: [
-          'Write five things low confidence stops you doing, from mildly hard (“ask a shop assistant a question”) to very hard (“give my opinion at a meeting”). Do the first one this week. Repeat it until it feels easier, then move to the next.',
-          'This is graded exposure. Avoiding things keeps the fear in place and quietly confirms “I can’t.” Facing them in small steps, starting low, shows you that you can cope, and confidence builds a rung at a time.',
+          'If you find yourself suddenly cleaning the kitchen or reorganising files, pause and ask: “Is this the thing, or a way around the thing?” If it’s a way around, leave it unfinished and go back to the small first step.',
+          'Decoy tasks give a little sense of progress while keeping you away from what matters. That’s why they feel so tempting. Naming them, without scolding yourself, makes it easier to turn back to the real task.',
         ],
       },
       {
-        title: 'Ask someone what they see in you.',
-        body: '“What do you think I’m good at?” Write their answer down, and believe it a little.',
-        more: [
-          'Ask someone who knows you and is usually kind: a friend, a family member, a pastor, a colleague. You can text it: “I’m struggling with confidence. What do you think I’m good at?” Write down exactly what they say, and keep it somewhere you’ll see it.',
-          'When confidence is low, your own view of yourself is the least reliable one. Other people often see strengths you’ve stopped noticing. Hearing them named, in someone else’s words, gives your mind evidence it can’t easily dismiss.',
-        ],
-      },
-      {
-        title: 'You don’t go alone.',
-        body: 'Confidence doesn’t have to rest on you alone. God goes before you.',
-        verse: 'Deuteronomy 31:8',
-        more: [
-          'Read the verse slowly before the thing you’re afraid of. If you want to pray, keep it simple: “I don’t feel able. Go before me.” Then take the next small step.',
-          'These words were spoken to Joshua, who had to lead a people after Moses, with every reason to feel he wasn’t enough. God’s answer wasn’t “you’re great,” but “I will be with you.” Confidence that rests on that doesn’t depend on how capable you feel today.',
-        ],
-      },
-    ],
-  },
-  {
-    slug: 'bad-person',
-    label: 'I’ve lost my confidence, I can’t trust myself, I’m a bad person',
-    positive: 'I can trust myself again, and I’m not a bad person',
-    title: 'Low mood makes a poor witness.',
-    intro: 'Depression rewrites how you see yourself. Let’s look a little more fairly, one small step at a time.',
-    steps: [
-      {
-        title: 'Tell guilt from shame.',
-        body: '“I did something wrong” can be put right. “I am bad” is a verdict depression hands down.',
+        title: 'Go easy on yourself.',
+        body: 'Calling yourself lazy makes starting harder. Forgive yesterday and begin from here.',
         from: 'CFT',
         more: [
-          'Write down what’s behind the feeling. If it’s something you did, write it as an action: “I snapped at my sister.” If you can’t find an action, only a sense of being bad, write that too: “I just feel rotten inside.” Notice which kind it is.',
-          'Guilt is about what we did, and it points toward repair. Shame is about who we are, and it makes us hide. Depression often produces shame with no clear cause. Seeing the difference helps you act on real guilt and question shame that has no evidence behind it.',
+          'When the critical voice starts, “you always do this,” answer it plainly and kindly: “I’ve been stuck. That’s human. I’m starting now.” If you put it off yesterday, forgive yourself for that specifically.',
+          'Harsh self-criticism raises the stress around a task, and stress is exactly what we procrastinate to avoid. Studies have found that people who forgave themselves for procrastinating on one exam procrastinated less on the next. Kindness here isn’t letting yourself off. It makes starting possible.',
         ],
       },
       {
-        title: 'Put the charge on trial.',
-        body: 'What would you say about a friend who did exactly what you did? Write the fair verdict.',
+        title: 'Only today’s part.',
+        body: 'You don’t have to carry the whole project at once. Just today’s small piece.',
+        verse: 'Matthew 6:34',
+        more: [
+          'Look at the task and ask: what’s the part for today? Write that down and leave the rest for another day. If you pray, hand over the part that isn’t yours to carry today.',
+          'Jesus tells his followers not to be anxious about tomorrow, because each day has enough of its own. A project that feels paralysing as a whole becomes something you can hold when you only take on today’s part.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'cant-sleep',
+    label: 'It’s late and I can’t sleep',
+    positive: 'I can rest tonight',
+    thought: 'I may not fall asleep straight away, and that’s all right. Resting quietly still helps, and I can get through one rough night.',
+    group: 'Heavy and stuck',
+    title: 'It’s late. Let’s get you to rest.',
+    intro: 'Rest is the goal, not sleep. Sleep tends to follow.',
+    steps: [
+      {
+        title: 'Breathe in for four, out for six.',
+        body: 'Slow and quiet. Do it five times.',
+        more: [
+          'Lie on your back with one hand on your stomach. Breathe in gently through your nose for four, then out slowly for six. Let your stomach rise and fall rather than your chest. After five rounds, let your breathing go back to normal and just notice it.',
+          'A longer out-breath slows your heart and tells your body it’s safe to rest. At night, worry can keep your body on alert even when you’re exhausted. Slow breathing is one of the quickest ways to turn that down.',
+        ],
+      },
+      {
+        title: 'Relax one part at a time.',
+        body: 'Tense your feet for five seconds, then let go. Work slowly up to your face.',
+        more: [
+          'Start with your feet: curl your toes and tense them for five seconds, then let go and notice the heaviness for ten. Move on to your calves, thighs, stomach, hands, arms, shoulders and face. If you drift off before you reach your face, that’s fine.',
+          'This is progressive muscle relaxation, often used in CBT for insomnia. Tension builds up without you noticing, and a tense body struggles to sleep. Working slowly through each part also gives your mind something calm to follow instead of worry.',
+        ],
+      },
+      {
+        title: 'Pray one line.',
+        body: 'Say it slowly, as many times as you need.',
+        verse: 'Psalm 4:8',
+        more: [
+          'Say the verse slowly in your head, in time with your breathing: “In peace I will both lie down and sleep” on the in-breath, “for you alone, O Lord, make me dwell in safety” on the out-breath. When your mind wanders, come back to it without getting frustrated.',
+          'Repeating one short line gives your mind a gentle place to rest instead of chasing worries. David wrote this psalm while in trouble, and it ends not with the trouble solved but with sleep. You don’t have to solve anything tonight to be safe.',
+        ],
+      },
+      {
+        title: 'Stop counting the hours.',
+        body: 'Don’t check the time. Resting with your eyes closed still does you good.',
         from: 'CBT',
         more: [
-          'Write “I’m a bad person” at the top of a page. Underneath, list the evidence for it and the evidence against it, including the ordinary good things: you care that you might have hurt someone, you showed up, you tried. Then write a fairer summary, as you would for a friend.',
-          'Depression judges you on your worst moments and ignores the rest. CBT calls this labelling: turning a mistake into an identity. A fair verdict isn’t a flattering one. It just includes all the evidence.',
+          'Turn the clock to face the wall and leave your phone where you can’t see the time. When your mind starts the maths, “if I fall asleep now I’ll get five hours,” say to yourself: “I’m resting. That’s enough for now.” Don’t plan tomorrow or go back over today either.',
+          'Clock-watching and working out how much sleep you have left are among the most common things that keep people awake. Each check wakes your mind up and adds pressure, and pressure is the opposite of what sleep needs. Quiet rest isn’t wasted, and the less you fight for sleep, the more easily it comes.',
         ],
       },
       {
-        title: 'If something needs putting right, put it right.',
-        body: 'One apology, one repair, one honest conversation. Then let it be done.',
+        title: 'Still awake after twenty minutes? Get up.',
+        body: 'Sit somewhere dim and do something dull until you feel sleepy. Fighting it in bed makes it worse.',
+        from: 'CBT',
         more: [
-          'If there’s a specific thing you regret, pick one small way to repair it: a short apology, giving something back, fixing what you can. Keep the apology simple: “I’m sorry I did that. I’d like to make it right.” Then stop going over it.',
-          'Repair turns guilt into action, which is what guilt is for. Once you’ve done your part, replaying it doesn’t make you more responsible, it just keeps the wound open. If there’s nothing concrete to repair, that’s a sign the feeling is coming from depression, not from something you did.',
+          'Don’t watch the clock. Just get up when you notice you’ve been lying awake a long time and feel frustrated. Go to another room with dim, warm light and do something dull: fold laundry, read something boring on paper, sit quietly. Go back to bed only when you feel sleepy, and do it again if you need to.',
+          'This is called stimulus control, one of the most effective parts of CBT for insomnia. If you spend a lot of time awake and frustrated in bed, your brain starts linking bed with being awake. Getting up breaks that link, so over a few weeks bed becomes a cue for sleep again.',
         ],
       },
       {
-        title: 'Make one small promise and keep it.',
-        body: 'Confidence comes back the way it left: in small pieces. Say you’ll do one thing today, then do it.',
-        from: 'BA',
+        title: 'Now put this phone away.',
+        body: 'Face down, or across the room. This will still be here tomorrow.',
         more: [
-          'Choose something small you can definitely do today: drink a glass of water at noon, reply to one message, walk round the block. Say it to yourself, or write it down. Do it, then tick it off. Tomorrow, make another, slightly bigger.',
-          'Trust in yourself, like trust in anyone, is built on promises kept. Depression makes you doubt your judgement and your ability, and waiting to feel confident first rarely works. Small, kept promises give your mind fresh evidence that you can rely on yourself.',
-        ],
-      },
-      {
-        title: 'Remember how God handles the bruised.',
-        body: 'He doesn’t snap what’s bent or put out what’s barely burning.',
-        verse: 'Isaiah 42:3',
-        more: [
-          'Read the verse slowly. If you have done wrong, tell God plainly, ask for forgiveness, and accept it. If you can’t name anything, tell him that too: “I feel bad, and I don’t know why.”',
-          'Isaiah describes someone who treats the weakest and most broken gently, and Christians read it as a picture of Jesus. The gospel doesn’t say you’re not a sinner. It says you’re forgiven and loved anyway, which is a far steadier ground for confidence than being good enough.',
+          'Turn on Do Not Disturb, set the screen face down, or put the phone somewhere you’d have to get up to reach. If it’s your alarm, set it first. If you need something to do with your hands, keep a paper book or a notepad by the bed instead.',
+          'Phones are built to keep you engaged. Messages, news and scrolling all wake your mind up just when it needs to wind down, and a bright screen can nudge your body clock later. Putting it out of reach takes away the pull to check “just one more thing.”',
         ],
       },
     ],
@@ -479,6 +439,8 @@ export const feelings: Feeling[] = [
     slug: 'racing',
     label: 'My mind won’t slow down',
     positive: 'My mind can slow down',
+    thought: 'These are thoughts, not emergencies. I don’t have to solve them all now. I can write them down and deal with one thing at a time.',
+    group: 'Anxious or restless',
     title: 'Let’s slow it down.',
     intro: 'Your body first, then your thoughts.',
     steps: [
@@ -554,9 +516,76 @@ export const feelings: Feeling[] = [
     ],
   },
   {
+    slug: 'replay',
+    label: 'I keep replaying things in my head',
+    positive: 'I can let things go',
+    thought: 'Going over it again won’t change what happened. I can take what I need to learn from it, then bring my attention back to now.',
+    group: 'Anxious or restless',
+    title: 'Going over it isn’t fixing it.',
+    intro: 'Replaying the past feels like solving something, but it usually digs the hole deeper. Let’s step out of it.',
+    steps: [
+      {
+        title: 'Catch yourself doing it.',
+        body: 'Ask: “Am I getting closer to an answer, or just going round again?” If it’s the second, that’s rumination, and you can step out of it.',
+        from: 'CBT',
+        more: [
+          'Use a simple test: if you’ve gone over the same thing for more than a few minutes without a new idea, it’s rumination. Say to yourself, “I’m replaying again.” Some people give it a name, like “the rerun.” Noticing comes first. You don’t have to stop yet.',
+          'Rumination feels like thinking a problem through, but it goes in circles and keeps low mood going. Research links it closely to depression lasting longer. Catching it early is the skill that makes every other step possible, and it gets easier with practice.',
+        ],
+      },
+      {
+        title: 'Swap “why” for “what now”.',
+        body: 'Instead of “Why did I say that?”, ask “What can I do now?” If there’s something, like apologising or asking a question, write down the first step. If there isn’t, let the question go.',
+        from: 'CBT',
+        more: [
+          'Write the “why” question down, then rewrite it as a “what” or “how” question. “Why am I like this?” becomes “What would help a little right now?” Answer it in one line. If there’s an action, write its first step. If there isn’t, write “nothing to do” and move on.',
+          '“Why” questions about yourself tend to be abstract and lead to more brooding. “What” and “how” questions are concrete and point toward action. This shift is at the centre of rumination-focused CBT, which was designed for people stuck in exactly this loop.',
+        ],
+      },
+      {
+        title: 'Step back from the thought.',
+        body: 'Put “I’m having the thought that…” in front of it. “I’m having the thought that I ruined everything.” You’re the one noticing the thought, not the thought itself.',
+        from: 'ACT',
+        more: [
+          'Say the thought, then add the frame: “I’m having the thought that I ruined everything.” Then go one step further: “I notice I’m having the thought that I ruined everything.” Say it slowly. You can also say the thought in a silly voice, or sing it, and notice how it changes.',
+          'ACT calls this defusion. You don’t argue with the thought or try to prove it wrong. You change how you hold it. When you see a thought as words passing through your mind, it loses some of its grip, even if it keeps showing up.',
+        ],
+      },
+      {
+        title: 'Speak to yourself kindly.',
+        body: 'Put a hand on your chest and slow your breathing. Then talk to yourself the way you’d talk to a friend who did the same thing: “That was hard. Everyone gets things wrong. I can learn from it and move on.”',
+        from: 'CFT',
+        more: [
+          'Rest a hand on your chest or cheek, wherever feels comforting. Breathe slowly for a few breaths, a little longer on the way out. Then say the words in a warm, unhurried voice, in your head or out loud. Use your own words if these don’t fit. Say them again when the critic starts up.',
+          'Compassion-focused therapy sees harsh self-criticism as a threat response: your mind attacks you the way it would an enemy, which keeps you on edge. Warmth, a soothing touch and slow breathing switch on the body’s calming system instead. From there it’s easier to learn from a mistake than to keep punishing yourself for it.',
+        ],
+      },
+      {
+        title: 'Look forward.',
+        body: 'God isn’t finished with you.',
+        verse: 'Isaiah 43:18-19',
+        more: [
+          'Read the verses slowly. Then write one sentence about the past you keep going back to, and one about something you hope God might do next, however small. Pray over the second one.',
+          'These words were spoken to people in exile, haunted by what they had lost and what they had done. God doesn’t erase the past, but he turns their eyes to a new thing he’s doing. Replaying the past keeps you facing backwards. This turns you round.',
+        ],
+      },
+      {
+        title: 'Give your hands something to do.',
+        body: 'Rumination loosens when your attention is busy. Cook, draw, fix something, play a game with someone. Pick something that needs you, not just your eyes.',
+        from: 'DBT',
+        more: [
+          'Pick something hands-on that needs some focus: cooking from a recipe, a puzzle, drawing, gardening, fixing something, a board game with someone. Scrolling and TV don’t count, because your mind can keep replaying behind them. Give it at least twenty minutes.',
+          'Rumination runs on spare attention. An absorbing task uses that attention up, so the loop loosens. DBT teaches this as a skill for getting through distress. It gives your mind a rest, so if there’s anything to come back to, you come back to it more clearly.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'panic',
     label: 'I think I’m having a panic attack',
     positive: 'I can ride this out and stay calm',
+    thought: 'This is a panic attack. It feels frightening, but it isn’t dangerous, and it will pass, usually within minutes.',
+    group: 'Anxious or restless',
     title: 'This is scary, and it will pass.',
     intro: 'Panic feels dangerous, but it can’t hurt you. It peaks and fades, usually within ten minutes. If this is your first time or you have chest pain, call 911 to be safe.',
     steps: [
@@ -620,6 +649,8 @@ export const feelings: Feeling[] = [
     slug: 'dread',
     label: 'I’m dreading something coming up',
     positive: 'I can face what’s coming up',
+    thought: 'I’m picturing the worst version. The likely version is usually more manageable, and I’ve coped with hard things before.',
+    group: 'Anxious or restless',
     title: 'Let’s make it smaller.',
     intro: 'Dread is usually bigger than the thing itself. One step at a time.',
     steps: [
@@ -682,6 +713,8 @@ export const feelings: Feeling[] = [
     slug: 'on-edge',
     label: 'I feel anxious and I don’t know why',
     positive: 'I can feel calm, even without knowing why',
+    thought: 'Anxiety doesn’t always come with a reason. My body is on alert, and I can help it settle without working out why.',
+    group: 'Anxious or restless',
     title: 'Let’s settle your body first.',
     intro: 'Anxiety doesn’t always have a clear cause. You can calm it without finding one.',
     steps: [
@@ -739,108 +772,68 @@ export const feelings: Feeling[] = [
     ],
   },
   {
-    slug: 'alone',
-    label: 'I feel completely alone',
-    positive: 'I’m not alone',
-    title: 'You’re not as alone as it feels.',
-    intro: 'Loneliness lies about who’s around. Let’s test it.',
+    slug: 'world',
+    label: 'The world feels hopeless: the economy, the climate',
+    positive: 'There is still good to do, and hope in the world',
+    thought: 'The problems are real, and so are the people working on them. I can’t fix everything, but I can do my part and still notice what’s good today.',
+    group: 'Anxious or restless',
+    title: 'It’s heavy. You don’t have to carry all of it.',
+    intro: 'Whether it’s the whole world or your own country, it can feel like we’re all going to suffer and die. The problems are real. The certainty that it all ends badly is the part we can look at.',
     steps: [
       {
-        title: 'Text one person.',
-        body: 'It doesn’t need to explain anything. Try: “Having a hard day. Could you check on me later?”',
+        title: 'Put the news down for today.',
+        body: 'Close the feed. If you want to stay informed, pick one time and one source tomorrow.',
         more: [
-          'Pick someone who has been kind before, even if you haven’t spoken in a while. Copy the message as it is, or write your own. Press send before you talk yourself out of it. If they don’t reply straight away, that’s about their day, not about you.',
-          'Loneliness tells you that nobody wants to hear from you, so you stop reaching out, which makes you lonelier. A short, honest message breaks that cycle. Most people are glad to be asked, and it gives them a simple way to help.',
+          'Close the news and social apps, or move them off your home screen. Turn off breaking-news alerts. If you want to keep up, choose one short window a day, like fifteen minutes after lunch, and one reliable source rather than a feed.',
+          'Feeds favour the most alarming stories because they hold attention, so heavy scrolling shows you more of the worst and almost none of what’s going right. Studies link long stretches of crisis news with more anxiety and low mood. Choosing when you look puts you back in charge of how much you take in.',
         ],
       },
       {
-        title: 'Read this slowly, twice.',
-        body: 'Feeling alone doesn’t mean you are.',
-        verse: 'Deuteronomy 31:8',
-        more: [
-          'Read it once to take it in, then again slowly, as if it were said to you by name. Pause on “he will not leave you or forsake you.” If you like, write it on a piece of paper and keep it by your bed.',
-          'These words were spoken to Joshua as he was about to lose Moses, his mentor, and lead a whole nation without him. They’re promises for someone facing a lonely road. The feeling of being alone is real, but it isn’t the full picture of who is with you.',
-        ],
-      },
-      {
-        title: 'Go where people are.',
-        body: 'Loneliness tells you to hide, so do the opposite. A café, a church, a mall, a park bench. You don’t have to talk to anyone. Being near people helps.',
-        from: 'DBT',
-        more: [
-          'Choose somewhere it’s normal to be on your own among others: a café, a library, a church service, a park, a busy shop. Stay for twenty minutes. Say thank you to the person who serves you, or smile at someone. That’s enough.',
-          'DBT calls this opposite action: when a feeling pushes you toward something unhelpful, you do the opposite. Loneliness pushes you to withdraw. Studies have found that even brief chats with strangers lift people’s mood more than they expect.',
-        ],
-      },
-      {
-        title: 'If no one answers, call a helpline.',
-        body: 'Talking to a stranger trained to listen counts. They’re there for exactly this.',
-        link: HELP,
-        more: [
-          'You don’t need to be in a crisis to call. You can say: “I’m feeling really alone and I just needed to talk to someone.” The person will listen and may ask a few questions. You can stay on as long as you need and hang up whenever you want.',
-          'Helplines are staffed by people trained to listen without judging or rushing. Talking to a stranger can feel easier than talking to someone you know, because there’s nothing to protect. It’s a way through tonight while you rebuild other connections.',
-        ],
-      },
-    ],
-  },
-  {
-    slug: 'burden',
-    label: 'I feel like a burden',
-    positive: 'I’m worth caring for',
-    title: 'That voice isn’t telling the truth.',
-    intro: 'Depression speaks in absolutes. Let’s answer it.',
-    steps: [
-      {
-        title: 'Notice the words it uses.',
-        body: 'Always, never, nobody, worthless. That’s the illness talking, not a fact about you.',
+        title: 'Separate the facts from the forecast.',
+        body: '“Prices are rising” is a fact. “We’re all doomed” is a prediction. Write each down on its own.',
         from: 'CBT',
         more: [
-          'Write down the exact thoughts: “I’m always a burden.” “Nobody would care.” Underline every absolute word: always, never, nobody, everyone, worthless. Then ask: is it really always? Is it really nobody? Write down one exception.',
-          'CBT calls these all-or-nothing thoughts. Depression tends to speak in absolutes, and absolutes are almost never accurate. Spotting them helps you hear them as symptoms of an illness rather than verdicts on your worth.',
+          'Write the fear as it sounds in your head. Underline the parts that are facts you could check, and circle the parts that are predictions: “all,” “hopeless,” “nothing will ever.” For each prediction, ask: do I know this, or does it feel certain because I’m low?',
+          'Depression and anxiety turn hard facts into sure catastrophes. CBT calls this catastrophising. The problems don’t go away when you look closely, but “this is serious and uncertain” is easier to live with, and to act on, than “it’s already over.”',
         ],
       },
       {
-        title: 'Write what you’d tell a friend.',
-        body: 'If a friend said this about themself, what would you say back? Write it down, then read it as if it’s for you.',
-        from: 'CBT',
+        title: 'Do one thing within reach.',
+        body: 'Not the whole world. One bill sorted, one neighbour helped, one small change at home.',
+        from: 'PST',
         more: [
-          'Picture a friend you care about saying, “I’m a burden to everyone.” Write what you’d say back, in your own words. Then read it slowly with your own name in it. Keep it somewhere you’ll see it again.',
-          'Most people are far kinder to others than to themselves. This CBT technique borrows that kindness and points it inward. It also shows you that you’re holding yourself to a standard you’d never hold anyone else to.',
+          'Split the worry into what you can affect and what you can’t. For the first part, pick one step for this week: look over your budget, ask about a payment plan, help someone nearby, join a local group, plant something. Write it down and do it.',
+          'Problem-solving therapy works by turning overwhelming problems into small, concrete steps. Research on climate and economic worry finds that taking action, especially alongside others, eases despair more than avoiding the subject does. You can’t fix everything. You can do your part.',
         ],
       },
       {
-        title: 'Hear how God treats the worn out.',
-        body: 'Not with impatience. With care.',
-        verse: 'Isaiah 42:3',
+        title: 'Find people who care too.',
+        body: 'Despair grows in isolation. Talk to someone who shares the worry, or join people doing something about it.',
         more: [
-          'Read the verse slowly. Picture a reed that’s bent but not snapped, and a wick burning so faintly it barely glows. Notice what God does with them: he doesn’t throw them away. Tell him plainly which one you feel like today.',
-          'Matthew 12 applies this verse to Jesus. A bruised reed was useless for anything, and a smoking wick was usually pinched out, yet he treats both gently. Feeling like a burden doesn’t change how he sees you.',
+          'Tell a friend, family member or someone at church what’s been weighing on you. Ask how they hold it. If you can, find a group working on what worries you: a community garden, a food bank, a savings circle, a local campaign.',
+          'Big problems feel hopeless when we face them alone. Working with others spreads the weight and shows that people are still trying, which is one of the most reliable sources of hope there is. If the despair has turned into not wanting to be here, please tell someone today.',
         ],
-      },
-      {
-        title: 'Do one kind thing for your body.',
-        body: 'Eat something, take a shower, lie down for ten minutes. Care is an action before it’s a feeling.',
-        more: [
-          'Pick the simplest one: a glass of water, a piece of toast, a warm shower, clean clothes, ten minutes lying down with your eyes closed. Do it slowly and on purpose, the way you’d care for someone you love. Then notice how your body feels.',
-          'When you feel like a burden, it’s common to stop looking after yourself, as if you don’t deserve it. Acting as if you’re worth caring for comes before believing it. Basic care also gives your body a bit more to work with, which tends to help your mood.',
-        ],
-      },
-      {
-        title: 'Tell someone how bad it is.',
-        body: 'If “burden” thoughts are turning into thoughts of not being here, please talk to someone today.',
         link: HELP,
+      },
+      {
+        title: 'Remember who walks through it with you.',
+        body: 'The psalmist doesn’t pretend the valley isn’t dark. He says he won’t walk it alone.',
+        verse: 'Psalm 23:4',
         more: [
-          'Be direct, even if it feels dramatic: “I’ve been having thoughts that everyone would be better off without me.” Say it to a friend, a family member, a pastor, a doctor or a helpline. If you’re thinking about how you would end your life, go to the nearest emergency room or ask someone to take you, now.',
-          'Feeling like a burden is closely linked to thoughts of suicide, and it grows in silence. Telling someone doesn’t burden them. It gives them the chance to help, and most people would far rather know. Saying it out loud also makes it easier to get the right support.',
+          'Read the verse slowly. If you want to pray, name what frightens you about the world, plainly, then say: “You are with me.”',
+          'Scripture doesn’t promise an easy world. It was written through famine, war, exile and collapse. Its hope isn’t that nothing bad will happen, but that God is present in it and hasn’t given up on the world he made. That’s a hope you can hold without ignoring the news.',
         ],
       },
     ],
   },
   {
     slug: 'worthless',
-    label: 'I’m worthless, useless, helpless, hopeless',
-    positive: 'I’m worthy, capable, and there is hope',
+    label: 'I’m worthless, useless, helpless',
+    positive: 'I have worth, and I can do things',
+    thought: 'Depression is a harsh, unfair judge. My worth isn’t set by how I feel or what I got done today, and I can still do small things.',
+    group: 'How I see myself',
     title: 'Depression is a harsh judge.',
-    intro: 'Those four words are how it talks. Let’s check them one at a time.',
+    intro: 'Those words are how it talks. Let’s check them one at a time.',
     steps: [
       {
         title: 'Take the words one at a time.',
@@ -891,9 +884,285 @@ export const feelings: Feeling[] = [
     ],
   },
   {
+    slug: 'bad-person',
+    label: 'I feel like a bad person',
+    positive: 'I’m not a bad person',
+    thought: 'Feeling bad doesn’t make me bad. If I’ve done something wrong, I can put it right. If I can’t name anything, this is shame talking, not the truth.',
+    group: 'How I see myself',
+    title: 'Low mood makes a poor witness.',
+    intro: 'Depression rewrites how you see yourself. Let’s look a little more fairly, one small step at a time.',
+    steps: [
+      {
+        title: 'Tell guilt from shame.',
+        body: '“I did something wrong” can be put right. “I am bad” is a verdict depression hands down.',
+        from: 'CFT',
+        more: [
+          'Write down what’s behind the feeling. If it’s something you did, write it as an action: “I snapped at my sister.” If you can’t find an action, only a sense of being bad, write that too: “I just feel rotten inside.” Notice which kind it is.',
+          'Guilt is about what we did, and it points toward repair. Shame is about who we are, and it makes us hide. Depression often produces shame with no clear cause. Seeing the difference helps you act on real guilt and question shame that has no evidence behind it.',
+        ],
+      },
+      {
+        title: 'Put the charge on trial.',
+        body: 'What would you say about a friend who did exactly what you did? Write the fair verdict.',
+        from: 'CBT',
+        more: [
+          'Write “I’m a bad person” at the top of a page. Underneath, list the evidence for it and the evidence against it, including the ordinary good things: you care that you might have hurt someone, you showed up, you tried. Then write a fairer summary, as you would for a friend.',
+          'Depression judges you on your worst moments and ignores the rest. CBT calls this labelling: turning a mistake into an identity. A fair verdict isn’t a flattering one. It just includes all the evidence.',
+        ],
+      },
+      {
+        title: 'If something needs putting right, put it right.',
+        body: 'One apology, one repair, one honest conversation. Then let it be done.',
+        more: [
+          'If there’s a specific thing you regret, pick one small way to repair it: a short apology, giving something back, fixing what you can. Keep the apology simple: “I’m sorry I did that. I’d like to make it right.” Then stop going over it.',
+          'Repair turns guilt into action, which is what guilt is for. Once you’ve done your part, replaying it doesn’t make you more responsible, it just keeps the wound open. If there’s nothing concrete to repair, that’s a sign the feeling is coming from depression, not from something you did.',
+        ],
+      },
+      {
+        title: 'Remember how God handles the bruised.',
+        body: 'He doesn’t snap what’s bent or put out what’s barely burning.',
+        verse: 'Isaiah 42:3',
+        more: [
+          'Read the verse slowly. If you have done wrong, tell God plainly, ask for forgiveness, and accept it. If you can’t name anything, tell him that too: “I feel bad, and I don’t know why.”',
+          'Isaiah describes someone who treats the weakest and most broken gently, and Christians read it as a picture of Jesus. The gospel doesn’t say you’re not a sinner. It says you’re forgiven and loved anyway, which is a far steadier ground for confidence than being good enough.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'no-confidence',
+    label: 'I’ve lost my confidence. I can’t trust myself.',
+    positive: 'I can rebuild trust in myself',
+    thought: 'Confidence grows from doing, not the other way round. I can act with the doubt still there, and each small promise I keep rebuilds trust in myself.',
+    group: 'How I see myself',
+    title: 'Confidence comes after, not before.',
+    intro: 'You don’t need to feel sure of yourself to start. Small actions, and small promises kept, come first. The feeling follows.',
+    steps: [
+      {
+        title: 'Act without waiting to feel ready.',
+        body: 'Let the doubt come along. Do the small thing anyway, shaky and unsure.',
+        from: 'ACT',
+        more: [
+          'Pick one thing you’ve been holding back from because you don’t feel confident: sending a message, speaking up, trying something new. Notice the doubt, say “there’s the doubt,” and do the thing with it still there.',
+          'ACT treats confidence as something you do, not a feeling you must have first. Waiting to feel confident usually means waiting a long time, because the feeling grows from experience. Acting with doubt is how that experience is made.',
+        ],
+      },
+      {
+        title: 'Do something you’re good at.',
+        body: 'Cook a dish you know, play a song, fix something, help someone with what you know well.',
+        from: 'BA',
+        more: [
+          'Think of something you can do reasonably well, however ordinary: a recipe, a game, drawing, tidying a space, explaining something to someone. Do it for fifteen minutes today. Notice the moments where your hands or mind know what to do.',
+          'Psychologists call these mastery experiences, and they’re the strongest source of self-belief we know of. Depression makes you forget what you’re capable of. Doing something you’re good at reminds you in a way that arguing with yourself can’t.',
+        ],
+      },
+      {
+        title: 'Keep a “done” list.',
+        body: 'Each evening, write three things you did today. Small ones count.',
+        from: 'CBT',
+        more: [
+          'Keep a notebook or a note on your phone. Each evening, write three things you did or handled: got up, answered an email, stayed calm in a hard moment, helped someone. After a week, read the whole list.',
+          'Low confidence keeps a careful record of failures and throws away the successes. CBT uses a written log to collect the evidence your mind skips over. Over time, the list becomes something solid to point to when the doubt says you can’t do anything.',
+        ],
+      },
+      {
+        title: 'Make one small promise and keep it.',
+        body: 'Confidence comes back the way it left: in small pieces. Say you’ll do one thing today, then do it.',
+        from: 'BA',
+        more: [
+          'Choose something small you can definitely do today: drink a glass of water at noon, reply to one message, walk round the block. Say it to yourself, or write it down. Do it, then tick it off. Tomorrow, make another, slightly bigger.',
+          'Trust in yourself, like trust in anyone, is built on promises kept. Depression makes you doubt your judgement and your ability, and waiting to feel confident first rarely works. Small, kept promises give your mind fresh evidence that you can rely on yourself.',
+        ],
+      },
+      {
+        title: 'Climb one small step up the ladder.',
+        body: 'List things that scare you from easiest to hardest. Try the easiest one this week.',
+        from: 'CBT',
+        more: [
+          'Write five things low confidence stops you doing, from mildly hard (“ask a shop assistant a question”) to very hard (“give my opinion at a meeting”). Do the first one this week. Repeat it until it feels easier, then move to the next.',
+          'This is graded exposure. Avoiding things keeps the fear in place and quietly confirms “I can’t.” Facing them in small steps, starting low, shows you that you can cope, and confidence builds a rung at a time.',
+        ],
+      },
+      {
+        title: 'Ask someone what they see in you.',
+        body: '“What do you think I’m good at?” Write their answer down, and believe it a little.',
+        more: [
+          'Ask someone who knows you and is usually kind: a friend, a family member, a pastor, a colleague. You can text it: “I’m struggling with confidence. What do you think I’m good at?” Write down exactly what they say, and keep it somewhere you’ll see it.',
+          'When confidence is low, your own view of yourself is the least reliable one. Other people often see strengths you’ve stopped noticing. Hearing them named, in someone else’s words, gives your mind evidence it can’t easily dismiss.',
+        ],
+      },
+      {
+        title: 'You don’t go alone.',
+        body: 'Confidence doesn’t have to rest on you alone. God goes before you.',
+        verse: 'Deuteronomy 31:8',
+        more: [
+          'Read the verse slowly before the thing you’re afraid of. If you want to pray, keep it simple: “I don’t feel able. Go before me.” Then take the next small step.',
+          'These words were spoken to Joshua, who had to lead a people after Moses, with every reason to feel he wasn’t enough. God’s answer wasn’t “you’re great,” but “I will be with you.” Confidence that rests on that doesn’t depend on how capable you feel today.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'body',
+    label: 'I hate how I look',
+    positive: 'I can be at peace with my body',
+    thought: 'I don’t have to love how I look today. My body is carrying me through this day, and my worth was never about my appearance.',
+    group: 'How I see myself',
+    title: 'You’re more than how you look.',
+    intro: 'You don’t have to love your body today. Let’s aim for a little less war with it.',
+    steps: [
+      {
+        title: 'Stop checking for now.',
+        body: 'No mirrors, no photos from new angles, no hiding in baggy clothes. Just for today.',
+        from: 'CBT',
+        more: [
+          'Notice what you do when you feel bad about your body: checking the mirror, pinching, zooming in on photos, comparing angles, covering up. Pick one and skip it today. If you catch yourself mid-check, stop, look away and do something with your hands.',
+          'CBT for body image treats checking and hiding as part of the problem. Each check feels like it might settle the worry, but it trains your attention onto the parts you dislike and makes them look bigger. Doing less of it, a step at a time, is how the worry quietens.',
+        ],
+      },
+      {
+        title: 'Take a break from comparing.',
+        body: 'Mute, unfollow or log off the accounts that leave you feeling worse.',
+        more: [
+          'Scroll back through what you’ve seen today and notice which accounts leave you feeling worse about yourself. Mute or unfollow them. If that’s too much, log out for a day or move the app off your home screen.',
+          'Feeds show other people’s best angles, filtered and chosen, and our minds compare without asking. Studies link time spent comparing appearance on social media with lower body satisfaction. Fewer comparisons give your own view of yourself room to recover.',
+        ],
+      },
+      {
+        title: 'Say something fair, not flattering.',
+        body: 'If “I love my body” feels like a lie, try “This is my body today, and I can treat it kindly.”',
+        from: 'CFT',
+        more: [
+          'When a harsh thought comes, like “I look disgusting,” answer it with something true and kind, in a warm tone: “I’m having a hard day with how I look. I don’t have to fix that to deserve kindness.” If you can say something warmer and mean it, do.',
+          'Repeating praise you don’t believe can make people with low self-esteem feel worse, because the mind argues back. A fair, kind statement is easier to accept. Compassion-focused therapy aims for warmth rather than flattery, and that warmth is what eases self-criticism.',
+        ],
+      },
+      {
+        title: 'Thank your body for one thing it does.',
+        body: 'It carried you here. It breathes while you sleep. Spend three minutes on what it does, not how it looks.',
+        more: [
+          'Write down three things your body did for you today: walked you somewhere, hugged someone, tasted your breakfast, kept your heart beating. Pick one and stay with it for three minutes. Then think of one thing you value about yourself that has nothing to do with looks: your kindness, your humour, the way you listen.',
+          'Researchers call this functionality appreciation: focusing on what your body can do instead of how it appears. Even short exercises like this have been shown to improve body image. It shifts the question from “how do I look?” to “what does my body let me do?”',
+        ],
+      },
+      {
+        title: 'Remember who is looking at you.',
+        body: 'God made you and is mindful of you, as you are.',
+        verse: 'Psalm 8:3-4',
+        more: [
+          'Read the verse slowly. If you want to pray, say plainly how you feel about your body, then ask to see yourself a little more the way God sees you.',
+          'Psalm 8 sets human beings against the size of the night sky and still says God is mindful of them and cares for them. Your worth was given before you ever looked in a mirror, and it isn’t measured there.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'burden',
+    label: 'I feel like a burden',
+    positive: 'I’m worth caring for',
+    thought: 'The people who care about me would rather know I’m struggling. Needing help is part of being human, not a weight I’m forcing on them.',
+    group: 'How I see myself',
+    title: 'That voice isn’t telling the truth.',
+    intro: 'Depression speaks in absolutes. Let’s answer it.',
+    steps: [
+      {
+        title: 'Notice the words it uses.',
+        body: 'Always, never, nobody, worthless. That’s the illness talking, not a fact about you.',
+        from: 'CBT',
+        more: [
+          'Write down the exact thoughts: “I’m always a burden.” “Nobody would care.” Underline every absolute word: always, never, nobody, everyone, worthless. Then ask: is it really always? Is it really nobody? Write down one exception.',
+          'CBT calls these all-or-nothing thoughts. Depression tends to speak in absolutes, and absolutes are almost never accurate. Spotting them helps you hear them as symptoms of an illness rather than verdicts on your worth.',
+        ],
+      },
+      {
+        title: 'Write what you’d tell a friend.',
+        body: 'If a friend said this about themself, what would you say back? Write it down, then read it as if it’s for you.',
+        from: 'CBT',
+        more: [
+          'Picture a friend you care about saying, “I’m a burden to everyone.” Write what you’d say back, in your own words. Then read it slowly with your own name in it. Keep it somewhere you’ll see it again.',
+          'Most people are far kinder to others than to themselves. This CBT technique borrows that kindness and points it inward. It also shows you that you’re holding yourself to a standard you’d never hold anyone else to.',
+        ],
+      },
+      {
+        title: 'Hear how God treats the worn out.',
+        body: 'Not with impatience. With care.',
+        verse: 'Isaiah 42:3',
+        more: [
+          'Read the verse slowly. Picture a reed that’s bent but not snapped, and a wick burning so faintly it barely glows. Notice what God does with them: he doesn’t throw them away. Tell him plainly which one you feel like today.',
+          'Matthew 12 applies this verse to Jesus. A bruised reed was useless for anything, and a smoking wick was usually pinched out, yet he treats both gently. Feeling like a burden doesn’t change how he sees you.',
+        ],
+      },
+      {
+        title: 'Do one kind thing for your body.',
+        body: 'Eat something, take a shower, lie down for ten minutes. Care is an action before it’s a feeling.',
+        more: [
+          'Pick the simplest one: a glass of water, a piece of toast, a warm shower, clean clothes, ten minutes lying down with your eyes closed. Do it slowly and on purpose, the way you’d care for someone you love. Then notice how your body feels.',
+          'When you feel like a burden, it’s common to stop looking after yourself, as if you don’t deserve it. Acting as if you’re worth caring for comes before believing it. Basic care also gives your body a bit more to work with, which tends to help your mood.',
+        ],
+      },
+      {
+        title: 'Tell someone how bad it is.',
+        body: 'If “burden” thoughts are turning into thoughts of not being here, please talk to someone today.',
+        link: HELP,
+        more: [
+          'Be direct, even if it feels dramatic: “I’ve been having thoughts that everyone would be better off without me.” Say it to a friend, a family member, a pastor, a doctor or a helpline. If you’re thinking about how you would end your life, go to the nearest emergency room or ask someone to take you, now.',
+          'Feeling like a burden is closely linked to thoughts of suicide, and it grows in silence. Telling someone doesn’t burden them. It gives them the chance to help, and most people would far rather know. Saying it out loud also makes it easier to get the right support.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'alone',
+    label: 'I feel completely alone',
+    positive: 'I’m not alone',
+    thought: 'I feel alone, but that doesn’t mean no one cares. Reaching out to one person is a small, real step.',
+    group: 'Alone or hopeless',
+    title: 'You’re not as alone as it feels.',
+    intro: 'Loneliness lies about who’s around. Let’s test it.',
+    steps: [
+      {
+        title: 'Text one person.',
+        body: 'It doesn’t need to explain anything. Try: “Having a hard day. Could you check on me later?”',
+        more: [
+          'Pick someone who has been kind before, even if you haven’t spoken in a while. Copy the message as it is, or write your own. Press send before you talk yourself out of it. If they don’t reply straight away, that’s about their day, not about you.',
+          'Loneliness tells you that nobody wants to hear from you, so you stop reaching out, which makes you lonelier. A short, honest message breaks that cycle. Most people are glad to be asked, and it gives them a simple way to help.',
+        ],
+      },
+      {
+        title: 'Read this slowly, twice.',
+        body: 'Feeling alone doesn’t mean you are.',
+        verse: 'Deuteronomy 31:8',
+        more: [
+          'Read it once to take it in, then again slowly, as if it were said to you by name. Pause on “he will not leave you or forsake you.” If you like, write it on a piece of paper and keep it by your bed.',
+          'These words were spoken to Joshua as he was about to lose Moses, his mentor, and lead a whole nation without him. They’re promises for someone facing a lonely road. The feeling of being alone is real, but it isn’t the full picture of who is with you.',
+        ],
+      },
+      {
+        title: 'Go where people are.',
+        body: 'Loneliness tells you to hide, so do the opposite. A café, a church, a mall, a park bench. You don’t have to talk to anyone. Being near people helps.',
+        from: 'DBT',
+        more: [
+          'Choose somewhere it’s normal to be on your own among others: a café, a library, a church service, a park, a busy shop. Stay for twenty minutes. Say thank you to the person who serves you, or smile at someone. That’s enough.',
+          'DBT calls this opposite action: when a feeling pushes you toward something unhelpful, you do the opposite. Loneliness pushes you to withdraw. Studies have found that even brief chats with strangers lift people’s mood more than they expect.',
+        ],
+      },
+      {
+        title: 'If no one answers, call a helpline.',
+        body: 'Talking to a stranger trained to listen counts. They’re there for exactly this.',
+        link: HELP,
+        more: [
+          'You don’t need to be in a crisis to call. You can say: “I’m feeling really alone and I just needed to talk to someone.” The person will listen and may ask a few questions. You can stay on as long as you need and hang up whenever you want.',
+          'Helplines are staffed by people trained to listen without judging or rushing. Talking to a stranger can feel easier than talking to someone you know, because there’s nothing to protect. It’s a way through tonight while you rebuild other connections.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'hopeless',
     label: 'I feel hopeless, like nothing will ever get better',
     positive: 'There is hope, and things can get better',
+    thought: 'Hopelessness is a symptom, not a forecast. I can’t see the way forward right now, but that doesn’t mean there isn’t one.',
+    group: 'Alone or hopeless',
     title: 'Hopeless is a feeling, not a forecast.',
     intro: 'Depression is very sure about the future, and very often wrong. You don’t have to feel hopeful to do these.',
     steps: [
@@ -958,6 +1227,8 @@ export const feelings: Feeling[] = [
     slug: 'want-to-die',
     label: 'I want to die',
     positive: 'I want to live',
+    thought: 'I’m in so much pain that I want it to stop. Pain like this can be treated, the urge rises and falls, and I don’t have to face it alone.',
+    group: 'Alone or hopeless',
     title: 'We’re glad you’re still here.',
     intro: 'Stay with us for a few minutes. If you think you might act on this tonight, go to the nearest emergency room now.',
     steps: [
@@ -1009,236 +1280,11 @@ export const feelings: Feeling[] = [
     ],
   },
   {
-    slug: 'body',
-    label: 'I hate how I look',
-    positive: 'I can be at peace with my body',
-    title: 'You’re more than how you look.',
-    intro: 'You don’t have to love your body today. Let’s aim for a little less war with it.',
-    steps: [
-      {
-        title: 'Stop checking for now.',
-        body: 'No mirrors, no photos from new angles, no hiding in baggy clothes. Just for today.',
-        from: 'CBT',
-        more: [
-          'Notice what you do when you feel bad about your body: checking the mirror, pinching, zooming in on photos, comparing angles, covering up. Pick one and skip it today. If you catch yourself mid-check, stop, look away and do something with your hands.',
-          'CBT for body image treats checking and hiding as part of the problem. Each check feels like it might settle the worry, but it trains your attention onto the parts you dislike and makes them look bigger. Doing less of it, a step at a time, is how the worry quietens.',
-        ],
-      },
-      {
-        title: 'Take a break from comparing.',
-        body: 'Mute, unfollow or log off the accounts that leave you feeling worse.',
-        more: [
-          'Scroll back through what you’ve seen today and notice which accounts leave you feeling worse about yourself. Mute or unfollow them. If that’s too much, log out for a day or move the app off your home screen.',
-          'Feeds show other people’s best angles, filtered and chosen, and our minds compare without asking. Studies link time spent comparing appearance on social media with lower body satisfaction. Fewer comparisons give your own view of yourself room to recover.',
-        ],
-      },
-      {
-        title: 'Say something fair, not flattering.',
-        body: 'If “I love my body” feels like a lie, try “This is my body today, and I can treat it kindly.”',
-        from: 'CFT',
-        more: [
-          'When a harsh thought comes, like “I look disgusting,” answer it with something true and kind, in a warm tone: “I’m having a hard day with how I look. I don’t have to fix that to deserve kindness.” If you can say something warmer and mean it, do.',
-          'Repeating praise you don’t believe can make people with low self-esteem feel worse, because the mind argues back. A fair, kind statement is easier to accept. Compassion-focused therapy aims for warmth rather than flattery, and that warmth is what eases self-criticism.',
-        ],
-      },
-      {
-        title: 'Thank your body for one thing it does.',
-        body: 'It carried you here. It breathes while you sleep. Spend three minutes on what it does, not how it looks.',
-        more: [
-          'Write down three things your body did for you today: walked you somewhere, hugged someone, tasted your breakfast, kept your heart beating. Pick one and stay with it for three minutes. Then think of one thing you value about yourself that has nothing to do with looks: your kindness, your humour, the way you listen.',
-          'Researchers call this functionality appreciation: focusing on what your body can do instead of how it appears. Even short exercises like this have been shown to improve body image. It shifts the question from “how do I look?” to “what does my body let me do?”',
-        ],
-      },
-      {
-        title: 'Remember who is looking at you.',
-        body: 'God made you and is mindful of you, as you are.',
-        verse: 'Psalm 8:3-4',
-        more: [
-          'Read the verse slowly. If you want to pray, say plainly how you feel about your body, then ask to see yourself a little more the way God sees you.',
-          'Psalm 8 sets human beings against the size of the night sky and still says God is mindful of them and cares for them. Your worth was given before you ever looked in a mirror, and it isn’t measured there.',
-        ],
-      },
-    ],
-  },
-  {
-    slug: 'stuck',
-    label: 'I can’t make myself start',
-    positive: 'I can make a start',
-    title: 'Start smaller than seems reasonable.',
-    intro: 'You don’t have to finish it. You only have to begin, badly, for a few minutes.',
-    steps: [
-      {
-        title: 'Shrink it until it’s silly.',
-        body: 'Not “write the report.” Just open the laptop. Just write one sentence.',
-        from: 'BA',
-        more: [
-          'Write down the task, then keep making the first step smaller until it feels almost too easy: “do the report” becomes “open the file” becomes “open the laptop.” Do only that. If you keep going afterwards, good. If not, you’ve still started.',
-          'Behavioural activation breaks tasks into small, concrete steps because a big, vague task feels impossible to start. Once you’ve begun, the next step is usually less daunting than the first. Action tends to bring motivation with it, not the other way round.',
-        ],
-      },
-      {
-        title: 'Set a timer for five minutes.',
-        body: 'Work only until it rings. Then you’re allowed to stop.',
-        more: [
-          'Set a timer for five minutes and start the small step. Mean the promise: when it rings, you may stop with nothing left to prove. If you want to carry on, set another five. If you stop, notice that you did five minutes you couldn’t do before.',
-          'Procrastination is often less about laziness than about avoiding a bad feeling: boredom, doubt, the fear of doing it badly. Five minutes is short enough to bear the feeling. Knowing there’s a real way out makes it much easier to begin.',
-        ],
-      },
-      {
-        title: 'Notice the decoy jobs.',
-        body: 'Tidying, sorting, or answering easy emails instead can feel useful. Gently set them aside.',
-        more: [
-          'If you find yourself suddenly cleaning the kitchen or reorganising files, pause and ask: “Is this the thing, or a way around the thing?” If it’s a way around, leave it unfinished and go back to the small first step.',
-          'Decoy tasks give a little sense of progress while keeping you away from what matters. That’s why they feel so tempting. Naming them, without scolding yourself, makes it easier to turn back to the real task.',
-        ],
-      },
-      {
-        title: 'Go easy on yourself.',
-        body: 'Calling yourself lazy makes starting harder. Forgive yesterday and begin from here.',
-        from: 'CFT',
-        more: [
-          'When the critical voice starts, “you always do this,” answer it plainly and kindly: “I’ve been stuck. That’s human. I’m starting now.” If you put it off yesterday, forgive yourself for that specifically.',
-          'Harsh self-criticism raises the stress around a task, and stress is exactly what we procrastinate to avoid. Studies have found that people who forgave themselves for procrastinating on one exam procrastinated less on the next. Kindness here isn’t letting yourself off. It makes starting possible.',
-        ],
-      },
-      {
-        title: 'Only today’s part.',
-        body: 'You don’t have to carry the whole project at once. Just today’s small piece.',
-        verse: 'Matthew 6:34',
-        more: [
-          'Look at the task and ask: what’s the part for today? Write that down and leave the rest for another day. If you pray, hand over the part that isn’t yours to carry today.',
-          'Jesus tells his followers not to be anxious about tomorrow, because each day has enough of its own. A project that feels paralysing as a whole becomes something you can hold when you only take on today’s part.',
-        ],
-      },
-    ],
-  },
-  {
-    slug: 'replay',
-    label: 'I keep replaying things in my head',
-    positive: 'I can let things go',
-    title: 'Going over it isn’t fixing it.',
-    intro: 'Replaying the past feels like solving something, but it usually digs the hole deeper. Let’s step out of it.',
-    steps: [
-      {
-        title: 'Catch yourself doing it.',
-        body: 'Ask: “Am I getting closer to an answer, or just going round again?” If it’s the second, that’s rumination, and you can step out of it.',
-        from: 'CBT',
-        more: [
-          'Use a simple test: if you’ve gone over the same thing for more than a few minutes without a new idea, it’s rumination. Say to yourself, “I’m replaying again.” Some people give it a name, like “the rerun.” Noticing comes first. You don’t have to stop yet.',
-          'Rumination feels like thinking a problem through, but it goes in circles and keeps low mood going. Research links it closely to depression lasting longer. Catching it early is the skill that makes every other step possible, and it gets easier with practice.',
-        ],
-      },
-      {
-        title: 'Swap “why” for “what now”.',
-        body: 'Instead of “Why did I say that?”, ask “What can I do now?” If there’s something, like apologising or asking a question, write down the first step. If there isn’t, let the question go.',
-        from: 'CBT',
-        more: [
-          'Write the “why” question down, then rewrite it as a “what” or “how” question. “Why am I like this?” becomes “What would help a little right now?” Answer it in one line. If there’s an action, write its first step. If there isn’t, write “nothing to do” and move on.',
-          '“Why” questions about yourself tend to be abstract and lead to more brooding. “What” and “how” questions are concrete and point toward action. This shift is at the centre of rumination-focused CBT, which was designed for people stuck in exactly this loop.',
-        ],
-      },
-      {
-        title: 'Step back from the thought.',
-        body: 'Put “I’m having the thought that…” in front of it. “I’m having the thought that I ruined everything.” You’re the one noticing the thought, not the thought itself.',
-        from: 'ACT',
-        more: [
-          'Say the thought, then add the frame: “I’m having the thought that I ruined everything.” Then go one step further: “I notice I’m having the thought that I ruined everything.” Say it slowly. You can also say the thought in a silly voice, or sing it, and notice how it changes.',
-          'ACT calls this defusion. You don’t argue with the thought or try to prove it wrong. You change how you hold it. When you see a thought as words passing through your mind, it loses some of its grip, even if it keeps showing up.',
-        ],
-      },
-      {
-        title: 'Speak to yourself kindly.',
-        body: 'Put a hand on your chest and slow your breathing. Then talk to yourself the way you’d talk to a friend who did the same thing: “That was hard. Everyone gets things wrong. I can learn from it and move on.”',
-        from: 'CFT',
-        more: [
-          'Rest a hand on your chest or cheek, wherever feels comforting. Breathe slowly for a few breaths, a little longer on the way out. Then say the words in a warm, unhurried voice, in your head or out loud. Use your own words if these don’t fit. Say them again when the critic starts up.',
-          'Compassion-focused therapy sees harsh self-criticism as a threat response: your mind attacks you the way it would an enemy, which keeps you on edge. Warmth, a soothing touch and slow breathing switch on the body’s calming system instead. From there it’s easier to learn from a mistake than to keep punishing yourself for it.',
-        ],
-      },
-      {
-        title: 'Look forward.',
-        body: 'God isn’t finished with you.',
-        verse: 'Isaiah 43:18-19',
-        more: [
-          'Read the verses slowly. Then write one sentence about the past you keep going back to, and one about something you hope God might do next, however small. Pray over the second one.',
-          'These words were spoken to people in exile, haunted by what they had lost and what they had done. God doesn’t erase the past, but he turns their eyes to a new thing he’s doing. Replaying the past keeps you facing backwards. This turns you round.',
-        ],
-      },
-      {
-        title: 'Give your hands something to do.',
-        body: 'Rumination loosens when your attention is busy. Cook, draw, fix something, play a game with someone. Pick something that needs you, not just your eyes.',
-        from: 'DBT',
-        more: [
-          'Pick something hands-on that needs some focus: cooking from a recipe, a puzzle, drawing, gardening, fixing something, a board game with someone. Scrolling and TV don’t count, because your mind can keep replaying behind them. Give it at least twenty minutes.',
-          'Rumination runs on spare attention. An absorbing task uses that attention up, so the loop loosens. DBT teaches this as a skill for getting through distress. It gives your mind a rest, so if there’s anything to come back to, you come back to it more clearly.',
-        ],
-      },
-    ],
-  },
-  {
-    slug: 'cant-sleep',
-    label: 'It’s late and I can’t sleep',
-    positive: 'I can rest tonight',
-    title: 'It’s late. Let’s get you to rest.',
-    intro: 'Rest is the goal, not sleep. Sleep tends to follow.',
-    steps: [
-      {
-        title: 'Breathe in for four, out for six.',
-        body: 'Slow and quiet. Do it five times.',
-        more: [
-          'Lie on your back with one hand on your stomach. Breathe in gently through your nose for four, then out slowly for six. Let your stomach rise and fall rather than your chest. After five rounds, let your breathing go back to normal and just notice it.',
-          'A longer out-breath slows your heart and tells your body it’s safe to rest. At night, worry can keep your body on alert even when you’re exhausted. Slow breathing is one of the quickest ways to turn that down.',
-        ],
-      },
-      {
-        title: 'Relax one part at a time.',
-        body: 'Tense your feet for five seconds, then let go. Work slowly up to your face.',
-        more: [
-          'Start with your feet: curl your toes and tense them for five seconds, then let go and notice the heaviness for ten. Move on to your calves, thighs, stomach, hands, arms, shoulders and face. If you drift off before you reach your face, that’s fine.',
-          'This is progressive muscle relaxation, often used in CBT for insomnia. Tension builds up without you noticing, and a tense body struggles to sleep. Working slowly through each part also gives your mind something calm to follow instead of worry.',
-        ],
-      },
-      {
-        title: 'Pray one line.',
-        body: 'Say it slowly, as many times as you need.',
-        verse: 'Psalm 4:8',
-        more: [
-          'Say the verse slowly in your head, in time with your breathing: “In peace I will both lie down and sleep” on the in-breath, “for you alone, O Lord, make me dwell in safety” on the out-breath. When your mind wanders, come back to it without getting frustrated.',
-          'Repeating one short line gives your mind a gentle place to rest instead of chasing worries. David wrote this psalm while in trouble, and it ends not with the trouble solved but with sleep. You don’t have to solve anything tonight to be safe.',
-        ],
-      },
-      {
-        title: 'Stop counting the hours.',
-        body: 'Don’t check the time. Resting with your eyes closed still does you good.',
-        from: 'CBT',
-        more: [
-          'Turn the clock to face the wall and leave your phone where you can’t see the time. When your mind starts the maths, “if I fall asleep now I’ll get five hours,” say to yourself: “I’m resting. That’s enough for now.” Don’t plan tomorrow or go back over today either.',
-          'Clock-watching and working out how much sleep you have left are among the most common things that keep people awake. Each check wakes your mind up and adds pressure, and pressure is the opposite of what sleep needs. Quiet rest isn’t wasted, and the less you fight for sleep, the more easily it comes.',
-        ],
-      },
-      {
-        title: 'Still awake after twenty minutes? Get up.',
-        body: 'Sit somewhere dim and do something dull until you feel sleepy. Fighting it in bed makes it worse.',
-        from: 'CBT',
-        more: [
-          'Don’t watch the clock. Just get up when you notice you’ve been lying awake a long time and feel frustrated. Go to another room with dim, warm light and do something dull: fold laundry, read something boring on paper, sit quietly. Go back to bed only when you feel sleepy, and do it again if you need to.',
-          'This is called stimulus control, one of the most effective parts of CBT for insomnia. If you spend a lot of time awake and frustrated in bed, your brain starts linking bed with being awake. Getting up breaks that link, so over a few weeks bed becomes a cue for sleep again.',
-        ],
-      },
-      {
-        title: 'Now put this phone away.',
-        body: 'Face down, or across the room. This will still be here tomorrow.',
-        more: [
-          'Turn on Do Not Disturb, set the screen face down, or put the phone somewhere you’d have to get up to reach. If it’s your alarm, set it first. If you need something to do with your hands, keep a paper book or a notepad by the bed instead.',
-          'Phones are built to keep you engaged. Messages, news and scrolling all wake your mind up just when it needs to wind down, and a bright screen can nudge your body clock later. Putting it out of reach takes away the pull to check “just one more thing.”',
-        ],
-      },
-    ],
-  },
-  {
     slug: 'just-bad',
     label: 'I don’t know. It’s just bad.',
     positive: 'It’s going to be okay',
+    thought: 'I don’t need a reason for a bad day. This is hard right now, and I can still get through the next hour.',
+    group: 'Not sure',
     title: 'You don’t need a reason.',
     intro: 'Sometimes it’s just heavy. That’s common with depression, and it isn’t your fault.',
     steps: [

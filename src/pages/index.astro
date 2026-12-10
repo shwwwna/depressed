@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Chevron from '../components/Chevron.astro';
-import { feelings } from '../data/content';
+import { feelings, feelingGroups } from '../data/content';
+const groups = feelingGroups.map((name, i) => ({ name, id: `group-${i + 1}`, items: feelings.filter((f) => f.group === name) })).filter((g) => g.items.length);
 ---
 <Base title="What to do when you’re depressed" description="Small, doable steps for a heavy day, one at a time, with Scripture alongside. Free, private, works offline.">
   <Fragment slot="head">
@@ -17,11 +18,16 @@ import { feelings } from '../data/content';
     <p class="wording" hidden>
       <button class="wording-toggle" type="button" aria-pressed="false">Positive wording</button>
     </p>
-    <ul class="feelings" aria-labelledby="ask">
-      {feelings.map((f) => (
-        <li><a href={`/now/${f.slug}/`}><span><span class="w-label">{f.label}</span><span class="w-positive">{f.positive}</span></span><Chevron /></a></li>
-      ))}
-    </ul>
+    {groups.map((g) => (
+      <section class="feelings-group" aria-labelledby={g.id}>
+        <h2 class="feelings-group__title" id={g.id}>{g.name}</h2>
+        <ul class="feelings">
+          {g.items.map((f) => (
+            <li><a href={`/now/${f.slug}/`}><span class="feelings__text"><span class="w-label">{f.label}</span><span class="w-positive">{f.positive}</span><span class="w-thought">{f.thought}</span></span><Chevron /></a></li>
+          ))}
+        </ul>
+      </section>
+    ))}
     <script is:inline>
       (() => {
         const btn = document.querySelector('.wording-toggle');
