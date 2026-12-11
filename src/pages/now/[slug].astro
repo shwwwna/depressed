@@ -22,7 +22,7 @@ const total = feeling.steps.length;
       <ol class="steps">
         {feeling.steps.map((s, i) => (
           <li class="panel step" id={`step-${i + 1}`}>
-            <p class="step__count">Step {i + 1} of {total}{s.from && <> · <a class="from" href="/about/#methods">From {s.from}</a></>}</p>
+            <p class="step__count">Step {i + 1} of {total}{s.from && <> · <a class="from" href="/about/#methods">From {s.from}</a></>}{s.top && <> <a class="top" href="/about/#recommended">Highly recommended</a></>}</p>
             <h2>{s.title}</h2>
             <p class="step__body">{s.body}</p>
             <More about={s.title}>{s.more.map((m) => <p>{m}</p>)}</More>

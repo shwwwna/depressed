@@ -138,6 +138,10 @@ main { flex: 1; }
 .from { font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); text-decoration: underline; text-decoration-color: var(--color-rule); text-underline-offset: 3px; }
 .from:hover { color: var(--color-ink-2); text-decoration-color: currentColor; }
 .items .from { display: inline-block; margin-top: var(--space-2xs); }
+.top { display: inline-block; padding: 0.1em 0.6em; border-radius: 999px; background: var(--color-accent-soft); color: var(--color-accent); font-size: var(--text-sm); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.top:hover { text-decoration: underline; text-underline-offset: 3px; }
+.step__count .top { margin-left: var(--space-2xs); }
+.items .top { margin-top: var(--space-2xs); margin-right: var(--space-2xs); }
 .step__body { margin-top: var(--space-md); font-size: var(--text-lg); line-height: 1.55; color: var(--color-muted); max-width: 46ch; }
 .step__link { margin-top: var(--space-md); }
 

@@ -29,6 +29,7 @@ export type Step = {
   verse?: string;
   link?: { href: string; label: string };
   from?: Method;
+  top?: boolean; // "Highly recommended": strongest evidence, or most important for staying safe (see About)
 };
 
 // Headings on the home page, in the order they appear.
@@ -202,6 +203,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Pick one next thing.',
+        top: true,
         body: 'Clean clothes, something to eat, a minute outside. Doing it badly still counts.',
         from: 'BA',
         more: [
@@ -257,6 +259,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Do one thing you used to like.',
+        top: true,
         body: 'One song, one page, five minutes. You don’t have to enjoy it yet.',
         from: 'BA',
         more: [
@@ -277,6 +280,7 @@ export const feelings: Feeling[] = [
     steps: [
       {
         title: 'Check how dark it is.',
+        top: true,
         body: 'If “not worth it” has turned into thinking about ending your life, please talk to someone today.',
         link: HELP,
         more: [
@@ -295,6 +299,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Do it without wanting to.',
+        top: true,
         verse: 'Galatians 6:9',
         body: 'Pick something that takes two minutes. Do it badly, half-heartedly, unwillingly. It still counts.',
         from: 'BA',
@@ -360,6 +365,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Follow the plan, not the mood.',
+        top: true,
         body: 'Decide one thing and a time for it, like “3pm: walk to the shop.” When the time comes, do it whether you feel like it or not.',
         from: 'BA',
         more: [
@@ -405,6 +411,7 @@ export const feelings: Feeling[] = [
     steps: [
       {
         title: 'Shrink it until it’s silly.',
+        top: true,
         verse: 'Proverbs 16:3',
         body: 'Not “write the report.” Just open the laptop. Just write one sentence.',
         from: 'BA',
@@ -504,6 +511,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Still awake after twenty minutes? Get up.',
+        top: true,
         body: 'Sit somewhere dim and do something dull until you feel sleepy. Fighting it in bed makes it worse.',
         from: 'CBT',
         more: [
@@ -576,6 +584,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Ask if the loudest one is a fact.',
+        top: true,
         body: 'What shows it’s true? What shows it isn’t? Then say it more fairly, like “I might not finish, but I can ask for more time.”',
         from: 'CBT',
         more: [
@@ -622,6 +631,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Swap “why” for “what now”.',
+        top: true,
         verse: 'Philippians 3:13-14',
         body: 'Instead of “Why did I say that?”, ask “What can I do now?” If there’s something, like apologising or asking a question, write down the first step. If there isn’t, let the question go.',
         from: 'CBT',
@@ -716,6 +726,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Let it peak, and stay if you can.',
+        top: true,
         body: 'Fighting panic feeds it. Rate it from 0 to 10 and watch the number rise, peak and fall. If you can stay where you are until it drops, your brain learns that this place was safe.',
         from: 'CBT',
         more: [
@@ -789,6 +800,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Then go, even scared.',
+        top: true,
         verse: 'Joshua 1:9',
         body: 'Avoiding it brings relief now and more dread later. Going anyway, nervous, is how fear shrinks. Afterwards, notice what actually happened.',
         from: 'CBT',
@@ -827,6 +839,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Move it out.',
+        top: true,
         body: 'Anxiety is your body getting ready to act. A brisk ten-minute walk, a few flights of stairs, or shaking out your arms and legs uses up some of that energy.',
         more: [
           'Walk fast enough that you’re breathing a bit harder but could still talk. Take the stairs, put on a song and dance, or do twenty star jumps. If you can’t leave the room, shake out your arms and legs for a minute. Ten minutes is a good goal. Two is still worth it.',
@@ -898,6 +911,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Do one thing within reach.',
+        top: true,
         verse: 'Jeremiah 29:7',
         body: 'Not the whole world. One bill sorted, one neighbour helped, one small change at home.',
         from: 'PST',
@@ -937,6 +951,7 @@ export const feelings: Feeling[] = [
     steps: [
       {
         title: 'Take the words one at a time.',
+        top: true,
         body: 'Pick one, like “useless.” Write down one small thing from this week that doesn’t fit it.',
         from: 'CBT',
         more: [
@@ -995,6 +1010,7 @@ export const feelings: Feeling[] = [
     steps: [
       {
         title: 'If you want to hurt yourself, make it safer first.',
+        top: true,
         body: 'Put away anything you might use, go where other people are, or call someone now.',
         link: HELP,
         more: [
@@ -1052,6 +1068,7 @@ export const feelings: Feeling[] = [
     steps: [
       {
         title: 'Find the rule underneath.',
+        top: true,
         body: 'Finish the sentence: “I only deserve good things if…” Then ask if you’d hold anyone else to that.',
         from: 'CBT',
         more: [
@@ -1117,6 +1134,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Put the charge on trial.',
+        top: true,
         body: 'What would you say about a friend who did exactly what you did? Write the fair verdict.',
         from: 'CBT',
         more: [
@@ -1192,6 +1210,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Climb one small step up the ladder.',
+        top: true,
         body: 'List things that scare you from easiest to hardest. Try the easiest one this week.',
         from: 'CBT',
         more: [
@@ -1229,6 +1248,7 @@ export const feelings: Feeling[] = [
     steps: [
       {
         title: 'Stop checking for now.',
+        top: true,
         body: 'No mirrors, no photos from new angles, no hiding in baggy clothes. Just for today.',
         from: 'CBT',
         more: [
@@ -1319,6 +1339,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Tell someone how bad it is.',
+        top: true,
         verse: 'Galatians 6:2',
         body: 'If “burden” thoughts are turning into thoughts of not being here, please talk to someone today.',
         link: HELP,
@@ -1340,6 +1361,7 @@ export const feelings: Feeling[] = [
     steps: [
       {
         title: 'Text one person.',
+        top: true,
         body: 'It doesn’t need to explain anything. Try: “Having a hard day. Could you check on me later?”',
         more: [
           'Pick someone who has been kind before, even if you haven’t spoken in a while. Copy the message as it is, or write your own. Press send before you talk yourself out of it. If they don’t reply straight away, that’s about their day, not about you.',
@@ -1387,6 +1409,7 @@ export const feelings: Feeling[] = [
     steps: [
       {
         title: 'Ask what you want to give up.',
+        top: true,
         body: 'Is it a task, a hope, or your life? If it’s your life, please tell someone today.',
         link: HELP,
         more: [
@@ -1470,6 +1493,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Put one thing on the calendar.',
+        top: true,
         body: 'Something small to look forward to this week: a meal, a walk, a call, a film.',
         from: 'BA',
         more: [
@@ -1490,6 +1514,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Borrow someone else’s hope.',
+        top: true,
         body: 'Ask someone who has been through it, or who loves you, to hold the hope for now.',
         link: HELP,
         more: [
@@ -1519,6 +1544,7 @@ export const feelings: Feeling[] = [
     steps: [
       {
         title: 'Check how close this feels.',
+        top: true,
         body: 'Is it “I wish I didn’t exist,” or are you thinking about how to end your life? If it’s the second, get help now.',
         link: HELP,
         more: [
@@ -1556,6 +1582,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Get help for the suffering itself.',
+        top: true,
         body: 'Pain this constant is a reason to see a doctor or counsellor, not something you have to just endure.',
         more: [
           'Book an appointment with a doctor or counsellor and say it plainly: “I don’t want to live anymore. I can’t face my responsibilities, and I’m tired of suffering.” If cost or waiting lists are in the way, a crisis line can point you to free or quicker help.',
@@ -1584,6 +1611,7 @@ export const feelings: Feeling[] = [
     steps: [
       {
         title: 'Make where you are safer.',
+        top: true,
         body: 'If there’s something you’ve thought of using, put it away, give it to someone, or go somewhere else for now.',
         link: { href: '/plan/', label: 'Make a safety plan' },
         more: [
@@ -1620,6 +1648,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Tell someone today.',
+        top: true,
         verse: 'Psalm 40:1-2',
         body: 'Please don’t keep this to yourself. Tell someone near you, or call a crisis line now.',
         link: HELP,
@@ -1675,6 +1704,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Do the smallest useful thing.',
+        top: true,
         body: 'Wash one cup. Reply to one message. Then stop, if you want to.',
         from: 'BA',
         more: [
@@ -1759,7 +1789,7 @@ export const plan: PlanPart[] = [
   },
 ];
 
-export type Item = { title: string; body: string; more: string[]; verse?: string; links?: { href: string; label: string }[]; from?: Method };
+export type Item = { title: string; body: string; more: string[]; verse?: string; links?: { href: string; label: string }[]; from?: Method; top?: boolean };
 
 // Exercise and music items lean on: Noetel et al., BMJ 2024 (exercise for depression, 218 trials);
 // Balban et al., Cell Reports Medicine 2023 (cyclic sighing); Seligman et al., 2005 (three good things);
@@ -1790,6 +1820,7 @@ export const library: Group[] = [
         items: [
           {
             title: 'Breathe in for four, out for six',
+            top: true,
             body: 'Five slow rounds. The long breath out calms your body.',
             from: 'DBT',
             more: [
@@ -2173,6 +2204,7 @@ export const library: Group[] = [
           },
           {
             title: 'Check one harsh thought',
+            top: true,
             body: 'Write it down. Under it, write what shows it’s true and what shows it isn’t. Then write a fairer way to say it.',
             from: 'CBT',
             more: [
@@ -2374,6 +2406,7 @@ export const library: Group[] = [
         items: [
           {
             title: 'Walk for ten minutes',
+            top: true,
             body: 'No destination needed. Movement is one of the most reliable things that helps. A brisker pace helps more.',
             links: [{ href: yt('X3q5e1pV4pc'), label: 'Raining? 1 Mile Happy Walk at home, 15 min (YouTube)' }],
             more: [
@@ -2383,6 +2416,7 @@ export const library: Group[] = [
           },
           {
             title: 'Try a short strength workout',
+            top: true,
             body: 'Ten minutes, low impact, no equipment. Strength training is another kind of exercise with strong evidence for easing depression.',
             links: [{ href: yt('zGf-9VVgCDw'), label: '10 Minute Beginners Workout, low impact (YouTube)' }],
             more: [
@@ -2419,6 +2453,7 @@ export const library: Group[] = [
         items: [
           {
             title: 'Do one thing you used to enjoy',
+            top: true,
             body: 'Badly, briefly, without needing to enjoy it. Joy often comes back after the doing.',
             from: 'BA',
             more: [
@@ -2503,6 +2538,7 @@ export const library: Group[] = [
           },
           {
             title: 'Book an appointment',
+            top: true,
             body: 'With a doctor, psychologist or counsellor. Getting help is a strong thing to do.',
             links: [{ href: '/help/#longer', label: 'Where to start' }],
             more: [
@@ -2517,6 +2553,7 @@ export const library: Group[] = [
         items: [
           {
             title: 'Solve one problem on paper',
+            top: true,
             body: 'Write the problem in one sentence. List every possible fix, even silly ones. Cross out the worst, pick one, and write down its first step. Do the step, then see how it went.',
             from: 'PST',
             more: [
@@ -2557,6 +2594,7 @@ export const library: Group[] = [
         items: [
           {
             title: 'Keep the same wake-up time',
+            top: true,
             body: 'Get up at the same time every day, even after a bad night, even on weekends. It’s one of the most reliable ways to steady your sleep, and your mood with it.',
             from: 'CBT',
             more: [
@@ -2617,6 +2655,7 @@ export const library: Group[] = [
           },
           {
             title: 'Work through a self-help course',
+            top: true,
             body: 'In many trials, self-help books based on CBT eased mild to moderate depression. Living Life to the Full is a free online course in the same style; it asks you to sign up. If you’d rather read a book, Feeling Good by David Burns has the most research behind it.',
             links: [{ href: 'https://llttf.com/course', label: 'Living Life to the Full (free course)' }],
             from: 'CBT',
@@ -2627,6 +2666,7 @@ export const library: Group[] = [
           },
           {
             title: 'Climb a fear ladder',
+            top: true,
             body: 'List the things anxiety makes you avoid and rate each from 0 to 10. Start with one around 3. Do it, and stay until the fear drops. Repeat until it feels easy, then take the next rung. For fears tied to trauma or OCD, do this with a counsellor.',
             from: 'CBT',
             more: [

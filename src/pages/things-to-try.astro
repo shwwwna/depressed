@@ -31,6 +31,7 @@ import { anchor } from '../utils/anchor';
           {s.items.map((it) => (
             <li id={anchor(it.title)}>
               <h4>{it.title}</h4>
+              {it.top && <a class="top" href="/about/#recommended">Highly recommended</a>}
               {it.from && <a class="from" href="/about/#methods">From {it.from}</a>}
               <p>{it.body}</p>
               <More about={it.title}>{it.more.map((m) => <p>{m}</p>)}</More>
