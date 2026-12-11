@@ -14,6 +14,7 @@ export type Method =
   | 'PST'
   | 'MCT'
   | 'RCBT'
+  | 'logotherapy'
   | 'somatic therapy'
   | 'art therapy'
   | 'dance therapy'
@@ -312,6 +313,15 @@ export const feelings: Feeling[] = [
         ],
       },
       {
+        title: 'Look for meaning in three places.',
+        body: 'Something to do, someone to love, or the way you carry what hurts. One small piece of any of them is enough for today.',
+        from: 'logotherapy',
+        more: [
+          'Ask three questions and write one line for each. Is there something I could do or make today, however small, that would be good: a meal, a message, one job finished? Is there someone or something I could give my attention to: a person, an animal, music, the sky? And if there’s pain I can’t change today, how do I want to carry it? Pick the easiest of the three and do it.',
+          'Viktor Frankl, a psychiatrist who survived the Nazi camps, saw that meaning comes from these three places: what we give, what we receive, and the stand we take toward suffering we can’t avoid. Depression says life has no point. Frankl’s answer is that meaning isn’t a feeling you wait for, it’s something you find in small acts, often before the feeling comes back.',
+        ],
+      },
+      {
         title: 'Let God hold the effort.',
         body: 'You don’t have to have the strength today. His mercies are new every morning, whatever you manage.',
         verse: 'Lamentations 3:22-23',
@@ -481,6 +491,15 @@ export const feelings: Feeling[] = [
         more: [
           'Turn the clock to face the wall and leave your phone where you can’t see the time. When your mind starts the maths, “if I fall asleep now I’ll get five hours,” say to yourself: “I’m resting. That’s enough for now.” Don’t plan tomorrow or go back over today either.',
           'Clock-watching and working out how much sleep you have left are among the most common things that keep people awake. Each check wakes your mind up and adds pressure, and pressure is the opposite of what sleep needs. Quiet rest isn’t wasted, and the less you fight for sleep, the more easily it comes.',
+        ],
+      },
+      {
+        title: 'Try to stay awake instead.',
+        body: 'Lie still in the dark with your eyes open and gently try not to fall asleep. Taking away the pressure often lets sleep come.',
+        from: 'logotherapy',
+        more: [
+          'Lie comfortably with the lights off. Keep your eyes open and tell yourself, calmly, “I’m going to stay awake a little longer.” Don’t use your phone, read or get up. Just rest there, not trying to sleep at all. If your eyes get heavy, let them try to stay open a bit more.',
+          'Viktor Frankl called this paradoxical intention. Trying hard to sleep keeps your mind alert, and the fear of not sleeping makes it worse. Aiming for the opposite takes that fear away, and sleep, which can’t be forced, often follows. It has been studied for insomnia and is still sometimes used in CBT for insomnia.',
         ],
       },
       {
@@ -1395,6 +1414,15 @@ export const feelings: Feeling[] = [
         ],
       },
       {
+        title: 'Choose how you carry what you can’t change.',
+        body: 'Some of this you can’t fix today. You still get to decide how you meet it.',
+        from: 'logotherapy',
+        more: [
+          'Split what you’re carrying into two lists: what could change with help, and what you truly can’t change right now. Get help with the first list. For the second, finish this sentence: “Even with this, I want to be someone who…” Patient, honest, still kind to the people around me, still praying. Pick one small way to live that today.',
+          'Viktor Frankl, who lost most of his family in the Holocaust, wrote that circumstances can take almost everything except the freedom to choose our attitude toward them. He was clear that suffering you can remove, you should remove, and that includes getting treatment for depression. But where pain can’t be avoided, how you carry it can still give your days meaning.',
+        ],
+      },
+      {
         title: 'Let the Spirit pray for you.',
         body: 'Too tired even to pray? You don’t have to find the words.',
         verse: 'Romans 8:26',
@@ -1507,6 +1535,15 @@ export const feelings: Feeling[] = [
         more: [
           'Write one reason to stay alive today, however small: someone who would miss you, an animal who depends on you, a song, a meal, the hope of feeling different one day. If nothing comes, write why you’re still here reading this. Add it to your safety plan so you can find it on a worse day.',
           'You didn’t choose to be born, but you can choose what you hold on to now. People who keep their reasons for living written down and close by find it easier to get through the worst moments. Small reasons count. They often carry people further than big ones.',
+        ],
+      },
+      {
+        title: 'Turn the question around.',
+        body: 'Instead of “Why should I have to live?”, ask “What is today asking of me?” The answer can be very small.',
+        from: 'logotherapy',
+        more: [
+          'Write the question at the top of a page: “What is today asking of me?” Then answer it with something concrete and near: someone to check on, an animal to feed, a task only you know how to do, a person who would be hurt if you were gone. You don’t have to feel glad about it. Just name one thing that is waiting for you.',
+          'Viktor Frankl spoke with fellow prisoners in the camps who wanted to die. He stopped asking what they expected from life and asked what life still expected from them. For one man it was a child waiting abroad; for another, books only he could finish. You didn’t ask to be born, but someone or something may still be waiting for you, and that can be enough to stay for today.',
         ],
       },
       {
