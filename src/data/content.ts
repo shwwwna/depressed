@@ -1473,6 +1473,62 @@ export const feelings: Feeling[] = [
     ],
   },
   {
+    slug: 'didnt-ask',
+    label: 'I didn’t ask to be born. I don’t want to live anymore',
+    positive: 'I can find a reason to stay today',
+    thought: 'I’m worn out by what life asks of me and by how much it hurts. Not wanting to live shows how heavy this is. It isn’t a decision I have to act on, and both the load and the pain can get lighter with help.',
+    group: 'Alone or hopeless',
+    title: 'It makes sense that you’re this tired.',
+    intro: 'You didn’t choose to be here, and right now the responsibilities and the suffering feel like too much to go through. Stay with us for a few minutes. If you think you might act on this, go to the nearest emergency room now.',
+    steps: [
+      {
+        title: 'Check how close this feels.',
+        body: 'Is it “I wish I didn’t exist,” or are you thinking about how to end your life? If it’s the second, get help now.',
+        link: HELP,
+        more: [
+          'Ask yourself honestly: do I have a plan, a method, or a time in mind? If yes, or if you’re not sure you’ll stay safe, call a crisis line, tell someone near you, or go to the nearest emergency room now. If it’s more of a heavy wish not to be here, keep going with these steps, and still tell someone today.',
+          'Wishing you weren’t alive is common in depression, and it matters even without a plan. It can move closer to action when things pile up. Knowing where you are tells you what kind of help you need, and how soon.',
+        ],
+      },
+      {
+        title: 'Name what you can’t face.',
+        body: 'Write down the responsibilities and the suffering you don’t want to go through. Often it’s those you want to end, not your whole life.',
+        from: 'PST',
+        verse: 'Psalm 55:22',
+        more: [
+          'Make two lists: the responsibilities that feel impossible (work, bills, family, other people’s expectations) and the suffering you don’t want to keep going through. Next to each, write one word: drop, share, delay, or get help. Pick one item and take the first step today, or ask someone to help you with it.',
+          'Problem-solving therapy starts by turning one huge, shapeless weight into a list of separate problems. Each one alone is more manageable, and some can be put down or handed over. When the load gets lighter, the wish not to live often loosens too.',
+        ],
+      },
+      {
+        title: 'Write down one reason to stay today.',
+        body: 'Not a reason for the rest of your life. Just one for today: a person, a pet, a plan, something you’d miss.',
+        link: { href: '/plan/', label: 'Add it to your safety plan' },
+        more: [
+          'Write one reason to stay alive today, however small: someone who would miss you, an animal who depends on you, a song, a meal, the hope of feeling different one day. If nothing comes, write why you’re still here reading this. Add it to your safety plan so you can find it on a worse day.',
+          'You didn’t choose to be born, but you can choose what you hold on to now. People who keep their reasons for living written down and close by find it easier to get through the worst moments. Small reasons count. They often carry people further than big ones.',
+        ],
+      },
+      {
+        title: 'Get help for the suffering itself.',
+        body: 'Pain this constant is a reason to see a doctor or counsellor, not something you have to just endure.',
+        more: [
+          'Book an appointment with a doctor or counsellor and say it plainly: “I don’t want to live anymore. I can’t face my responsibilities, and I’m tired of suffering.” If cost or waiting lists are in the way, a crisis line can point you to free or quicker help.',
+          'Depression makes suffering feel endless and pointless, but it is one of the most treatable causes of it. Therapy, medicine, rest and support all make a real difference, often within weeks. You don’t have to go through all of it on your own strength.',
+        ],
+      },
+      {
+        title: 'You’re not the first to say this to God.',
+        body: 'Job and Jeremiah both wished they had never been born. God didn’t turn away from them.',
+        verse: '2 Corinthians 4:8-9',
+        more: [
+          'Read Job 3 or Jeremiah 20:14–18 if you want to see how honestly they spoke. Then tell God, in your own words, that you didn’t ask for this and you don’t want to go on. Ask him to hold you through today.',
+          'The Bible keeps these cries instead of hiding them, and God answered both men with his presence, not a lecture. Paul, writing after great suffering, says he was struck down but not destroyed. Feeling this way doesn’t mean you’re beyond help or beyond God’s care.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'want-to-die',
     label: 'I want to die',
     positive: 'I want to live',
