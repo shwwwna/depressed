@@ -834,6 +834,14 @@ export const feelings: Feeling[] = [
         ],
       },
       {
+        title: 'Try butterfly breathing.',
+        body: 'Cross your arms over your chest and tap slowly, left then right, while you breathe in for four and out for six.',
+        more: [
+          'Cross your arms over your chest so each hand rests just below the opposite collarbone, and hook your thumbs together like the body of a butterfly. Close your eyes or look softly at the floor. Tap slowly with your hands, left then right, like wings. As you tap, breathe in through your nose for four and out for six. Keep going for one to three minutes, letting thoughts and feelings pass without following them, and stop when your body feels a little calmer.',
+          'The butterfly hug was created in Mexico in the late 1990s to calm children after a hurricane, and it has since been taught after disasters around the world. It borrows the left-right tapping used in EMDR, a therapy for trauma, and adds the warmth of holding yourself and the calm of slow breathing. Research on it is still limited, but it’s gentle and many people find it soothing. If it brings up painful memories, open your eyes, stop, and press your feet into the floor; that kind of memory work is best done with a therapist.',
+        ],
+      },
+      {
         title: 'Go easy on coffee today.',
         body: 'Caffeine can feel exactly like anxiety: a fast heart, jitters, a churning stomach. Switch to water or decaf for the rest of the day.',
         more: [
@@ -1847,6 +1855,14 @@ export const library: Group[] = [
             ],
           },
           {
+            title: 'Give yourself a butterfly hug',
+            body: 'Cross your arms over your chest and tap slowly, left then right, like wings, while you breathe in for four and out for six.',
+            more: [
+              'Cross your arms over your chest so each hand rests just below the opposite collarbone, and hook your thumbs together like the body of a butterfly. Close your eyes or look softly at the floor. Tap slowly with your hands, left then right, like wings. As you tap, breathe in through your nose for four and out for six. Keep going for one to three minutes, letting thoughts and feelings pass without following them, and stop when your body feels a little calmer.',
+              'The butterfly hug was created in Mexico in the late 1990s to calm children after a hurricane, and it has since been taught after disasters around the world. It borrows the left-right tapping used in EMDR, a therapy for trauma, and adds the warmth of holding yourself and the calm of slow breathing. Research on it is still limited, but it’s gentle and many people find it soothing. If it brings up painful memories, open your eyes, stop, and press your feet into the floor; that kind of memory work is best done with a therapist.',
+            ],
+          },
+          {
             title: 'Comfort your five senses',
             body: 'A soft blanket, a warm drink, a smell you like, a familiar song, something gentle to look at. Pick one or two. Comforting yourself is a skill, not a weakness.',
             from: 'DBT',
@@ -2246,6 +2262,49 @@ export const library: Group[] = [
             more: [
               'Each night, write three things that went well, however small. Next to each one, write why it happened: “The tea was good because I took time to make it.” “She texted because she cares.” Keep going for a week.',
               'This comes from positive psychology. In a 2005 study, people who did it for one week were happier and less depressed six months later. Depression filters out good things, and writing them down, along with why they happened, trains your attention to notice them again.',
+            ],
+          },
+        ],
+      },
+      {
+        name: 'Practise mindfulness',
+        items: [
+          {
+            title: 'Sit still for five minutes',
+            body: 'Sit comfortably and feel your breath going in and out. When your mind wanders, notice where it went and come back. Wandering and coming back is the practice.',
+            from: 'MBCT',
+            verse: 'Psalm 46:10',
+            more: [
+              'Set a timer for five minutes. Sit with your feet on the floor and your hands in your lap. Feel the breath wherever it’s clearest: your nose, your chest or your belly. Don’t change it. Each time your mind drifts to a worry or a plan, say “thinking” silently and bring your attention back to the next breath. If you like, rest on the words “Be still” as you breathe in and “and know” as you breathe out.',
+              'Mindful breathing is the core practice of MBCT. You aren’t trying to empty your mind, which nobody can do. You’re practising the moment of noticing you’ve drifted and coming back, which is the same skill that lets you step out of a spiral of low thoughts. Christians have practised stillness before God for centuries, and the two sit easily together.',
+            ],
+          },
+          {
+            title: 'Put your thoughts on leaves',
+            body: 'Picture a slow stream. Each time a thought comes, put it on a leaf and watch it float away. You don’t have to make the thoughts stop.',
+            from: 'ACT',
+            more: [
+              'Close your eyes and imagine sitting beside a gentle stream with leaves drifting past. Whenever a thought, worry or picture comes, place it on a leaf and let the stream carry it off at its own pace. Good thoughts and bad ones both go on leaves. If you get caught up in one and lose the stream, that’s normal: notice it, and come back to the bank. Try it for three to five minutes.',
+              'This is an ACT exercise called leaves on a stream. It trains you to watch thoughts come and go instead of jumping in and arguing with each one. Depression produces a lot of harsh, heavy thoughts. You can’t always stop them, but you can learn to let them pass by without being swept along.',
+            ],
+          },
+          {
+            title: 'Listen to the sounds around you',
+            body: 'Close your eyes and let sounds come to you, near and far: traffic, birds, a fan, your own breath. Notice them without naming or judging them.',
+            from: 'MBCT',
+            verse: 'Matthew 6:26',
+            more: [
+              'Sit or lie comfortably and close your eyes. For three minutes, simply listen. Notice the loudest sound, then the quietest, then sounds that come and go. Notice their pitch, rhythm and where they seem to come from, instead of thinking “that’s a jeepney” or “that’s annoying.” When your mind wanders into thinking, the next sound will bring you back.',
+              'Mindfulness of sounds is one of the MBCT practices. Sounds arrive on their own, so they’re an easy anchor when focusing on your breath feels hard. Jesus told anxious people to look at the birds; listening this way pulls your attention out of worry and into what is actually here.',
+            ],
+          },
+          {
+            title: 'Walk slowly and feel each step',
+            body: 'Walk a few metres at half your usual speed. Feel your heel, then the ball of your foot, then your toes touch the ground. Turn and walk back.',
+            from: 'MBCT',
+            more: [
+              'Find a short path, indoors or outside, ten or so steps long. Walk much more slowly than usual. Feel each part of the step: lifting, moving, placing. Notice your weight shifting from one leg to the other. When you reach the end, pause, turn and walk back. Keep going for five minutes. When your mind wanders, bring it back to the soles of your feet.',
+              'Walking meditation is part of MBCT and suits people who find sitting still too hard, especially when anxious or restless. Your feet are always in the present, so they make a steady place to bring a wandering mind back to. It also gets you up and moving, which helps mood on its own.',
             ],
           },
         ],
