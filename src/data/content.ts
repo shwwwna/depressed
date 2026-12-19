@@ -270,6 +270,91 @@ export const feelings: Feeling[] = [
     ],
   },
   {
+    slug: 'frozen',
+    label: 'I’m frozen. I can’t move or think',
+    positive: 'I can thaw out, one small movement at a time',
+    thought: 'This is my body shutting down under too much stress, not laziness or weakness, and it passes. I don’t have to snap out of it. One small movement is enough for now.',
+    group: 'Heavy and stuck',
+    title: 'You’re not lazy. You’re frozen.',
+    intro: 'Don’t try to snap out of it. We’ll thaw one notch at a time, starting with moves small enough to do lying down. Stop whenever it’s enough.',
+    steps: [
+      {
+        title: 'Wiggle your fingers and toes.',
+        body: 'Then press your feet into the floor, or the bed, for ten seconds. That’s the whole step.',
+        verse: 'Psalm 40:1-2',
+        from: 'somatic therapy',
+        more: [
+          'Start with whatever moves most easily. Curl and uncurl your fingers, wiggle your toes, roll your wrists and ankles. Then press your feet down and feel the surface push back. If you’re lying down, press your heels into the bed. Notice where your body touches something solid.',
+          'When stress is too much for too long, the body can shut down: heavy limbs, a blank mind, no energy to move or speak. Some therapists call this freeze, or dorsal vagal shutdown, a term from polyvagal theory. Scientists still debate that theory, but either way, tiny movements are a gentle place to start. They ask for almost no energy and remind you that you can move.',
+        ],
+      },
+      {
+        title: 'Look slowly around the room.',
+        body: 'Turn your head, not just your eyes. Let them land on three things, and name them.',
+        from: 'somatic therapy',
+        more: [
+          'Turn your head slowly from one side to the other, then up and down. Let your eyes rest on whatever catches them: a colour, a shape, a patch of light. Name three things, out loud or in your head: “the door, a green cup, the window.” Go as slowly as you like.',
+          'Somatic therapists call this orienting. Animals do it after a scare: they look around, find no danger, and settle. Taking in the room slowly helps your body register where you are and that, right now, nothing is coming at you.',
+        ],
+      },
+      {
+        title: 'Breathe out slowly, or hum.',
+        body: 'Breathe in normally, then out slowly, as if through a straw. Five times. Or hum one long note.',
+        more: [
+          'Don’t force a big breath in. Let it come by itself, then make the breath out longer, through pursed lips. If you can, hum on the breath out: any note, for as long as it’s comfortable. Feel the buzz in your throat and chest. Five breaths is enough.',
+          'A long breath out steadies your breathing. Humming adds a gentle buzz in your chest and a sound you make yourself, which some people find more waking than breathing quietly. Both take almost no energy.',
+        ],
+      },
+      {
+        title: 'Find one strong sensation.',
+        body: 'A mint, something sour, a cold drink, or a warm mug in both hands. Whatever is within reach.',
+        from: 'DBT',
+        more: [
+          'Use whatever you can get to without much effort: suck a mint or a sour sweet, bite a slice of calamansi or lemon, sip something cold, or hold a warm mug with both hands. Pay close attention to exactly how it feels: sharp, sweet, warm, tingling. Cold works for some people. If it leaves you feeling more shut down, try warmth instead.',
+          'Shutdown dims your senses and your attention drifts. A clear, safe sensation gives your attention something definite to land on and pulls you back into the present. DBT uses strong, harmless sensations like these to get through moments that are too much.',
+        ],
+      },
+      {
+        title: 'Stand up and push against a wall.',
+        body: 'Hands flat, push as if you could move it, for ten seconds. Rest, then do it twice more.',
+        from: 'somatic therapy',
+        more: [
+          'Stand facing a wall with your hands flat at shoulder height. Push firmly, without straining, and feel your legs, back and arms working. Hold for ten seconds, let go, and notice what changes. If standing is too much, press your palms together in front of your chest instead.',
+          'Freeze can feel like being stuck with the brakes on. Pushing gives your muscles a clear, safe job to do. Somatic therapists use pushing like this to help people feel their own strength again, and that they can act.',
+        ],
+      },
+      {
+        title: 'Text one person.',
+        top: true,
+        body: '“hey” is enough. You don’t have to explain. A pet, or a voice message from someone who loves you, helps too.',
+        link: HELP,
+        more: [
+          'Pick someone safe and send anything: “hey,” an emoji, “stuck today.” If texting is too much, sit with a pet, or play a voice message or video from someone who cares about you. If you’ve been frozen like this for days, or you’re having thoughts of hurting yourself, please talk to someone today.',
+          'Shutdown pulls you away from people just when they help most. Feeling connected to someone safe is one of the things that most reliably helps people feel steadier, and the smallest reach toward them counts.',
+        ],
+      },
+      {
+        title: 'Let God be patient with you.',
+        body: 'He isn’t waiting for you to be strong. He knows what you’re made of.',
+        verse: 'Psalm 103:14',
+        more: [
+          'Read the verse slowly. If you can pray, keep it short: “I’m stuck. I’m still here.” If you have no words, that’s all right. Let the verse do the talking.',
+          'Psalm 103 describes God as a father who has compassion on his children, because “he knows our frame.” He doesn’t expect more from a frozen, worn-out body than it can give. Being stuck doesn’t make you a disappointment to him.',
+        ],
+      },
+      {
+        title: 'Then do one tiny thing.',
+        top: true,
+        body: 'Drink some water, eat something small, or wash one cup. One small win helps you stay thawed.',
+        from: 'BA',
+        more: [
+          'Once you can move a little, pick the easiest useful thing in reach: a glass of water, a piece of bread or fruit, one dish, one reply. Do just that one. If you can, do a second. If you freeze again later, that’s normal. Start again from the first step.',
+          'Behavioural activation, one of the best-tested treatments for depression, works by doing small things before you feel like it. Food and water give a drained body some fuel, and a finished task, however small, is proof that you can act. That makes the next one a little easier.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'why-bother',
     label: 'Why bother? Life isn’t worth the effort',
     positive: 'Life is worth it, and I can put in a little effort',
