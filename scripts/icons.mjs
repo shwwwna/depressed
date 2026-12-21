@@ -1,28 +1,30 @@
 // Renders the app icons and the share image into public/icons. Run: `node scripts/icons.mjs`.
-// The mark: a sunset behind a ridge, in the colours of the dawn photo at the top of every page.
+// The mark: a cream flower in bloom on the dawn-sky gradient from the top of every page.
 import sharp from 'sharp';
 import { mkdir, writeFile } from 'node:fs/promises';
 
-const TOP = '#4d6f8f', MID = '#9b8aa8', LOW = '#eea58f', GLOW = '#ffd9b0', SUN = '#fff0d8', RIDGE = '#33465f';
+const TOP = '#4d6f8f', MID = '#9b8aa8', LOW = '#eea58f', GLOW = '#ffd9b0', FACE = '#fff0d8', HEART = '#d98a73';
 const out = new URL('../public/icons/', import.meta.url);
 await mkdir(out, { recursive: true });
 
 // pad > 0 is the maskable icon: square, with the art inside the safe zone. Otherwise rounded corners.
 const mark = (s, pad = 0) => {
-  const inner = s - pad * 2, cx = s / 2, y = pad + inner * 0.66, r = inner * 0.2;
-  const ridge = `M0 ${y + inner * 0.02} C ${s * 0.18} ${y - inner * 0.06} ${s * 0.3} ${y - inner * 0.05} ${s * 0.45} ${y + inner * 0.005} S ${s * 0.75} ${y - inner * 0.07} ${s} ${y - inner * 0.01} V ${s} H 0 Z`;
+  const inner = s - pad * 2, cx = s / 2, cy = s / 2, u = inner / 125;
   const round = !pad;
+  const petals = (n, len, wide, off = 0) => Array.from({ length: n }, (_, i) =>
+    `<ellipse cx="${cx}" cy="${cy - len * 0.62}" rx="${wide}" ry="${len * 0.62}" fill="${FACE}" transform="rotate(${off + (360 / n) * i} ${cx} ${cy})"/>`).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${s} ${s}" width="${s}" height="${s}">
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${TOP}"/><stop offset="${(y / s) * 0.6}" stop-color="${MID}"/><stop offset="${y / s}" stop-color="${LOW}"/></linearGradient>
-    <radialGradient id="glow" cx="${cx}" cy="${y}" r="${inner * 0.42}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${GLOW}" stop-opacity="0.7"/><stop offset="1" stop-color="${GLOW}" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${TOP}"/><stop offset="0.396" stop-color="${MID}"/><stop offset="0.66" stop-color="${LOW}"/><stop offset="1" stop-color="${LOW}"/></linearGradient>
+    <radialGradient id="glow" cx="${cx}" cy="${cy}" r="${inner * 0.55}" gradientUnits="userSpaceOnUse"><stop offset="0.3" stop-color="${GLOW}" stop-opacity="0.75"/><stop offset="1" stop-color="${GLOW}" stop-opacity="0"/></radialGradient>
     ${round ? `<clipPath id="c"><rect width="${s}" height="${s}" rx="${s * 0.22}"/></clipPath>` : ''}
   </defs>
   <g${round ? ' clip-path="url(#c)"' : ''}>
     <rect width="${s}" height="${s}" fill="url(#sky)"/>
     <rect width="${s}" height="${s}" fill="url(#glow)"/>
-    <circle cx="${cx}" cy="${y}" r="${r}" fill="${SUN}"/>
-    <path d="${ridge}" fill="${RIDGE}"/>
+    <g opacity="0.55">${petals(8, 38 * u, 9.5 * u, 22.5)}</g>
+    <g>${petals(8, 33 * u, 8.5 * u)}</g>
+    <circle cx="${cx}" cy="${cy}" r="${8 * u}" fill="${HEART}"/>
   </g>
 </svg>`;
 };
