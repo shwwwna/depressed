@@ -2,23 +2,34 @@
 import Base from '../../layouts/Base.astro';
 import Verse from '../../components/Verse.astro';
 import More from '../../components/More.astro';
-import { feelings, ending } from '../../data/content';
+import CrisisCall from '../../components/CrisisCall.astro';
+import Breathe from '../../components/Breathe.astro';
+import Toc from '../../components/Toc.astro';
+import Chevron from '../../components/Chevron.astro';
+import { feelings, feelingGroups, ending } from '../../data/content';
 
 export function getStaticPaths() {
   return feelings.map((f) => ({ params: { slug: f.slug }, props: { feeling: f } }));
 }
 const { feeling } = Astro.props;
 const total = feeling.steps.length;
+const group = `/#group-${feelingGroups.indexOf(feeling.group) + 1}`; // back to its place in the home list
+// Other feelings from the same group. Left off the crisis pages, which should lead only to help.
+const near = feeling.crisis ? [] : feelings.filter((f) => f.group === feeling.group && f !== feeling);
+// The browser and search title says the feeling itself, since that's what people look for.
+const pageTitle = `${feeling.label.replace(/\.$/, '')} – ${feeling.crisis ? 'help right now' : 'small steps to try'}`;
 ---
-<Base title={feeling.title} description={`${feeling.label}? ${feeling.intro}`}>
+<Base title={pageTitle} current="feel" description={`${feeling.label}? ${feeling.intro}`}>
   <Fragment slot="head">
-    <a class="btn btn--plain back" href="/">Pick something else</a>
+    <a class="btn btn--plain back" href={group}>Pick something else</a>
     <p class="head__label">{feeling.label}</p>
     <h1>{feeling.title}</h1>
     <p class="lead">{feeling.intro}</p>
   </Fragment>
+  <div class="toc-layout">
   <div class="wrap">
     <div class="flow">
+      {feeling.crisis && <CrisisCall />}
       <ol class="steps">
         {feeling.steps.map((s, i) => (
           <li class="panel step" id={`step-${i + 1}`}>
@@ -26,6 +37,7 @@ const total = feeling.steps.length;
             <h2>{s.title}</h2>
             <p class="step__body">{s.body}</p>
             <More about={s.title}>{s.more.map((m) => <p>{m}</p>)}</More>
+            {s.breathe && <Breathe />}
             {s.verse && <Verse ref={s.verse} />}
             {s.link && <p class="step__link"><a class="link" href={s.link.href} target={s.link.href.startsWith("http") ? "_blank" : undefined} rel={s.link.href.startsWith("http") ? "noopener noreferrer" : undefined}>{s.link.label}</a></p>}
           </li>
@@ -37,13 +49,34 @@ const total = feeling.steps.length;
         <p class="muted">{ending.body}</p>
         <Verse ref={ending.verse} />
         <div class="ending__actions">
-          <a class="btn btn--primary" href="/things-to-try/">More things to try</a>
-          {feeling.slug === 'want-to-die' && <a class="btn" href="/plan/">Make a safety plan</a>}
-          <a class="btn" href="/">Pick something else</a>
-          <a class="btn btn--plain" href="/help/">Talk to someone</a>
+          {feeling.crisis ? (
+            <>
+              <a class="btn btn--primary" href="/help/#lines">Talk to someone</a>
+              <a class="btn" href="/plan/">Make a safety plan</a>
+              <a class="btn btn--plain" href="/things-to-try/">More things to try</a>
+              <a class="btn btn--plain" href={group}>Pick something else</a>
+            </>
+          ) : (
+            <>
+              <a class="btn btn--primary" href="/things-to-try/">More things to try</a>
+              <a class="btn" href={group}>Pick something else</a>
+              <a class="btn" href="/help/">Talk to someone</a>
+            </>
+          )}
         </div>
       </section>
+
+      {near.length > 0 && (
+        <nav class="near" aria-labelledby="near-title">
+          <h2 class="feelings-group__title" id="near-title">Close to this</h2>
+          <ul class="feelings">
+            {near.map((f) => <li><a href={`/now/${f.slug}/`}>{f.label}<Chevron /></a></li>)}
+          </ul>
+        </nav>
+      )}
     </div>
+  </div>
+  <Toc wideOnly entries={[...feeling.steps.map((s, i) => ({ id: `step-${i + 1}`, label: `${i + 1}. ${s.title}` })), { id: 'done', label: ending.title }]} />
   </div>
 </Base>
 

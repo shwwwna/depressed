@@ -2,10 +2,11 @@
 // Floating table of contents. Wide screens: a sticky column to the right of the page (inside .toc-layout).
 // Narrow screens: a "Contents" button fixed to the corner that opens the same list as a popover. Works without script.
 interface Entry { id: string; label: string; items?: { id: string; label: string }[] }
-interface Props { entries: Entry[] }
-const { entries } = Astro.props;
+// `wideOnly` leaves out the floating button, on pages where it would cover more than it helps.
+interface Props { entries: Entry[]; wideOnly?: boolean }
+const { entries, wideOnly } = Astro.props;
 ---
-<button class="btn toc-open" type="button" popovertarget="toc">Contents</button>
+{!wideOnly && <button class="btn toc-open" type="button" popovertarget="toc">Contents</button>}
 <nav class="toc" id="toc" popover aria-labelledby="toc-title">
   <p class="toc__title" id="toc-title">On this page</p>
   <ul>
@@ -28,4 +29,40 @@ const { entries } = Astro.props;
   toc.addEventListener('click', (e) => {
     if ((e.target as Element).closest('a') && toc.matches(':popover-open')) toc.hidePopover();
   });
+
+  // Mark where the reader is: the last listed heading that has passed the top of the screen.
+  // Entries with their own items are marked by the page (the open energy group), so only their items are followed.
+  const spots = [...toc.querySelectorAll<HTMLAnchorElement>('a')]
+    .filter((a) => !a.parentElement!.querySelector('ul'))
+    .map((a) => ({ a, target: document.getElementById(decodeURIComponent(a.hash.slice(1)))! }));
+  let here: HTMLAnchorElement | undefined;
+  const mark = () => {
+    let next: HTMLAnchorElement | undefined;
+    // Just below where a followed link lands (scroll-padding-top in the stylesheet).
+    const line = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 24;
+    for (const { a, target } of spots) {
+      if (target.getClientRects().length && target.getBoundingClientRect().top <= line) next = a;
+    }
+    if (next === here) return;
+    here?.removeAttribute('aria-current');
+    here = next;
+    if (here) { here.setAttribute('aria-current', 'location'); reveal(); }
+  };
+  // Keep the marked link in view inside the list, without moving the page.
+  const reveal = () => {
+    if (!here) return;
+    const box = toc.getBoundingClientRect();
+    const link = here.getBoundingClientRect();
+    if (link.height && (link.top < box.top || link.bottom > box.bottom)) toc.scrollTop += link.top - box.top - box.height / 2;
+  };
+  let queued = false;
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; mark(); });
+  };
+  mark();
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  toc.addEventListener('toggle', reveal);
 </script>

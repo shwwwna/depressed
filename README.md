@@ -1,6 +1,6 @@
-# depressed.bysnstudio.com
+# takejoy.bysnstudio.com
 
-A calm, free web app for what to do when you're depressed. Pick how it feels right now and get one small step at a time, browse things to try by energy level, or find a Philippine crisis line. Practical steps and Scripture (ESV) sit side by side. No accounts, no analytics, works offline after the first visit.
+A calm, free web app for what to do when you're depressed. Pick how it feels right now and get one small step at a time, browse things to try by energy level or by therapy method, or find a Philippine crisis line. Practical steps and Scripture (ESV) sit side by side. No accounts, no analytics, works offline after the first visit.
 
 Built with Astro (static output), served by Cloudflare Workers static assets. Sibling of [verses](../verses).
 
@@ -31,11 +31,14 @@ Add its reference to `REFS` in `scripts/fetch-esv.mjs`, run `npm run esv`, then 
 ## Deploy
 
 ```sh
-npm run deploy     # astro build && wrangler deploy
+npm run deploy     # build, then deploy the redirect and the site
 ```
 
-`wrangler.toml` binds the custom domain `depressed.bysnstudio.com`. The zone must be on the same Cloudflare account as verses.
+`wrangler.toml` binds the custom domain `takejoy.bysnstudio.com`. The zone must be on the same Cloudflare account as verses.
 
-## Before launch: check these
+The old address, `depressed.bysnstudio.com`, is a separate small Worker in `redirect/` that sends every page to takejoy. Safety plans saved at the old address stay there and can’t be reached after the redirect.
 
-- **The content.** Drafted from established approaches (behavioural activation, grounding, paced breathing, sleep habits from CBT for insomnia, CBT thought-checking, worry time, exposure and behavioural experiments, problem-solving, DBT distress tolerance, emotion regulation and DEAR MAN, ACT defusion and values, MBCT breathing space and body scan, CFT self-compassion, IPT role transitions and isolation, logotherapy meaning-finding and paradoxical intention). Steps tagged `from: Method` in `content.ts` (CBT, DBT, ACT, MBCT, CFT, IPT, logotherapy) show a "From …" link to the About page; check those tags are fair as well as the wording. The panic flow's intro tells people to call 911 for a first attack or chest pain; confirm that's the advice you want. Ideally a counsellor or clinician reads it before launch.
+## Still to check
+
+- **The crisis numbers.** Call each one now and then. Hopeline’s 2919, 0917 558 4673 and 0918 873 4673 are left out of `content.ts` until someone confirms them, and NCMH’s mobile numbers come from secondary sources.
+- **The content.** Drafted from established approaches (behavioural activation, grounding, paced breathing, sleep habits from CBT for insomnia, CBT thought-checking, worry time, exposure and behavioural experiments, problem-solving, DBT distress tolerance, emotion regulation and DEAR MAN, ACT defusion and values, MBCT breathing space and body scan, CFT self-compassion, IPT role transitions and isolation, logotherapy meaning-finding and paradoxical intention). Steps tagged `from: Method` in `content.ts` (CBT, DBT, ACT, MBCT, CFT, IPT, logotherapy) show a "From …" link to the About page; check those tags are fair as well as the wording. The panic flow's intro tells people to call 911 for a first attack or chest pain; confirm that's the advice you want. Ideally a counsellor or clinician reads it, starting with the crisis pages.

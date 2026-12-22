@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import Item from '../../components/Item.astro';
+import SortBy from '../../components/SortBy.astro';
+import Toc from '../../components/Toc.astro';
+import { library, methods } from '../../data/content';
+import { anchor } from '../../utils/anchor';
+
+// Every item in the library, tagged with its energy group. Within a method they stay in energy order, lowest first.
+const items = library.flatMap((g) => g.sections.flatMap((s) => s.items.map((item) => ({ item, energy: g.name }))));
+const groups = [
+  ...methods.map((m) => ({ id: anchor(m.name), name: m.name, line: m.line, items: items.filter((i) => i.item.from === m.from) })),
+  { id: 'everyday', name: 'Everyday things', line: 'Helpful things that aren’t tagged with one therapy.', items: items.filter((i) => !i.item.from) },
+].filter((g) => g.items.length);
+---
+<Base title="Things to try, by method" current="method" description="Small things that help when you’re depressed or anxious, sorted by the therapy they come from: CBT, DBT, ACT, mindfulness and more.">
+  <Fragment slot="head">
+    <h1>Things to try, by method</h1>
+    <p class="lead">Sorted by the kind of therapy they come from.</p>
+    <SortBy by="method" />
+  </Fragment>
+  <div class="toc-layout">
+  <div class="wrap">
+    <p class="aside methods-intro">These are small pieces of each therapy that you can try on your own. <a class="link" href="/about/#methods">What each one is</a>.</p>
+
+    {groups.map((g) => (
+      <section class="method" id={g.id} aria-labelledby={`${g.id}-title`}>
+        <h2 id={`${g.id}-title`}>{g.name}</h2>
+        <p class="method__line">{g.line}</p>
+        <ul class="items">
+          {g.items.map((i) => <Item item={i.item} energy={i.energy} level="h3" />)}
+        </ul>
+      </section>
+    ))}
+
+    <p class="aside list-end">Want one step at a time instead? <a class="link" href="/">Pick how it feels right now</a>.</p>
+  </div>
+  <Toc entries={groups.map((g) => ({ id: g.id, label: g.name }))} />
+  </div>
+</Base>

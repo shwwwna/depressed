@@ -44,7 +44,7 @@ function serviceWorker() {
 }
 
 export default defineConfig({
-  site: 'https://depressed.bysnstudio.com',
+  site: 'https://takejoy.bysnstudio.com',
   trailingSlash: 'always',
   integrations: [serviceWorker()],
 });

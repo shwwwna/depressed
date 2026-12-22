@@ -1,0 +1,14 @@
+---
+// Numbers to tap, at the top of the crisis feelings' pages. The full list is on /help/.
+import { lines } from '../data/content';
+const quick = lines.flatMap((l) => l.numbers.filter((n) => n.quick).map((n) => ({ ...n, line: l.name })));
+---
+<section class="panel crisis-call" aria-labelledby="crisis-call-title">
+  <h2 id="crisis-call-title">Talk to someone now</h2>
+  <p>These lines are open all day and night. If you’re in danger right now, call 911.</p>
+  <ul>
+    <li><a class="btn btn--primary" href="tel:911"><span>Emergency</span> <span>911</span></a></li>
+    {quick.map((n) => <li><a class="btn" href={`tel:${n.tel}`}><span>{n.line}, {n.label}</span> <span>{n.dial}</span></a></li>)}
+  </ul>
+  <p><a class="link" href="/help/#lines">See every crisis line</a></p>
+</section>

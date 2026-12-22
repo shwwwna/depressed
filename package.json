@@ -9,7 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "astro build && wrangler deploy",
+    "deploy": "astro build && wrangler deploy --config redirect/wrangler.toml && wrangler deploy",
     "esv": "node scripts/fetch-esv.mjs",
     "icons": "node scripts/icons.mjs",
     "astro": "astro"

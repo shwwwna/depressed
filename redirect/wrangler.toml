@@ -1,0 +1,8 @@
+# The old address, which only redirects. `npm run deploy` deploys this before the site itself.
+name = "depressed-redirect"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[routes]]
+pattern = "depressed.bysnstudio.com"
+custom_domain = true

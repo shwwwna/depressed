@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import Verse from '../components/Verse.astro';
-import More from '../components/More.astro';
+import Item from '../components/Item.astro';
+import SortBy from '../components/SortBy.astro';
 import Toc from '../components/Toc.astro';
 import { library } from '../data/content';
 import { anchor } from '../utils/anchor';
@@ -10,6 +10,7 @@ import { anchor } from '../utils/anchor';
   <Fragment slot="head">
     <h1>Things to try</h1>
     <p class="lead">Sorted by how much energy you have. Start wherever you are.</p>
+    <SortBy by="energy" />
   </Fragment>
   <div class="toc-layout">
   <div class="wrap">
@@ -17,6 +18,10 @@ import { anchor } from '../utils/anchor';
       {library.map((g, i) => (
         <button type="button" role="tab" id={`tab-${g.slug}`} aria-controls={g.slug} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{g.tab}</button>
       ))}
+    </div>
+
+    <div class="pick" hidden>
+      <button class="btn" type="button" data-pick>Pick one for me</button>
     </div>
 
     {library.map((g) => (
@@ -28,21 +33,7 @@ import { anchor } from '../utils/anchor';
         {g.sections.map((s) => (
         <h3 class="section-name">{s.name}</h3>
         <ul class="items">
-          {s.items.map((it) => (
-            <li id={anchor(it.title)}>
-              <h4>{it.title}</h4>
-              {it.top && <a class="top" href="/about/#recommended">Highly recommended</a>}
-              {it.from && <a class="from" href="/about/#methods">From {it.from}</a>}
-              <p>{it.body}</p>
-              <More about={it.title}>{it.more.map((m) => <p>{m}</p>)}</More>
-              {it.verse && <Verse ref={it.verse} />}
-              {it.links && (
-                <ul class="links">
-                  {it.links.map((l) => <li><a class="link" href={l.href} target={l.href.startsWith("http") ? "_blank" : undefined} rel={l.href.startsWith("http") ? "noopener noreferrer" : undefined}>{l.label}</a></li>)}
-                </ul>
-              )}
-            </li>
-          ))}
+          {s.items.map((it) => <Item item={it} level="h4" />)}
         </ul>
         ))}
       </section>
@@ -66,7 +57,8 @@ import { anchor } from '../utils/anchor';
     tocEntries.forEach((e) => {
       const open = e.dataset.entry === panels[i].id;
       e.querySelector('ul')!.hidden = !open;
-      e.querySelector('a')!.toggleAttribute('aria-current', open);
+      if (open) e.querySelector('a')!.setAttribute('aria-current', 'true');
+      else e.querySelector('a')!.removeAttribute('aria-current');
     });
     if (user) history.replaceState(null, '', `#${panels[i].id}`);
     if (focus) tabs[i].focus();
@@ -82,6 +74,20 @@ import { anchor } from '../utils/anchor';
     if (i < 0) return;
     select(i, false, false);
     document.getElementById(decodeURIComponent(location.hash.slice(1)))!.scrollIntoView();
+  });
+  // "Pick one for me": moves to one item from the open group, a different one each time, and marks it.
+  const pick = document.querySelector<HTMLButtonElement>('[data-pick]')!;
+  let last: HTMLElement | undefined;
+  pick.parentElement!.hidden = false;
+  pick.addEventListener('click', () => {
+    const items = [...panels.find((p) => !p.hidden)!.querySelectorAll<HTMLElement>('.items > li')].filter((li) => li !== last);
+    last?.removeAttribute('data-chosen');
+    last = items[Math.floor(Math.random() * items.length)];
+    last.setAttribute('data-chosen', '');
+    const title = last.querySelector<HTMLElement>('h4')!;
+    title.tabIndex = -1;
+    title.focus({ preventScroll: true });
+    last.scrollIntoView({ block: 'start' });
   });
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => select(i, false));

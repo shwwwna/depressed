@@ -1,0 +1,15 @@
+---
+// The two ways to sort the things-to-try list. Each is its own page, so these are links and the current one is marked.
+interface Props { by: 'energy' | 'method' }
+const { by } = Astro.props;
+const views = [
+  { id: 'energy', href: '/things-to-try/', label: 'Energy' },
+  { id: 'method', href: '/things-to-try/by-method/', label: 'Method' },
+];
+---
+<nav class="sort" aria-labelledby="sort-label">
+  <span id="sort-label">Sort by</span>
+  <ul>
+    {views.map((v) => <li><a href={v.href} aria-current={v.id === by ? 'page' : undefined}>{v.label}</a></li>)}
+  </ul>
+</nav>

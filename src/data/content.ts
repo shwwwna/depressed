@@ -20,6 +20,26 @@ export type Method =
   | 'dance therapy'
   | 'music therapy';
 
+// Headings on /things-to-try/by-method/, in the order they appear (the same as on the About page).
+// A method with nothing in `library` is left off that page.
+export const methods: { from: Method; name: string; line: string }[] = [
+  { from: 'CBT', name: 'CBT', line: 'Cognitive behavioural therapy: how thoughts, feelings and actions feed each other.' },
+  { from: 'DBT', name: 'DBT', line: 'Dialectical behaviour therapy: getting through strong feelings without making things worse.' },
+  { from: 'ACT', name: 'ACT', line: 'Acceptance and commitment therapy: holding painful thoughts more loosely instead of arguing with them.' },
+  { from: 'MBCT', name: 'MBCT', line: 'Mindfulness-based cognitive therapy: noticing thoughts and feelings early, without getting pulled under.' },
+  { from: 'CFT', name: 'CFT', line: 'Compassion-focused therapy: meeting your own pain with warmth instead of criticism.' },
+  { from: 'IPT', name: 'IPT', line: 'Interpersonal therapy: how low mood connects with relationships and big changes.' },
+  { from: 'BA', name: 'BA', line: 'Behavioural activation: small, meaningful things before the motivation arrives.' },
+  { from: 'PST', name: 'PST', line: 'Problem-solving therapy: breaking an overwhelming problem into steps.' },
+  { from: 'MCT', name: 'MCT', line: 'Metacognitive therapy: how you relate to worrying and going over things.' },
+  { from: 'RCBT', name: 'RCBT', line: 'Religiously integrated CBT: CBT that draws on your own faith.' },
+  { from: 'logotherapy', name: 'Logotherapy', line: 'Finding meaning, something to live for, even when life is painful.' },
+  { from: 'somatic therapy', name: 'Somatic therapy', line: 'Working with the body to notice what you feel and let it settle.' },
+  { from: 'art therapy', name: 'Art therapy', line: 'Drawing and making things to express what’s hard to put into words.' },
+  { from: 'dance therapy', name: 'Dance therapy', line: 'Movement to express feelings and reconnect body and mind.' },
+  { from: 'music therapy', name: 'Music therapy', line: 'Listening, singing and playing music to work with mood.' },
+];
+
 // `more` is the detail behind "Read more", closed until asked for: first how to do it, then why it helps.
 // Every step and item has one, so the short `body` can stay short.
 export type Step = {
@@ -30,31 +50,34 @@ export type Step = {
   link?: { href: string; label: string };
   from?: Method;
   top?: boolean; // "Highly recommended": strongest evidence, or most important for staying safe (see About)
+  breathe?: boolean; // shows the breathing circle (Breathe.astro): in for four, out for six
 };
 
-// Headings on the home page, in the order they appear.
-export const feelingGroups = ['Heavy and stuck', 'Anxious or restless', 'How I see myself', 'Alone or hopeless', 'Not sure'] as const;
+// Headings on the home page, in the order they appear. 'Not sure' comes first: it's for people who can't face choosing.
+export const feelingGroups = ['Not sure', 'Heavy and stuck', 'Anxious or restless', 'How I see myself', 'Alone or hopeless'] as const;
 export type FeelingGroup = (typeof feelingGroups)[number];
 
 export type Feeling = {
   slug: string;
   label: string; // how it reads in the list on the home page, in the visitor's own words
-  positive: string; // the label turned positive, shown instead when the home page's "Positive wording" toggle is on
+  positive?: string; // the label turned positive, shown instead when the home page's "Positive wording" toggle is on. Left out for crisis feelings, so their own words can always be found
   thought: string; // the healthy, realistic thought behind `positive`, shown under it in positive wording (honest, not forced cheer)
   group: FeelingGroup; // the heading it sits under on the home page
   title: string; // the page heading
   intro: string;
   steps: Step[];
+  crisis?: boolean; // about wanting to die: numbers to call come first, and the page ends on talking to someone
 };
 
-const HELP = { href: '/help/', label: 'See who to call' };
+const HELP = { href: '/help/#lines', label: 'See who to call' };
 
-// Crisis lines on the Help page, closed behind "Read more". `source` is where each was last checked;
-// it isn't shown on the site.
+// Crisis lines, shown in full on the Help and safety plan pages. Numbers marked `quick` are also shown at the top of
+// the crisis feelings' pages (CrisisCall.astro). `source` is where each was last checked; it isn't shown on the site.
+// Only list a number once it's confirmed: a dead line is worse than a missing one.
 export type Line = {
   name: string;
   what: string;
-  numbers: { label: string; dial: string; tel: string }[];
+  numbers: { label: string; dial: string; tel: string; quick?: boolean }[];
   source: string;
 };
 
@@ -63,35 +86,33 @@ export const lines: Line[] = [
     name: 'NCMH Crisis Hotline',
     what: 'National Center for Mental Health. Free, 24 hours.',
     numbers: [
-      { label: 'Landline, toll free', dial: '1553', tel: '1553' },
+      { label: 'Landline, toll free', dial: '1553', tel: '1553', quick: true },
       { label: 'Toll free', dial: '1800 1888 1553', tel: '180018881553' },
       { label: 'Smart, TNT', dial: '0919 057 1553', tel: '09190571553' },
       { label: 'Globe, TM', dial: '0917 899 8727', tel: '09178998727' },
       { label: 'Globe, TM', dial: '0966 351 4518', tel: '09663514518' },
     ],
-    source: 'BusinessWorld, July 2026; NCMH contact page per search listings (page not reachable to verify)',
+    source: 'BusinessWorld, July 2026; 1553 also on findahelpline.com/countries/ph, checked 2026-12-22. NCMH’s own site refuses to load, so call the others to confirm.',
   },
   {
     name: 'In Touch Crisis Line',
     what: 'Free and anonymous, 24 hours.',
     numbers: [
       { label: 'Landline', dial: '(02) 8893 7603', tel: '+63288937603' },
-      { label: 'Smart', dial: '0919 056 0709', tel: '09190560709' },
-      { label: 'Globe', dial: '0917 800 1123', tel: '09178001123' },
+      { label: 'Smart', dial: '0919 056 0709', tel: '09190560709', quick: true },
+      { label: 'Globe', dial: '0917 800 1123', tel: '09178001123', quick: true },
       { label: 'Globe', dial: '0917 108 5412', tel: '09171085412' },
     ],
-    source: 'in-touch.org/crisis-line-training, checked 2026-12-10',
+    source: 'in-touch.org/crisis-line-training, checked 2026-12-22',
   },
   {
     name: 'Hopeline',
-    what: 'Natasha Goulbourn Foundation. Emotional crisis support.',
+    what: 'Natasha Goulbourn Foundation. Emotional crisis support, 24 hours.',
     numbers: [
-      { label: 'Globe, TM, toll free', dial: '2919', tel: '2919' },
-      { label: 'Globe', dial: '0917 558 4673', tel: '09175584673' },
-      { label: 'Smart', dial: '0918 873 4673', tel: '09188734673' },
       { label: 'Landline', dial: '(02) 8804 4673', tel: '+63288044673' },
     ],
-    source: 'Secondary directories only; Hopeline’s own site no longer loads. Needs checking.',
+    source: 'findahelpline.com/countries/ph, checked 2026-12-22',
+    // Left out until someone calls to confirm (only in older sources): 2919 (Globe, TM, toll free), 0917 558 4673 (Globe), 0918 873 4673 (Smart).
   },
 ];
 
@@ -552,6 +573,7 @@ export const feelings: Feeling[] = [
     steps: [
       {
         title: 'Breathe in for four, out for six.',
+        breathe: true,
         body: 'Slow and quiet. Do it five times.',
         more: [
           'Lie on your back with one hand on your stomach. Breathe in gently through your nose for four, then out slowly for six. Let your stomach rise and fall rather than your chest. After five rounds, let your breathing go back to normal and just notice it.',
@@ -633,6 +655,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Breathe in for four, out for six.',
+        breathe: true,
         body: 'A longer breath out tells your body it’s safe. Do it five times.',
         from: 'DBT',
         more: [
@@ -784,6 +807,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Make your breath out longer.',
+        breathe: true,
         body: 'In through your nose for four, out slowly for six, like blowing through a straw. Don’t try to take big breaths. Keep going until the count feels easy.',
         from: 'DBT',
         more: [
@@ -933,6 +957,7 @@ export const feelings: Feeling[] = [
       },
       {
         title: 'Try butterfly breathing.',
+        breathe: true,
         body: 'Cross your arms over your chest and tap slowly, left then right, while you breathe in for four and out for six.',
         more: [
           'Cross your arms over your chest so each hand rests just below the opposite collarbone, and hook your thumbs together like the body of a butterfly. Close your eyes or look softly at the floor. Tap slowly with your hands, left then right, like wings. As you tap, breathe in through your nose for four and out for six. Keep going for one to three minutes, letting thoughts and feelings pass without following them, and stop when your body feels a little calmer.',
@@ -1621,7 +1646,7 @@ export const feelings: Feeling[] = [
   {
     slug: 'didnt-ask',
     label: 'I didn’t ask to be born. I don’t want to live anymore',
-    positive: 'I can find a reason to stay today',
+    crisis: true,
     thought: 'I’m worn out by what life asks of me and by how much it hurts. Not wanting to live shows how heavy this is. It isn’t a decision I have to act on, and both the load and the pain can get lighter with help.',
     group: 'Alone or hopeless',
     title: 'It makes sense that you’re this tired.',
@@ -1688,7 +1713,7 @@ export const feelings: Feeling[] = [
   {
     slug: 'want-to-die',
     label: 'I want to die',
-    positive: 'I want to live',
+    crisis: true,
     thought: 'I’m in so much pain that I want it to stop. Pain like this can be treated, the urge rises and falls, and I don’t have to face it alone.',
     group: 'Alone or hopeless',
     title: 'We’re glad you’re still here.',
@@ -1700,16 +1725,17 @@ export const feelings: Feeling[] = [
         body: 'If there’s something you’ve thought of using, put it away, give it to someone, or go somewhere else for now.',
         link: { href: '/plan/', label: 'Make a safety plan' },
         more: [
-          'Move pills, blades, ropes or anything else you’ve thought about out of reach: another room, a locked drawer, a neighbour’s house, or into someone else’s hands. If you can’t do that, take yourself away from them instead: go outside, sit with other people, go somewhere public.',
+          'Move anything you’ve thought of using out of reach: another room, a locked drawer, a neighbour’s house, or into someone else’s hands. If you can’t do that, take yourself away from them instead: go outside, sit with other people, go somewhere public.',
           'The strongest urges usually rise and fall within minutes to hours. Putting distance between you and the means gives that wave time to pass. It’s one of the most effective ways to prevent suicide, and it’s a central part of safety planning.',
         ],
       },
       {
         title: 'Get through the next ten minutes.',
-        body: 'Not the rest of your life. Cold water on your face, then breathe out slower than you breathe in.',
+        body: 'Not the rest of your life. Cold water on your face, then breathe out slower than you breathe in. Skip the cold water if you have a heart condition.',
+        breathe: true,
         from: 'DBT',
         more: [
-          'Fill a bowl with cold water, or soak a cloth, and hold it to your face for 15 to 30 seconds while you hold your breath. Then breathe in for four and out for six, ten times. If you can, walk fast or do jumping jacks for a minute. Repeat whatever helped.',
+          'Fill a bowl with cold water, or soak a cloth, and hold it to your face for 15 to 30 seconds while you hold your breath. Then breathe in for four and out for six, ten times. If you can, walk fast or do jumping jacks for a minute. Repeat whatever helped. Skip the cold water if you have a heart condition, a slow heart rate or an eating disorder.',
           'DBT teaches these as crisis survival skills, for moments when the pain is too strong to think through. Cold on your face slows your heart rate quickly, and long out-breaths calm your body down. They don’t fix anything. They help you ride out the worst of it.',
         ],
       },
@@ -1874,7 +1900,7 @@ export const plan: PlanPart[] = [
   },
 ];
 
-export type Item = { title: string; body: string; more: string[]; verse?: string; links?: { href: string; label: string }[]; from?: Method; top?: boolean };
+export type Item = { title: string; body: string; more: string[]; verse?: string; links?: { href: string; label: string }[]; from?: Method; top?: boolean; breathe?: boolean };
 
 // Exercise and music items lean on: Noetel et al., BMJ 2024 (exercise for depression, 218 trials);
 // Balban et al., Cell Reports Medicine 2023 (cyclic sighing); Seligman et al., 2005 (three good things);
@@ -1905,6 +1931,7 @@ export const library: Group[] = [
         items: [
           {
             title: 'Breathe in for four, out for six',
+            breathe: true,
             top: true,
             body: 'Five slow rounds. The long breath out calms your body.',
             from: 'DBT',
@@ -1972,6 +1999,7 @@ export const library: Group[] = [
           },
           {
             title: 'Give yourself a butterfly hug',
+            breathe: true,
             body: 'Cross your arms over your chest and tap slowly, left then right, like wings, while you breathe in for four and out for six.',
             more: [
               'Cross your arms over your chest so each hand rests just below the opposite collarbone, and hook your thumbs together like the body of a butterfly. Close your eyes or look softly at the floor. Tap slowly with your hands, left then right, like wings. As you tap, breathe in through your nose for four and out for six. Keep going for one to three minutes, letting thoughts and feelings pass without following them, and stop when your body feels a little calmer.',
@@ -2349,6 +2377,14 @@ export const library: Group[] = [
         name: 'Notice the good',
         items: [
           {
+            title: 'Look for pinpricks of joy',
+            body: 'Simple joys in life: the first sip of something warm, a patch of sun, a dog going past. Micro joys are how we survive macro grief.',
+            more: [
+              'Keep an eye out for one tiny thing today: a colour in the sky, a clean pillowcase, a song you forgot you liked. It doesn’t have to make you happy. Just notice it was there, and if another one turns up, notice that too.',
+              'A small joy doesn’t cancel grief, and it isn’t meant to. Both can be true in the same day. When the big thing can’t be fixed yet, small moments give you somewhere to rest for a second, and depression makes them easy to miss unless you’re looking.',
+            ],
+          },
+          {
             title: 'Do one thing slowly',
             body: 'Drink a cup of tea or wash your hands with all your attention: the warmth, the smell, the feel. When your mind wanders, bring it back. That’s the whole practice.',
             from: 'MBCT',
@@ -2446,16 +2482,8 @@ export const library: Group[] = [
             title: 'Watch something that makes you laugh',
             body: 'Put on a comedy you already love: a sitcom, a stand-up set, a funny film. In trials, laughing more often eased depression a little.',
             more: [
-              'Pick something familiar rather than new. An old favourite takes less effort, and you already know it makes you laugh. One episode is enough. If nothing feels funny today, that’s the depression, not you. Try again another day, or laugh on purpose for a minute, even if it feels silly. Laughing on purpose often turns into real laughing.',
-              'Reviews of laughter trials found that laughing regularly over a few weeks eased depression a little. The biggest effects came from laughing on purpose, as in laughter yoga, more than from jokes, so think of the comedy as an easy way to start laughing.',
-            ],
-          },
-          {
-            title: 'Watch something that makes you laugh',
-            body: 'Put on a comedy, a clip or a show that has made you laugh before. Laughing loosens tension in the body, and in small trials, regular laughter eased depression a little.',
-            more: [
-              'Pick something you already know you find funny, so you don’t have to hunt. A favourite sitcom episode, a comedian, old videos with friends. Give it twenty minutes. If you don’t feel like laughing, that’s fine; let it be company.',
-              'Laughter relaxes muscles and calms the body’s stress response. Reviews of laughter and humour programmes have found small improvements in depression, mostly in short trials. It won’t fix things, but it can give you a break from the weight for a while.',
+              'Pick something familiar rather than new. An old favourite takes less effort, and you already know it makes you laugh. One episode is enough. If nothing feels funny today, that’s the depression, not you. Let it be company, or laugh on purpose for a minute, even if it feels silly. Laughing on purpose often turns into real laughing.',
+              'Reviews of laughter trials found that laughing regularly over a few weeks eased depression a little. The biggest effects came from laughing on purpose, as in laughter yoga, more than from jokes, so think of the comedy as an easy way to start laughing. Most of the trials were small and short, so it won’t fix things, but it can give you a break from the weight.',
             ],
           },
           {

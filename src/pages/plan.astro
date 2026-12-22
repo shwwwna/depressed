@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { plan, lines } from '../data/content';
 ---
-<Base title="Your safety plan" description="Write a safety plan for the worst moments: your warning signs, what calms you, who to call and your reasons to keep living. Saved only on your device.">
+<Base title="Your safety plan" current="plan" description="Write a safety plan for the worst moments: your warning signs, what calms you, who to call and your reasons to keep living. Saved only on your device.">
   <Fragment slot="head">
     <h1>Your safety plan</h1>
     <p class="lead">A short list for the worst moments, written on a calmer day.</p>
@@ -12,9 +12,13 @@ import { plan, lines } from '../data/content';
       <p class="plan-now">If you might act on thoughts of ending your life right now, don’t fill this in. <a class="link" href="/help/#lines">Call a crisis line</a> or go to the nearest emergency room.</p>
       <p>When things get very bad, it’s hard to think clearly. A safety plan does the thinking ahead of time. Work down it one step at a time. If a step doesn’t help, go on to the next, until you feel safer.</p>
       <p>A few words in each box is enough, and it can help to fill it in with someone you trust. It follows the Stanley-Brown Safety Plan, which crisis services around the world use.</p>
-      <p class="notice">What you type is saved only in this browser on this device, and is never sent anywhere. Anyone who uses this browser can see it. Print a copy to keep by your bed or in your bag, or to give to someone you trust.</p>
+      <p class="notice">What you type is saved as you go, only in this browser on this device. It isn’t sent anywhere unless you share it yourself. Anyone who uses this browser can see it.</p>
+      <p class="notice">Browsers sometimes delete what they’ve saved, for example if you clear your history or don’t visit for a while. Print or download a copy too, to keep by your bed or in your bag, or to give to someone you trust.</p>
       <p class="notice plan-nojs">Saving needs JavaScript, which is off. You can still fill this in and print it.</p>
     </div>
+
+    <p class="plan-warn" role="alert" data-plan="warn" hidden>This browser isn’t letting us save. You can still write your plan, but download or print it before you leave this page.</p>
+    <p class="plan-summary" data-plan="summary" hidden></p>
 
     <ol class="plan">
       {plan.map((p) => (
@@ -23,12 +27,14 @@ import { plan, lines } from '../data/content';
           <h2><label for={`plan-${p.id}`}>{p.title}</label></h2>
           <p class="plan-part__prompt" id={`plan-${p.id}-prompt`}>{p.prompt}</p>
           <p class="plan-part__example" id={`plan-${p.id}-example`}>For example: {p.example}</p>
-          <textarea id={`plan-${p.id}`} name={p.id} rows="4" aria-describedby={`plan-${p.id}-prompt plan-${p.id}-example`}></textarea>
+          <textarea id={`plan-${p.id}`} name={p.id} rows="4" autocomplete="off" aria-describedby={`plan-${p.id}-prompt plan-${p.id}-example`}></textarea>
+          <p class="plan-part__saved" data-saved-of={`plan-${p.id}`} aria-hidden="true"></p>
+          <ul class="plan-part__calls" data-calls-of={`plan-${p.id}`} aria-label={`Numbers in ${p.title}`} hidden></ul>
           <div class="plan-part__print" data-print-of={`plan-${p.id}`} aria-hidden="true"></div>
           {p.link && <p class="plan-part__link"><a class="link" href={p.link.href}>{p.link.label}</a></p>}
           {p.id === 'pros' && (
             <div class="plan-lines">
-              <h3>Crisis lines, free and open all day and night</h3>
+              <h3>Crisis lines, open all day and night</h3>
               {lines.map((l) => (
                 <div class="hotline">
                   <h4>{l.name}</h4>
@@ -50,45 +56,221 @@ import { plan, lines } from '../data/content';
 
     <div class="plan-actions" hidden>
       <button class="btn btn--primary" type="button" data-plan="print">Print my plan</button>
+      <button class="btn" type="button" data-plan="download">Download a copy</button>
+      <button class="btn" type="button" data-plan="share">Share my plan</button>
+      <button class="btn btn--plain" type="button" data-plan="restore">Restore from a copy</button>
       <button class="btn btn--plain" type="button" data-plan="clear">Clear my plan</button>
+      <input type="file" accept=".txt,text/plain" data-plan="file" hidden />
       <p class="notice" role="status" data-plan="status"></p>
+      <button class="btn" type="button" data-plan="undo" hidden>Undo</button>
     </div>
   </div>
+
+  <script type="application/json" id="plan-data" set:html={JSON.stringify({
+    parts: plan.map(({ id, title }) => ({ id, title })),
+    lines: lines.map((l) => `${l.name}: ${l.numbers.map((n) => n.dial).join(', ')}`),
+  })}></script>
 </Base>
 
 <script>
-  // Each answer is kept in localStorage under one key, saved as it's typed. Nothing leaves the device.
+  import { findPhones, planToText, textToPlan, type Answers } from '../utils/plan-file';
+
+  // Each answer is kept in localStorage under one key, saved as it's typed. Nothing leaves the device
+  // unless the person downloads or shares it. A save only writes the boxes that changed, over what is
+  // stored now, so a second tab left open can't put old answers back over newer ones.
   // Textareas don't grow when printed, so each one's text is copied into a print-only block beside it.
   const KEY = 'safety-plan';
+  const SAVED_AT = 'safety-plan-saved-at';
+  const { parts, lines } = JSON.parse(document.getElementById('plan-data')!.textContent!);
   const fields = [...document.querySelectorAll<HTMLTextAreaElement>('.plan-part textarea')];
-  const status = document.querySelector<HTMLElement>('[data-plan="status"]')!;
-  const mirror = (t: HTMLTextAreaElement) => { document.querySelector(`[data-print-of="${t.id}"]`)!.textContent = t.value; };
+  const el = <T extends HTMLElement = HTMLElement>(name: string) => document.querySelector<T>(`[data-plan="${name}"]`)!;
+  const [status, warn, summary, undo] = ['status', 'warn', 'summary', 'undo'].map((n) => el(n));
+  const file = el<HTMLInputElement>('file');
+  const unsaved = new Set<string>(); // boxes whose latest text didn't reach storage
 
-  let saved: Record<string, string> = {};
-  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') ?? {}; } catch {}
-  fields.forEach((t) => {
-    if (typeof saved[t.name] === 'string') t.value = saved[t.name];
-    mirror(t);
-  });
+  const current = (): Answers => Object.fromEntries(fields.filter((t) => t.value.trim()).map((t) => [t.name, t.value]));
 
-  const save = () => {
-    const answers = Object.fromEntries(fields.filter((t) => t.value.trim()).map((t) => [t.name, t.value]));
+  // Throws if storage is blocked. Anything unreadable is set aside, not overwritten by the next save.
+  const read = (): Answers => {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return {};
     try {
-      if (Object.keys(answers).length) localStorage.setItem(KEY, JSON.stringify(answers));
-      else localStorage.removeItem(KEY);
-      status.textContent = 'Saved on this device.';
+      const value = JSON.parse(raw);
+      if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).filter(([, v]) => typeof v === 'string')) as Answers;
+    } catch {}
+    localStorage.setItem(`${KEY}-unreadable`, raw);
+    return {};
+  };
+
+  const write = (changes: Answers) => {
+    try {
+      const next = { ...read(), ...changes };
+      for (const id in next) if (!next[id].trim()) delete next[id];
+      if (Object.keys(next).length) {
+        localStorage.setItem(KEY, JSON.stringify(next));
+        localStorage.setItem(SAVED_AT, String(Date.now()));
+      } else {
+        localStorage.removeItem(KEY);
+        localStorage.removeItem(SAVED_AT);
+      }
+      Object.keys(changes).forEach((id) => unsaved.delete(id));
+      warn.hidden = unsaved.size === 0;
+      return true;
     } catch {
-      status.textContent = 'This browser won’t let us save. Print a copy so you don’t lose it.';
+      Object.keys(changes).forEach((id) => unsaved.add(id));
+      warn.hidden = false;
+      return false;
     }
   };
-  fields.forEach((t) => t.addEventListener('input', () => { mirror(t); save(); }));
+
+  const showSummary = () => {
+    const filled = Object.keys(current()).length;
+    let at = 0;
+    try { at = Number(localStorage.getItem(SAVED_AT)) || 0; } catch {}
+    const when = at ? ` Last saved ${new Date(at).toLocaleString('en-PH', { dateStyle: 'medium', timeStyle: 'short' })}.` : '';
+    summary.textContent = `${filled} of ${fields.length} parts filled in.${when}`;
+    summary.hidden = filled === 0;
+  };
+
+  // The print copy and the call buttons that go with a box
+  const mirror = (t: HTMLTextAreaElement) => {
+    document.querySelector(`[data-print-of="${t.id}"]`)!.textContent = t.value;
+    const list = document.querySelector<HTMLElement>(`[data-calls-of="${t.id}"]`)!;
+    const phones = findPhones(t.value);
+    list.replaceChildren(...phones.map((p) => {
+      const li = document.createElement('li');
+      const a = li.appendChild(document.createElement('a'));
+      a.className = 'btn';
+      a.href = `tel:${p.tel}`;
+      a.textContent = p.name ? `Call ${p.name}: ${p.dial}` : `Call ${p.dial}`;
+      return li;
+    }));
+    list.hidden = phones.length === 0;
+  };
+
+  const marks = [...document.querySelectorAll<HTMLElement>('.plan-part__saved')];
+  const mark = (id?: string) => marks.forEach((m) => { m.textContent = m.dataset.savedOf === id ? 'Saved on this device' : ''; });
+
+  // Put what's stored into the boxes: on opening, when another tab saves, and on coming back with Back.
+  const load = () => {
+    let saved: Answers;
+    try { saved = read(); } catch { warn.hidden = false; return; }
+    fields.forEach((t) => {
+      const value = saved[t.name] ?? '';
+      if (!unsaved.has(t.name) && t.value !== value) t.value = value;
+      mirror(t);
+    });
+    showSummary();
+  };
+
+  // Replace every box at once (restore, clear, undo)
+  const replace = (answers: Answers) => {
+    fields.forEach((t) => { t.value = answers[t.name] ?? ''; mirror(t); });
+    const ok = write(Object.fromEntries(fields.map((t) => [t.name, t.value])));
+    mark();
+    showSummary();
+    return ok;
+  };
+
+  let before: Answers | null = null;
+  const say = (message: string, undoable: Answers | null = null) => {
+    status.textContent = message;
+    before = undoable;
+    undo.hidden = !undoable;
+  };
+
+  load();
+  try {
+    localStorage.setItem(`${KEY}-test`, '1');
+    localStorage.removeItem(`${KEY}-test`);
+  } catch { warn.hidden = false; }
+  addEventListener('storage', (e) => { if (e.key === KEY || e.key === null) load(); });
+  addEventListener('pageshow', (e) => { if (e.persisted) load(); });
+  // Only ask before leaving when there is text that exists nowhere but on this page
+  addEventListener('beforeunload', (e) => { if (fields.some((t) => unsaved.has(t.name) && t.value.trim())) e.preventDefault(); });
+
+  let askedToKeep = false;
+  fields.forEach((t) => {
+    t.addEventListener('input', () => {
+      mirror(t);
+      const ok = write({ [t.name]: t.value });
+      mark(ok ? t.id : undefined);
+      showSummary();
+      say('');
+    });
+    // On leaving a box: tell screen readers once, and ask the browser not to clear the plan to free space
+    t.addEventListener('change', () => {
+      if (unsaved.size) return;
+      say('Saved on this device.');
+      if (!askedToKeep) navigator.storage?.persist?.().catch(() => {});
+      askedToKeep = true;
+    });
+  });
+
+  const asText = () => planToText(parts, current(), lines, new Date().toLocaleDateString('en-PH', { dateStyle: 'long' }));
+  const empty = () => {
+    if (Object.keys(current()).length) return false;
+    say('Your plan is empty. Write in at least one box first.');
+    return true;
+  };
+
+  el('print').addEventListener('click', () => print());
+
+  el('download').addEventListener('click', () => {
+    if (empty()) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([asText()], { type: 'text/plain;charset=utf-8' }));
+    a.download = 'my-safety-plan.txt';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    say('Downloaded as my-safety-plan.txt. Anyone who opens that file can read it.');
+  });
+
+  // The phone's share sheet where there is one; otherwise copy, to paste into a message
+  const share = el('share');
+  if (!navigator.share) share.textContent = 'Copy my plan';
+  share.addEventListener('click', async () => {
+    if (empty()) return;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: 'My safety plan', text: asText() });
+        say('');
+      } else {
+        await navigator.clipboard.writeText(asText());
+        say('Copied. You can paste it into a message or a note.');
+      }
+    } catch (error) {
+      if ((error as Error).name !== 'AbortError') say('That didn’t work. Try downloading a copy instead.');
+    }
+  });
+
+  el('restore').addEventListener('click', () => file.click());
+  file.addEventListener('change', async () => {
+    const picked = file.files?.[0];
+    file.value = ''; // so choosing the same file again still counts
+    if (!picked) return;
+    let answers: Answers | null = null;
+    try { if (picked.size < 100_000) answers = textToPlan(parts, await picked.text()); } catch {}
+    if (!answers) return say('That file isn’t a safety plan downloaded from this page. Nothing was changed.');
+    const old = current();
+    const had = Object.keys(old).length > 0;
+    if (had && !confirm('Replace what’s in your plan now with the copy from this file?')) return;
+    say(replace(answers) ? 'Your plan has been restored.' : 'Your plan has been restored on this page, but not saved.', had ? old : null);
+  });
+
+  el('clear').addEventListener('click', () => {
+    const old = current();
+    if (!Object.keys(old).length) return say('Your plan is already empty.');
+    if (!confirm('Delete everything in your safety plan on this device?')) return;
+    replace({});
+    say('Your plan has been cleared. You can undo this until you leave the page.', old);
+  });
+
+  undo.addEventListener('click', () => {
+    if (!before) return;
+    replace(before);
+    say('Your plan is back.');
+  });
 
   document.querySelector('.plan-actions')!.removeAttribute('hidden');
-  document.querySelector('[data-plan="print"]')!.addEventListener('click', () => print());
-  document.querySelector('[data-plan="clear"]')!.addEventListener('click', () => {
-    if (!confirm('Delete everything in your safety plan on this device? This can’t be undone.')) return;
-    fields.forEach((t) => { t.value = ''; mirror(t); });
-    try { localStorage.removeItem(KEY); } catch {}
-    status.textContent = 'Your plan has been cleared.';
-  });
 </script>

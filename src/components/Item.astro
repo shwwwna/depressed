@@ -1,0 +1,27 @@
+---
+// One thing to try, as listed on /things-to-try/ (by energy) and /things-to-try/by-method/.
+import Verse from './Verse.astro';
+import More from './More.astro';
+import Breathe from './Breathe.astro';
+import type { Item } from '../data/content';
+import { anchor } from '../utils/anchor';
+
+// `level` is the title's heading level. `energy` names the item's energy group, on pages not grouped by it;
+// those pages are grouped by method, so it takes the place of the "From …" tag.
+interface Props { item: Item; level: 'h3' | 'h4'; energy?: string }
+const { item: it, level: Title, energy } = Astro.props;
+---
+<li id={anchor(it.title)}>
+  <Title>{it.title}</Title>
+  {it.top && <a class="top" href="/about/#recommended">Highly recommended</a>}
+  {energy ? <span class="energy">{energy}</span> : it.from && <a class="from" href="/about/#methods">From {it.from}</a>}
+  <p>{it.body}</p>
+  <More about={it.title}>{it.more.map((m) => <p>{m}</p>)}</More>
+  {it.breathe && <Breathe />}
+  {it.verse && <Verse ref={it.verse} />}
+  {it.links && (
+    <ul class="links">
+      {it.links.map((l) => <li><a class="link" href={l.href} target={l.href.startsWith("http") ? "_blank" : undefined} rel={l.href.startsWith("http") ? "noopener noreferrer" : undefined}>{l.label}</a></li>)}
+    </ul>
+  )}
+</li>

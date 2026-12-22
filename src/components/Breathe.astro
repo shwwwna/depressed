@@ -1,0 +1,52 @@
+---
+// A circle to breathe with: in for four, out for six. It runs only after a tap, and stops on another.
+// Hidden without script; the step's own words say the same thing.
+---
+<div class="breathe" hidden>
+  <div class="breathe__stage" hidden>
+    <div class="breathe__circle"></div>
+    <p class="breathe__words"><span data-say aria-live="polite"></span><span data-count aria-hidden="true"></span></p>
+  </div>
+  <button class="btn" type="button">Breathe with me</button>
+</div>
+
+<script>
+  let stopOther = () => {};
+  document.querySelectorAll<HTMLElement>('.breathe').forEach((box) => {
+    const stage = box.querySelector<HTMLElement>('.breathe__stage')!;
+    const say = box.querySelector<HTMLElement>('[data-say]')!;
+    const count = box.querySelector<HTMLElement>('[data-count]')!;
+    const btn = box.querySelector('button')!;
+    let timer: number | undefined;
+    const stop = () => {
+      clearInterval(timer);
+      timer = undefined;
+      stage.hidden = true;
+      delete stage.dataset.phase;
+      say.textContent = '';
+      count.textContent = '';
+      btn.textContent = 'Breathe with me';
+    };
+    const start = () => {
+      stopOther();
+      stopOther = stop;
+      stage.hidden = false;
+      btn.textContent = 'Stop';
+      stage.getBoundingClientRect(); // start small, so the first breath in is seen growing
+      const began = performance.now();
+      const tick = () => {
+        const second = Math.floor((performance.now() - began + 50) / 1000) % 10;
+        const phase = second < 4 ? 'in' : 'out';
+        if (stage.dataset.phase !== phase) {
+          stage.dataset.phase = phase;
+          say.textContent = phase === 'in' ? 'Breathe in' : 'Breathe out';
+        }
+        count.textContent = String(phase === 'in' ? second + 1 : second - 3);
+      };
+      tick();
+      timer = window.setInterval(tick, 200);
+    };
+    btn.addEventListener('click', () => (timer === undefined ? start() : stop()));
+    box.hidden = false;
+  });
+</script>

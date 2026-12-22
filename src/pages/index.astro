@@ -1,15 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 import Chevron from '../components/Chevron.astro';
+import Toc from '../components/Toc.astro';
 import { feelings, feelingGroups } from '../data/content';
 const groups = feelingGroups.map((name, i) => ({ name, id: `group-${i + 1}`, items: feelings.filter((f) => f.group === name) })).filter((g) => g.items.length);
 ---
-<Base title="What to do when you’re depressed" description="Small, doable steps for a heavy day, one at a time, with Scripture alongside. Free, private, works offline.">
+<Base title="What to do when you’re depressed" current="feel" description="Small, doable steps for a heavy day, one at a time, with Scripture alongside. Free, private, works offline.">
   <Fragment slot="head">
     <h1 id="ask">What’s it like right now?</h1>
     <p class="lead">Pick the closest one. We’ll take it one small step at a time.</p>
   </Fragment>
 
+  <div class="toc-layout">
   <div class="wrap home-list">
     <script is:inline>
       // Apply a saved wording choice before the list paints, so it doesn't flip after load.
@@ -18,12 +20,13 @@ const groups = feelingGroups.map((name, i) => ({ name, id: `group-${i + 1}`, ite
     <p class="wording" hidden>
       <button class="wording-toggle" type="button" aria-pressed="false">Positive wording</button>
     </p>
+    <p class="urgent"><a href="/now/want-to-die/"><span>Thinking about ending your life? <strong>Start here.</strong></span><Chevron /></a></p>
     {groups.map((g) => (
       <section class="feelings-group" aria-labelledby={g.id}>
         <h2 class="feelings-group__title" id={g.id}>{g.name}</h2>
         <ul class="feelings">
           {g.items.map((f) => (
-            <li><a href={`/now/${f.slug}/`}><span class="feelings__text"><span class="w-label">{f.label}</span><span class="w-positive">{f.positive}</span><span class="w-thought">{f.thought}</span></span><Chevron /></a></li>
+            <li><a href={`/now/${f.slug}/`}><span class="feelings__text">{f.positive ? <><span class="w-label">{f.label}</span><span class="w-positive">{f.positive}</span></> : <span>{f.label}</span>}<span class="w-thought">{f.thought}</span></span><Chevron /></a></li>
           ))}
         </ul>
       </section>
@@ -46,6 +49,8 @@ const groups = feelingGroups.map((name, i) => ({ name, id: `group-${i + 1}`, ite
 
     <p class="aside">Not sure where to start? <a class="link" href="/things-to-try/">Browse things to try</a>, sorted by how much energy you have.</p>
     <p class="aside">Looking for something to read? <a class="link" href="/readings/">Bible passages for how you feel</a>.</p>
+  </div>
+  <Toc wideOnly entries={groups.map((g) => ({ id: g.id, label: g.name }))} />
   </div>
 </Base>
 
