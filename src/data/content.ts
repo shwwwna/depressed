@@ -1443,6 +1443,166 @@ export const feelings: Feeling[] = [
     ],
   },
   {
+    slug: 'unloved',
+    label: 'I feel hated and unloved',
+    positive: 'I can be loved',
+    thought: 'Feeling unloved is painful and real, but it isn’t proof that nobody cares. I can check what I know and reach toward someone.',
+    group: 'How I see myself',
+    title: 'It hurts to feel unwanted.',
+    intro: 'Some people may have treated you badly. That still doesn’t settle whether you can be loved.',
+    steps: [
+      {
+        title: 'Separate what happened from what it means.',
+        body: '“They didn’t reply” is what happened. “Nobody loves me” is what your mind made of it. Write both.',
+        from: 'CBT',
+        more: [
+          'Write the event as a camera would record it. Under it, write the meaning you gave it. Then list two other reasons it could have happened. If someone did say or do something cruel, write that plainly too. It happened, and it is one person’s act.',
+          'Low mood reads silence and small slights as rejection, then treats that reading as fact. Keeping the event and the meaning apart lets you check one against the other.',
+        ],
+      },
+      {
+        title: 'Look for what the feeling leaves out.',
+        top: true,
+        body: 'Name one person who has been kind to you, even once, even long ago.',
+        from: 'CBT',
+        more: [
+          'Think of a teacher, a neighbour, a cousin, a stranger, a pet. Write what they did. If nothing comes, leave the page open and come back to it. A blank today doesn’t mean there was never anything.',
+          'When you feel unloved, memory hands you the rejections first. Looking on purpose for the other evidence gives a fuller account. It doesn’t cancel the hurt.',
+        ],
+      },
+      {
+        title: 'Send one small message.',
+        body: 'Choose someone safe and write, “Can we talk soon?” or just “Kumusta?”',
+        from: 'IPT',
+        more: [
+          'Pick the person least likely to hurt you. Keep the message short and ask for something small. If they’re slow to answer, that isn’t a verdict. If there’s no one, call a line and talk to a person there.',
+          'Feeling unwanted makes people pull back, and then others reach out less. One small contact interrupts that. Interpersonal therapy works on exactly this link between mood and relationships.',
+        ],
+        link: HELP,
+      },
+      {
+        title: 'Keep yourself from being hurt.',
+        body: 'If someone insults, threatens or hits you, you’re allowed to step away and tell someone.',
+        more: [
+          'Go where other people are. Tell a trusted adult, friend or pastor what is being said or done. If you’re in danger now, call 911.',
+          'Being treated as worthless again and again can make it feel true. Getting distance and having a witness protects you, and it is not disloyal.',
+        ],
+      },
+      {
+        title: 'Hear what God says about you.',
+        verse: 'Zephaniah 3:17',
+        body: 'He is near, and he is glad over you.',
+        more: [
+          'Read the verse slowly, then again with “me” where it says “you”. If it’s hard to believe, say so: “I don’t feel loved. Help me to know it.”',
+          'The words were first spoken to a people who had failed badly and expected rejection. God answers with presence and gladness. You don’t have to feel it for it to be said to you.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'done-wrong',
+    label: 'I’ve done wrong things',
+    positive: 'I can turn around and do right',
+    thought: 'What I did matters, and it isn’t all that I am. I can be honest about it, repair what I can, and choose differently from here.',
+    group: 'How I see myself',
+    title: 'You can face it without destroying yourself.',
+    intro: 'Punishing yourself doesn’t undo anything. Honesty and a next step can change what comes after.',
+    steps: [
+      {
+        title: 'Name it plainly.',
+        body: 'Write what you did, in one or two sentences. No excuses, and no name-calling.',
+        from: 'CBT',
+        more: [
+          'Write “I did…” and stop at the facts. Leave out “because I’m a terrible person.” If there are many things, list them and pick one. Keep the paper somewhere private, or tear it up afterwards.',
+          'A vague cloud of guilt can’t be answered. A named act can. Keeping it to what you did, not who you are, makes it possible to look at without hiding.',
+        ],
+      },
+      {
+        title: 'Weigh your share fairly.',
+        body: 'What was yours? What wasn’t? What did you know then that was less than you know now?',
+        from: 'CBT',
+        more: [
+          'Draw a circle and give yourself a slice for your part. Add slices for other people, the circumstances, and what you couldn’t have known. Own your slice fully, and leave the others where they belong.',
+          'Guilt tends to hand you the whole circle, or you push all of it away. A fair share is something you can actually respond to. It isn’t an excuse.',
+        ],
+      },
+      {
+        title: 'Confess it.',
+        top: true,
+        verse: '1 John 1:9',
+        body: 'Tell God exactly what you did. Ask to be forgiven.',
+        more: [
+          'Pray in ordinary words: “I did this. I’m sorry. Forgive me and help me change.” Then read the verse. If it weighs heavily, tell a pastor or someone trustworthy too.',
+          'John writes that God is faithful and just to forgive those who confess. Forgiveness rests on his character, not on how sorry you manage to feel or how long you punish yourself.',
+        ],
+      },
+      {
+        title: 'Choose what you’ll do differently.',
+        body: 'Pick one situation where it could happen again, and decide your move now.',
+        from: 'CBT',
+        more: [
+          'Finish the sentence: “When…, I will…” For example, “When I’m angry, I will leave the room before I speak.” Tell someone who can ask you about it later. If it involves a habit you can’t stop alone, get help for it.',
+          'A specific plan made ahead is easier to follow than a promise to be better. Changing what you do is a truer answer to guilt than feeling bad for longer.',
+        ],
+      },
+      {
+        title: 'Don’t pay for it with harm to yourself.',
+        body: 'If you feel you should be hurt or gone, tell someone now.',
+        link: HELP,
+        more: [
+          'Put away anything you might use, go where other people are, and call a line. You don’t have to explain what you did in order to get help.',
+          'Guilt can turn into a wish to punish yourself. Harming yourself repairs nothing and takes away your chance to make things right.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'hurt-someone',
+    label: 'I’ve done people wrong',
+    positive: 'I can make amends where I can',
+    thought: 'I hurt someone and that counts. I can own it without demanding that they forgive me, and I can treat people better from now on.',
+    group: 'How I see myself',
+    title: 'What you owe them can be worked out.',
+    intro: 'Regret shows you care what happened to them. Let’s turn it toward repair, without causing more harm.',
+    steps: [
+      {
+        title: 'See it from their side.',
+        body: 'Write what you did and how it likely landed for them. Stay with their experience, not yours.',
+        more: [
+          'Finish: “When I…, they probably felt…” Don’t add your reasons yet. If it becomes too much, stop, breathe out slowly, and return later.',
+          'An apology that understands the harm is different from one that asks for relief. Looking from their side first helps you offer the first kind.',
+        ],
+      },
+      {
+        title: 'Ask whether contact would help them.',
+        top: true,
+        body: 'If they’ve asked you to stay away, or contact could frighten or reopen harm, don’t reach out.',
+        more: [
+          'Ask: “Is this for their good, or so I can feel better?” If you’re unsure, check with a wise person who isn’t taking sides. Where you shouldn’t make contact, repair indirectly: return what you owe through someone appropriate, or change how you treat others.',
+          'Amends should never cost the injured person more. Respecting their distance is itself a way of making things right.',
+        ],
+      },
+      {
+        title: 'Apologise without conditions.',
+        body: '“I did this. It was wrong. I’m sorry.” No “but”, and no request that they forgive you.',
+        from: 'DBT',
+        more: [
+          'Name the act, the harm, and what you’ll do about it. Say it once. Let them answer, or not. If money or property is involved, say how and when you’ll return it, then do it.',
+          'DBT teaches repair as going beyond words: put right what you broke where you can. Leaving forgiveness up to them keeps the apology about their hurt.',
+        ],
+      },
+      {
+        title: 'Let their answer be theirs.',
+        verse: 'Lamentations 3:22-23',
+        body: 'They may not forgive you. You can still live rightly, and God’s mercy is new each morning.',
+        more: [
+          'If they’re angry or silent, don’t argue or keep messaging. Write down what you’ll keep doing differently. Then read the verses and ask God to care for them, and to have mercy on you.',
+          'These lines come from a book grieving what had gone badly wrong, partly through the people’s own fault. Hope there rests on God’s mercy, which doesn’t wait for every relationship to be mended.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'no-confidence',
     label: 'I’ve lost my confidence. I can’t trust myself.',
     positive: 'I can rebuild trust in myself',
