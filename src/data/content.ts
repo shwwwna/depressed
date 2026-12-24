@@ -994,6 +994,176 @@ export const feelings: Feeling[] = [
     ],
   },
   {
+    slug: 'what-ifs',
+    label: 'I can’t stop worrying about what might happen',
+    positive: 'I can let tomorrow wait',
+    thought: 'Not knowing is uncomfortable, but it isn’t the same as danger. I can do what’s mine to do and leave the rest open for now.',
+    group: 'Anxious or restless',
+    title: 'You don’t have to answer every “what if”.',
+    intro: 'Worry asks for certainty that nobody has. Let’s give it less of your day.',
+    steps: [
+      {
+        title: 'Sort the worry.',
+        body: 'Is it something happening now that you can act on, or a “what if”? If you can act, write the first step. If it’s a “what if”, you don’t have to solve it.',
+        from: 'CBT',
+        more: [
+          'Write the worry in one line. Ask: “Is this a problem I have now?” and “Can I do something about it?” If both are yes, write what, when and how, even if it’s small. If either is no, label it a “what if” and go to the next step.',
+          'Real problems and imagined ones feel the same from inside. Sorting them is a standard CBT step for chronic worry. It puts your effort where it can change something, and shows how much of the list was never a task at all.',
+        ],
+      },
+      {
+        title: 'Save it for worry time.',
+        top: true,
+        body: 'Pick fifteen minutes later today. When the worry shows up before then, say “later” and go back to what you were doing.',
+        from: 'MCT',
+        more: [
+          'Choose a time and place, not close to bedtime. When a worry arrives, note it in a few words and tell yourself you’ll think about it then. At that time, look at your list for fifteen minutes. Cross off what no longer matters, then stop when the time is up.',
+          'Putting worry off shows you that you can choose whether to follow it, even when it feels out of control. Many worries have faded by the time their slot arrives. It takes practice, so expect to say “later” many times at first.',
+        ],
+      },
+      {
+        title: 'Practise not checking.',
+        body: 'Choose one thing you keep checking or asking about. Leave it alone for an hour and let the unsure feeling be there.',
+        from: 'CBT',
+        more: [
+          'Pick something small and safe: rereading a sent message, asking someone “are you sure?”, refreshing an app. Delay it by an hour, or skip it once. Notice what you feared would happen, and what did. Don’t use this for checks that keep someone safe.',
+          'Checking and asking for reassurance ease worry for a few minutes, then it returns asking for more. Each time you wait, you learn that you can live with not knowing. That tolerance is at the centre of several CBT approaches to worry.',
+        ],
+      },
+      {
+        title: 'Come back to what you’re doing.',
+        body: 'Pick one ordinary task and notice it: the water, the weight, the sound. When your mind jumps ahead, bring it back.',
+        from: 'MBCT',
+        more: [
+          'Wash a cup, fold clothes or walk to the door slowly. Name what you can feel, hear and see as you do it. Your mind will wander to the “what ifs” again and again. Each time, notice that it has, and return without telling yourself off.',
+          'Worry lives in the future. Attention to a task in front of you is practice in returning to the present, and the returning is the exercise. You aren’t trying to empty your mind.',
+        ],
+      },
+      {
+        title: 'Bring it to God with thanks.',
+        verse: 'Philippians 4:6-7',
+        body: 'Ask for what you need, plainly. Then name one thing you’re grateful for.',
+        more: [
+          'Say the worry in your own words: “I’m scared that…” Ask for what you want to happen. Then thank God for one real thing from today, however small. Read the verses once more before you get up.',
+          'The passage doesn’t ask you to pretend nothing is wrong. It gives the worry somewhere to go, and sets thanks beside it so the worry isn’t the only thing in view. The peace it speaks of is given, so you don’t have to produce it.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'people',
+    label: 'I get anxious around people',
+    positive: 'I can be with people as I am',
+    thought: 'My nervousness usually shows much less than it feels. I don’t have to perform well to belong in the room.',
+    group: 'Anxious or restless',
+    title: 'You don’t have to get it perfect.',
+    intro: 'Fear of being judged makes you watch yourself closely. Let’s point your attention back outward.',
+    steps: [
+      {
+        title: 'Name the fear.',
+        body: 'Finish the sentence: “They’ll think I’m…” Then ask what else they might think, or whether they’d notice at all.',
+        from: 'CBT',
+        more: [
+          'Write the prediction as exactly as you can: “My voice will shake and they’ll think I’m stupid.” Under it, write what you would think if someone else’s voice shook. Then write one other thing that could happen.',
+          'Social anxiety guesses at other people’s thoughts and treats the guess as fact. Most people are busy with themselves and judge far less harshly than you expect. A written prediction is also something you can check afterwards.',
+        ],
+      },
+      {
+        title: 'Look outward.',
+        top: true,
+        body: 'Listen to what the other person is saying. Notice their face, the room, one thing you’re curious about.',
+        from: 'CBT',
+        more: [
+          'When you catch yourself checking how you sound or look, move your attention to the person in front of you. Ask one question and listen to the whole answer. You’ll drift back to watching yourself. Just move out again.',
+          'Watching yourself from inside makes nerves feel bigger and leaves less attention for the conversation. Shifting attention outward is a key part of CBT for social anxiety.',
+        ],
+      },
+      {
+        title: 'Drop one shield.',
+        body: 'Leave out one thing you do to hide: rehearsing each line, holding your phone, staying by the wall. Just one, just once.',
+        from: 'CBT',
+        more: [
+          'List what you do to avoid being noticed. Pick the easiest one to give up in a safe setting, like ordering food or greeting a neighbour. Afterwards, write what you predicted and what happened.',
+          'These habits feel protective, but they stop you finding out that you’d have been fine without them, and some make you seem distant. CBT calls them safety behaviours. Dropping them one at a time is how confidence gets evidence.',
+        ],
+      },
+      {
+        title: 'Don’t replay it afterwards.',
+        body: 'When your mind starts reviewing every word, say “that’s the replay” and do something with your hands.',
+        from: 'CBT',
+        more: [
+          'Allow yourself to note one thing that went all right. Then move to something absorbing: cooking, a shower with music, a walk. If the review returns, name it again and go back to the task.',
+          'Going back over a conversation in search of mistakes tends to find them, and makes the next one feel riskier. Stopping the post-mortem is part of CBT for social anxiety.',
+        ],
+      },
+      {
+        title: 'Remember how you were made.',
+        verse: 'Psalm 139:14',
+        body: 'Your worth was settled before this conversation started.',
+        more: [
+          'Read the verse slowly. Before you go in, say it once more, then pray: “Help me notice them more than myself.”',
+          'Fear of judgement can make every meeting feel like a test of your worth. The psalmist praises God for how he was made, without waiting for anyone’s approval. You can walk in as someone already known.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'health-worry',
+    label: 'I’m scared something is wrong with my body',
+    positive: 'I can care for my body without watching it all day',
+    thought: 'A sensation isn’t a diagnosis. I can get real symptoms checked properly, and stop checking them over and over.',
+    group: 'Anxious or restless',
+    title: 'Let’s look after you without the spiral.',
+    intro: 'If something is new, severe or getting worse, see a doctor. For chest pain, trouble breathing, fainting or sudden weakness, call 911. These steps are for the worry that keeps going.',
+    steps: [
+      {
+        title: 'Stop searching for tonight.',
+        body: 'Close the tabs. Searching symptoms tends to turn up the frightening answers first.',
+        from: 'CBT',
+        more: [
+          'Close the search and health forums. If a question still matters tomorrow, write it down for a doctor or nurse. If you catch yourself reaching to search again, put the phone in another room for half an hour.',
+          'Each search promises certainty and usually delivers one more thing to fear. The relief, when there is any, is short, so you search again. Stopping breaks that loop.',
+        ],
+      },
+      {
+        title: 'Leave the spot alone.',
+        body: 'Don’t press, measure or check it again for the next hour.',
+        from: 'CBT',
+        more: [
+          'Notice what you keep checking: pulse, a lump, your breathing, the mirror. Delay the next check by an hour, then longer. If a doctor has asked you to monitor something, do that as often as they said and no more.',
+          'Pressing and checking can make a spot sore or a heartbeat more noticeable, which then looks like proof. Attention also turns up ordinary sensations you’d otherwise miss. Checking less lets the alarm quiet down.',
+        ],
+      },
+      {
+        title: 'List other explanations.',
+        top: true,
+        body: 'What else could cause this? Poor sleep, coffee, tension, hunger, heat, stress. Write them down.',
+        from: 'CBT',
+        more: [
+          'Write the sensation and the illness you fear. Below, list every ordinary cause you can think of. Note what you’ve eaten, how you slept and what has been stressful. You aren’t proving you’re well, only widening the picture.',
+          'Anxiety itself causes real sensations: a fast heart, tight chest, tingling, stomach trouble. Fear picks the worst explanation and stops looking. CBT for health anxiety works on holding more than one.',
+        ],
+      },
+      {
+        title: 'Book one proper check, if you need it.',
+        body: 'Take your list to a doctor once. Ask what would be a reason to come back.',
+        more: [
+          'Write when it started, how often it happens, what makes it better or worse, and what you’re afraid it is. Tell the doctor that you’ve been very worried. A barangay health centre is a place to start.',
+          'One clear check with a plan for when to return is more useful than many rounds of reassurance. Telling the doctor about the worry matters, because health anxiety can be treated too.',
+        ],
+      },
+      {
+        title: 'Rest your body in God’s care.',
+        verse: 'Psalm 55:22',
+        body: 'Give God the fear, and keep the appointment if you made one.',
+        more: [
+          'Put a hand where you feel the fear. Say what you’re afraid of, then say: “I give you this. Help me take good care of what you gave me.” Breathe out slowly.',
+          'Trusting God with your body doesn’t mean ignoring it. Seeing a doctor and praying belong together. The verse invites you to hand over the weight, which checking has never managed to lift.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'world',
     label: 'The world feels hopeless: the economy, the climate',
     positive: 'There is still good to do, and hope in the world',
