@@ -2243,6 +2243,10 @@ export type Item = { title: string; body: string; more: string[]; verse?: string
 // Planet Earth II link is on The Travel Edit, a BBC Studios channel. Awe: Monroy & Keltner, Perspect Psychol Sci 2023;
 // Bai et al., JPSP 2017 (small self). Good-day photos: Speer & Delgado, Nat Hum Behav 2017; Askelund et al., Nat Hum Behav 2019.
 // Laughter: Zhao et al., Complement Ther Clin Pract 2019 (meta-analysis, small trials). Every link was checked live on 2026-12-10; editorial playlists can be retired, so recheck now and then.
+// Items adapted from Sheena's own published notes (rest, habits, experiments, creating, self-talk) lean on:
+// Kross et al., JPSP 2014 (own-name self-talk); Conner et al., J Posit Psychol 2018 (everyday creativity);
+// Milkman et al., Manage Sci 2014 (temptation bundling, effect faded over time); He et al., PLoS One 2020 (phone off
+// before bed, small trial); Lally et al., Eur J Soc Psychol 2010 (habits, about 66 days on average, 18 to an estimated 254).
 const yt = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 const ytm = (list: string) => `https://music.youtube.com/playlist?list=${list}`;
 const spotify = (id: string) => `https://open.spotify.com/playlist/${id}`;
@@ -2372,6 +2376,14 @@ export const library: Group[] = [
               'Rhythm is one of the first things dance movement therapists work with. Slow, repeated movement is how we soothe babies, and it still calms the body in adults. It’s movement you can do with almost no energy, and it reminds your body that it can still move and be comforted.',
             ],
           },
+          {
+            title: 'Turn everything down',
+            body: 'If noise, light or people feel like too much, make the room dim and quiet for ten minutes. Nothing glowing, nothing talking.',
+            more: [
+              'Close the curtains, switch off what you can, and put your phone face down with the sound off. Pull something soft around you. If you can’t control the room, try earphones with nothing playing, a hood, or a few minutes in the bathroom with the light off.',
+              'When you’re worn down, ordinary sounds and lights can feel harsh. Less coming in gives your body a chance to settle. Give it an end, ten or twenty minutes, so it stays a rest and doesn’t turn into hiding away for the day.',
+            ],
+          },
         ],
       },
       {
@@ -2479,12 +2491,28 @@ export const library: Group[] = [
             ],
           },
           {
+            title: 'Pray one short line, slowly',
+            body: '“Lord Jesus Christ, Son of God, have mercy on me.” Say it with your breath, as many times as you like.',
+            more: [
+              'Breathe in on “Lord Jesus Christ, Son of God” and out on “have mercy on me.” Keep it slow and quiet, in your head or under your breath. When your mind wanders, come back to the first word. There’s no number to reach.',
+              'This is the Jesus Prayer, which Orthodox Christians have prayed for centuries, while working, walking or lying awake. It echoes the blind man in Luke 18 who called out to Jesus for mercy, and Jesus stopped for him. Asking for mercy here isn’t calling yourself worthless. It’s asking someone who loves you for help.',
+            ],
+          },
+          {
             title: 'Let yourself rest',
             body: 'Rest isn’t laziness. Jesus told tired people to come away and rest.',
             verse: 'Mark 6:31',
             more: [
               'Choose to rest on purpose, instead of lying there feeling guilty. Give it a time, maybe thirty minutes. Get comfortable, close your eyes or look out of a window, and tell yourself: “I’m allowed to rest now.” When the guilt comes back, say it again.',
               'Depression often brings deep tiredness and guilt about the tiredness, and the guilt makes rest less restful. In Mark 6, Jesus sees his friends worn out, with no time even to eat, and tells them to come away and rest. Rest is something he gives, not something you earn.',
+            ],
+          },
+          {
+            title: 'Ask what kind of tired this is',
+            body: 'Heavy, wired, foggy, peopled-out, lonely? Different kinds of tired need different kinds of rest.',
+            more: [
+              'Pick the closest one. Heavy: water, food, a short nap. Wired: slow breaths out, something warm, no more caffeine. Foggy: an hour without screens, one gentle thing at a time. Peopled-out: time alone, without apologising for it. Lonely: a short message, or sitting near someone. Sad: let yourself cry, or tell someone kind.',
+              'Sleep doesn’t fix every kind of tired, which is why you can lie down for hours and get up no better. Naming what’s missing makes it easier to choose something that helps. If you’ve been exhausted for weeks whatever you do, tell a doctor. Depression can cause it, and so can things like anaemia or thyroid problems.',
             ],
           },
           {
@@ -2701,6 +2729,22 @@ export const library: Group[] = [
               'Compassion-focused therapy uses this to build a kinder inner voice. People who are hard on themselves often find it easier to imagine kindness coming from someone else first. Writing it down gives you something to come back to when the inner critic gets loud.',
             ],
           },
+          {
+            title: 'Talk to yourself by name',
+            body: 'Use your own name, the way a friend would: “Ana, this is hard. You’ve got through hard days before. What’s the next small thing?”',
+            more: [
+              'Say it out loud if you’re alone, or in your head if you’re not. Start with your name, say what’s hard, then say one kind and true thing. Keep the tone warm. If it turns into a scolding, stop and try again as if you were talking to someone you love.',
+              'It feels silly, and it can still help. Research suggests that using your own name instead of “I” makes strong feelings easier to manage. It gives you a little distance from them, and most of us are kinder to other people than to ourselves.',
+            ],
+          },
+          {
+            title: 'Ask what the scrolling is for',
+            body: 'If you’ve been on your phone for hours, ask gently: what was I feeling just before I picked it up?',
+            more: [
+              'Think back to the moment before. Were you bored, lonely, worried, avoiding something? Finish the sentence: “I think I was trying not to feel…” Then ask what that feeling needs. Lonely might need a message to one person. Worried might need the worry written down. If you don’t know, that’s fine. Stand up and get some water.',
+              'Scrolling is often a way to get away from a feeling, not a sign that you’re weak. It works for a minute, which is why it’s hard to stop. Being curious about it helps more than being ashamed of it, because shame is one more feeling to scroll away from.',
+            ],
+          },
         ],
       },
       {
@@ -2905,11 +2949,27 @@ export const library: Group[] = [
             ],
           },
           {
+            title: 'Make something, even badly',
+            body: 'A drawing, a meal, a few lines of writing, a photo, a song. It only has to exist. It doesn’t have to be good.',
+            more: [
+              'Choose whatever needs the least setting up: a pen and the back of a receipt, an egg and some rice, your phone camera. Give it fifteen minutes. Don’t judge it while you’re making it, and don’t show anyone unless you want to.',
+              'Making something gives a restless or painful feeling somewhere to go. When researchers followed people’s days, those who spent time on small creative things tended to feel a bit better the next day. It also leaves you with something that wasn’t there this morning, and you made it.',
+            ],
+          },
+          {
             title: 'Tidy one small surface',
             body: 'One table, one shelf. A small win you can see.',
             more: [
               'Pick one small area: a bedside table, one shelf, the sink. Set a timer for five minutes. Throw away rubbish, put things where they belong, wipe it down. When the timer goes, stop, and look at what you’ve done.',
               'Clutter can feel like a visible reminder of how hard things have been. Clearing one small space gives you a quick, concrete win you see every time you walk past. Keeping it small stops it turning into another overwhelming job.',
+            ],
+          },
+          {
+            title: 'Make a dull task nicer',
+            body: 'Add one good thing to a job you’re putting off: music, a favourite drink, a sunny seat, a friend on the phone.',
+            more: [
+              'Pick the job, then pick the treat that goes with it. Keep them together: this playlist is for dishes, that drink is for paperwork. Start both at the same moment, and do as much as you can bear.',
+              'We put things off mostly because they feel bad, so making them feel a little better works on the real problem. Researchers call this temptation bundling. In one study, people went to the gym more often at first when they could only hear a gripping audiobook there.',
             ],
           },
           {
@@ -3022,6 +3082,14 @@ export const library: Group[] = [
               'Interpersonal therapy looks at how depression connects with big life changes and relationships. Naming the change helps the feeling make sense, and talking through grief or change helps you move through it instead of staying stuck.',
             ],
           },
+          {
+            title: 'Call it an experiment',
+            body: 'If a choice feels too heavy, don’t decide forever. Try one option for a week or two, then see how it went.',
+            more: [
+              'Write it down as a trial: “For two weeks I’ll walk before breakfast, then I’ll look at how I feel.” Put the end date in your calendar. When it comes, ask what helped, what didn’t, and whether to keep it, change it or drop it.',
+              'Depression makes choices feel huge and mistakes feel permanent. A trial has an end, so there’s less to get wrong, and you learn something either way. Keep this for things you can undo. Talk to your doctor before you change or stop any medicine, and let big, permanent decisions wait until you’re steadier if you can.',
+            ],
+          },
         ],
       },
     ],
@@ -3046,12 +3114,28 @@ export const library: Group[] = [
             ],
           },
           {
+            title: 'Give your phone its own place to sleep',
+            body: 'Charge it across the room or just outside the door, so it isn’t the last thing you see at night or the first thing in the morning.',
+            more: [
+              'Pick the spot today and leave the charger there. If the phone is your alarm, across the room works well, because you have to get up to turn it off. Keep the ringer on. If your nights can get dark and you might need to call someone, keep it close enough to reach.',
+              'A phone in bed keeps your mind busy at night and can swallow the first hour of the day. In a small trial of people who slept badly, those who stayed off their phones for the half hour before bed fell asleep sooner, slept longer and felt a bit better.',
+            ],
+          },
+          {
             title: 'Look after the basics',
             body: 'Treat any illness, eat regular meals, go easy on alcohol and caffeine, keep your sleep steady and move a little each day. A run-down body makes every feeling harder to handle.',
             from: 'DBT',
             more: [
               'Pick one area this week: see a doctor about an illness you’ve been ignoring, eat three times a day, cut back on alcohol or caffeine, go to bed and get up at the same times, or walk for ten minutes a day. Add another area the following week.',
               'DBT calls these PLEASE skills, and they lower what it calls emotional vulnerability. When you’re ill, hungry, tired or hungover, every feeling hits harder and every skill is harder to use. Looking after your body gives your mind a steadier base.',
+            ],
+          },
+          {
+            title: 'Grow one tiny habit',
+            body: 'Tie something very small to something you already do. After I brush my teeth, I open the curtains.',
+            more: [
+              'Choose the cue first: a meal, a doorway, brushing your teeth. Then make the new thing so small it’s hard to refuse: one stretch, one line of a psalm, one glass of water. Follow it with something you like, such as tea or a song. Add nothing else until it feels ordinary.',
+              'Habits grow from a cue, a small action and a reward, not from willpower. In one study it took about 66 days on average for a habit to feel automatic, and for some people much longer, so slow is normal. Missing one day made little difference. If you miss more, just start again at the next cue.',
             ],
           },
           {
