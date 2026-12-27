@@ -1,6 +1,5 @@
 ---
 // The distress scale as a thermometer, 10 at the top, with the skill to use beside each band of numbers.
-import More from '../More.astro';
 import { distressBands, distressSkills } from '../../data/content';
 const skill = (id: string) => distressSkills.find((s) => s.id === id)!;
 
@@ -52,16 +51,12 @@ const face = (n: number) => {
 
 <div class="skills">
   <h3>What each skill is</h3>
-  <ul class="items">
+  <ul>
     {distressSkills.map((s) => (
-      <li id={s.id}>
+      <li class="skill" id={s.id}>
         <h4>{s.name}</h4>
         <p>{s.body}</p>
-        {s.letters && (
-          <More about={s.name}>
-            <ul class="letters">{s.letters.map(([l, t]) => <li><b aria-hidden="true">{l}</b><span>{t}</span></li>)}</ul>
-          </More>
-        )}
+        {s.letters && <ul class="letters">{s.letters.map(([l, t]) => <li><b aria-hidden="true">{l}</b><span>{t}</span></li>)}</ul>}
         {s.link && <p><a class="link" href={s.link.href}>{s.link.label}</a></p>}
       </li>
     ))}

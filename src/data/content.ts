@@ -3253,9 +3253,9 @@ export const readings: { title: string; passages: { ref: string; href: string }[
   },
 ];
 
-// Charts page (/charts/): DBT skills as pictures. The drawings are in src/components/charts/; short labels that sit
-// inside a drawing are written there, and everything else is here. Each chart needs a row in `charts`.
-export const charts = [
+// Graphics page (/graphics/): DBT skills as pictures. The drawings are in src/components/graphics/; short labels that sit
+// inside a drawing are written there, and everything else is here. Each one needs a row in `graphics`.
+export const graphics = [
   { id: 'wise-mind', kind: 'Mindfulness', title: 'Wise mind', line: 'Your thinking and your feelings are both telling you something. Wise mind is where you listen to both.' },
   { id: 'distress-scale', kind: 'Distress tolerance', title: 'Distress scale', line: 'Find the number closest to how you feel, then try the skill beside it.' },
   { id: 'urge-surfing', kind: 'Mindfulness', title: 'Urge surfing', line: 'A way to get through an urge in your body or your feelings without acting on it.' },
@@ -3318,7 +3318,7 @@ export const distressSkills: { id: string; name: string; short: string; body: st
     id: 'stop-skill', name: 'STOP', short: 'STOP',
     body: 'Pause before you act on the feeling.',
     letters: [['S', 'Stop'], ['T', 'Take a step back'], ['O', 'Observe'], ['P', 'Proceed mindfully']],
-    link: { href: '#stop', label: 'See the STOP chart' },
+    link: { href: '#stop', label: 'See the STOP graphic' },
   },
   {
     id: 'tipp', name: 'TIPP', short: 'TIPP',

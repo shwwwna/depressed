@@ -1,4 +1,4 @@
-/* Charts page (/charts/). The colours below are only for the drawings; each has a light and a dark value,
+/* Graphics page (/graphics/). The colours below are only for the drawings; each has a light and a dark value,
    picked by the color-scheme set in tokens.css. Text on them is always ink, never the colour itself. */
 :root {
   --c-line: oklch(24% 0.02 300); /* outlines and faces, on the coloured fills in both themes */
@@ -72,10 +72,14 @@
 .scale__band:not(:last-child) .scale__skill::after { content: ""; position: absolute; left: 50%; bottom: -5px; z-index: 1; width: 10px; height: 10px; border: solid var(--c-rose); border-width: 0 2px 2px 0; transform: translate(-50%, -2px) rotate(45deg); }
 .skills { margin-top: var(--space-xl); }
 .skills > h3, .how > h3 { margin-bottom: var(--space-md); font-size: var(--text-xl); }
-.items > li:target { padding-inline: var(--space-md); margin-inline: calc(-1 * var(--space-md)); border-radius: var(--radius-part); background: var(--color-paper-2); }
-.letters { display: grid; gap: var(--space-2xs); margin: 0; padding: 0; list-style: none; }
-.letters li { display: grid; grid-template-columns: 1.5em minmax(0, 1fr); color: var(--color-muted); }
-.letters b { font-weight: 500; color: var(--color-ink); }
+.skills > ul { columns: 2; column-gap: var(--space-md); margin: 0; padding: 0; list-style: none; }
+.skill { break-inside: avoid; margin-bottom: var(--space-md); padding: var(--space-lg); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: linear-gradient(var(--panel-top), var(--panel-bottom)); box-shadow: var(--edge-light); }
+.skill:target { border-color: var(--c-rose); box-shadow: inset 0 0 0 1px var(--c-rose); }
+.skill h4 { margin: 0; font: 400 var(--text-xl)/1.2 var(--font-display); letter-spacing: -0.02em; }
+.skill > p { margin-top: var(--space-xs); color: var(--color-muted); }
+.letters { display: grid; gap: var(--space-xs); margin: var(--space-md) 0; padding: 0; list-style: none; }
+.letters li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: var(--space-sm); align-items: center; font-size: var(--text-sm); line-height: 1.35; color: var(--color-ink-2); }
+.letters b { display: grid; place-items: center; height: 36px; border-radius: var(--radius-part); background: var(--c-rose-soft); font-size: var(--text-lg); font-weight: 500; line-height: 1; color: var(--color-ink); }
 
 /* Urge surfing */
 .tips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); margin: var(--space-xl) 0 0; padding: 0; list-style: none; }
@@ -120,6 +124,7 @@
 .barriers__tip .link { text-decoration-color: currentColor; }
 
 @media (max-width: 40rem) {
+  .skills > ul { columns: 1; }
   .chart { padding: var(--space-lg) var(--space-sm); }
   .minds { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); padding-inline: var(--space-xs); }
   .stages { padding-inline: var(--space-xs); }
@@ -150,7 +155,7 @@
 }
 
 @media print {
-  .chart, .tips, .how, .skills .items > li, .barriers > li { break-inside: avoid; }
+  .chart, .tips, .how, .skill, .barriers > li { break-inside: avoid; }
   .chart-part__line, .chart-part > h2, .chart-part__kind { break-after: avoid; }
   .chart, .chart * { print-color-adjust: exact; }
 }
