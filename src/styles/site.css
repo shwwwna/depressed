@@ -334,10 +334,10 @@ html:not(.js) .toc-open { display: none; }
   .bar[data-folded] .nav li:not(.nav__help) { display: none; }
 }
 @media (max-width: 26rem) { .nav a { padding: 0 var(--space-2xs); font-size: 0.8125rem; } .nav { margin-inline: calc(-1 * var(--space-2xs)); } }
-/* Very narrow or zoomed in: the links wrap to a third row instead of being cut off */
-@media (max-width: 22.4rem) {
+/* Phones: the six links sit in two rows of three instead of being cut off */
+@media (max-width: 31.5rem) {
   html { scroll-padding-top: 164px; }
-  .nav { flex-wrap: wrap; justify-content: flex-start; column-gap: var(--space-xs); }
+  .nav { display: grid; grid-template-columns: repeat(3, auto); }
   .bar ~ main .sky { padding-top: 160px; }
 }
 

@@ -1,0 +1,26 @@
+---
+// Five barriers, each on its own road sign, with what helps under it.
+import { barriers } from '../../data/content';
+---
+<figure class="chart">
+  <div class="tape" aria-hidden="true"></div>
+  <ol class="barriers">
+    {barriers.map((b, i) => (
+      <li>
+        <svg viewBox="0 0 80 88" aria-hidden="true" stroke-linejoin="round">
+          {i === 0 && <><path d="M40 52v34" stroke="var(--c-steel)" stroke-width="5" stroke-linecap="round" /><path d="M27 4h26l18 18v26L53 66H27L9 48V22z" fill="var(--c-plum-fill)" /><path d="M29 9h22l15 15v22L51 61H29L14 46V24z" fill="none" stroke="var(--c-on-fill)" stroke-width="1.5" /></>}
+          {i === 1 && <><path d="M36 6h8l20 66H16z" fill="var(--c-gold)" /><path d="M29.1 29h21.800l7.3 24H21.800z" fill="var(--c-foam)" /><path d="M8 72h64v9H8z" fill="var(--c-gold)" /></>}
+          {i === 2 && <><path d="M20 20v64M60 20v64" stroke="var(--c-steel)" stroke-width="6" /><circle cx="20" cy="12" r="7" fill="var(--c-gold)" /><circle cx="60" cy="12" r="7" fill="var(--c-gold)" /><rect x="4" y="24" width="72" height="42" rx="3" fill="var(--c-foam)" /><path d="M4 34L14 24h12L4 46zM38 24h12L36 38H24zM62 24h12L60 38H48zM4 66l12-12h12L16 66zM40 54h12L40 66H28zM64 54h12L64 66H52z" fill="var(--c-rose-stripe)" /></>}
+          {i === 3 && <><path d="M22 12L8 84h10l14-60z" fill="var(--c-steel)" /><path d="M22 10h42l10 74h-8l-1-8H29l-1 8h-8z" fill="var(--c-board)" /><path d="M23 18h42l1 8H22z" fill="var(--c-rose-stripe)" /><path d="M20 66h52l1 6H20z" fill="var(--c-rose-stripe)" /></>}
+          {i === 4 && <><path d="M16 60v26M64 60v26" stroke="var(--c-steel)" stroke-width="5" /><rect x="4" y="12" width="72" height="54" rx="3" fill="var(--c-gold)" /><path d="M4 20l8-8h12l-8 8zM28 20l8-8h12l-8 8zM52 20l8-8h12l-8 8zM4 66l8-8h12l-8 8zM28 66l8-8h12l-8 8zM52 66l8-8h12l-8 8z" fill="var(--c-rose-stripe)" /></>}
+          <text x={i === 3 ? 45 : 40} y={[46, 50, 55, 56, 50][i]} style={i === 1 && "font-size: 24px"} text-anchor="middle" fill={i === 0 ? 'var(--c-on-fill)' : 'var(--c-line)'}>{i + 1}</text>
+        </svg>
+        <div>
+          <h3>{b.name}</h3>
+          <p>{b.body}</p>
+          <p class="barriers__tip"><strong>What helps:</strong> {b.tip} {b.link && <a class="link" href={b.link.href}>{b.link.label}</a>}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</figure>

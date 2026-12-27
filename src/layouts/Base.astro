@@ -6,13 +6,14 @@ import { Picture } from 'astro:assets';
 // Dawn over a sea of clouds, from pexels.com/photo/13258030 (Pexels licence: free to use, no credit required).
 import skyPhoto from '../assets/sky-dawn.jpg';
 
-interface Props { title: string; description: string; current?: 'feel' | 'try' | 'method' | 'read' | 'plan' | 'help' }
+interface Props { title: string; description: string; current?: 'feel' | 'try' | 'method' | 'read' | 'graphics' | 'plan' | 'help' }
 const { title, description, current } = Astro.props;
 const nav = [
   { id: 'feel', href: '/', label: 'Feelings' },
   { id: 'try', href: '/things-to-try/', label: 'Things to try' },
   { id: 'method', href: '/things-to-try/by-method/', label: 'Methods' },
   { id: 'read', href: '/readings/', label: 'Readings' },
+  { id: 'graphics', href: '/graphics/', label: 'Graphics' },
   { id: 'plan', href: '/plan/', label: 'Safety plan' },
 ];
 // "page" on the linked page itself, "true" on pages under it (a feeling's steps).

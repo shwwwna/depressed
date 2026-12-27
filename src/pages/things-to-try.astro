@@ -39,6 +39,7 @@ import { anchor } from '../utils/anchor';
       </section>
     ))}
 
+    <p class="aside">Easier to look than to read? <a class="link" href="/graphics/">See the graphics</a>.</p>
     <p class="aside list-end">Want one step at a time instead? <a class="link" href="/">Pick how it feels right now</a>.</p>
   </div>
   <Toc entries={library.map((g) => ({ id: g.slug, label: g.name, items: g.sections.flatMap((s) => s.items).map((it) => ({ id: anchor(it.title), label: it.title })) }))} />

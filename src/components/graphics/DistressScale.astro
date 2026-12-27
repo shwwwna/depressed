@@ -1,0 +1,64 @@
+---
+// The distress scale as a thermometer, 10 at the top, with the skill to use beside each band of numbers.
+import { distressBands, distressSkills } from '../../data/content';
+const skill = (id: string) => distressSkills.find((s) => s.id === id)!;
+
+// A face for each number: the mouth goes from a deep frown to a smile, and the brows from pinched to gone.
+const face = (n: number) => {
+  const bend = (5 - n) * 1.5; // below zero frowns
+  const mid = 21.5 - bend / 4;
+  return {
+    mouth: `M10.5 ${mid}Q16 ${mid + bend} 21.5 ${mid}`,
+    brows: n >= 6 ? `M8.5 ${11.5 - (n - 5) * 0.45}L13 ${11.5 + (n - 6) * 0.35}M23.5 ${11.5 - (n - 5) * 0.45}L19 ${11.5 + (n - 6) * 0.35}` : '',
+    shut: n <= 2,
+    open: n >= 9,
+  };
+};
+---
+<figure class="chart">
+  <div class="scale">
+    <p class="scale__head" aria-hidden="true"><span>How it feels</span><span>Skill to use</span></p>
+    {distressBands.map((b) => (
+      <section class="scale__band" aria-label={`${b.levels.map((l) => l.n).join(' and ')} out of 10`}>
+        <ol class="scale__levels" reversed start={b.levels[0].n}>
+          {b.levels.map((l) => {
+            const f = face(l.n);
+            return (
+              <li style={`--level: var(--d-${l.n})`} data-n={l.n}>
+                <svg class="scale__face" viewBox="0 0 32 32" aria-hidden="true">
+                  <circle cx="16" cy="16" r="15" fill="var(--level)" />
+                  <g fill="none" stroke="var(--c-line)" stroke-width="1.8" stroke-linecap="round">
+                    {f.brows && <path d={f.brows} />}
+                    {f.shut ? <path d="M8.5 14q2 2 4 0M19.5 14q2 2 4 0" /> : <path d="M11 14.8v.4M21 14.8v.4" stroke-width="3" />}
+                    {f.open ? <ellipse cx="16" cy="22.5" rx="3.6" ry={l.n === 10 ? 4 : 2.6} fill="var(--c-line)" stroke="none" /> : <path d={f.mouth} />}
+                  </g>
+                </svg>
+                <span class="scale__tube" aria-hidden="true"></span>
+                <span class="scale__n">{l.n}</span>
+                <p><strong>{l.name}.</strong> {l.body}</p>
+              </li>
+            );
+          })}
+        </ol>
+        <p class="scale__skill">
+          <span class="visually-hidden">Skill to use: </span>
+          {b.skills.map((id) => <a href={`#${id}`}>{skill(id).short}</a>)}
+        </p>
+      </section>
+    ))}
+  </div>
+</figure>
+
+<div class="skills">
+  <h3>What each skill is</h3>
+  <ul>
+    {distressSkills.map((s) => (
+      <li class="skill" id={s.id}>
+        <h4>{s.name}</h4>
+        <p>{s.body}</p>
+        {s.letters && <ul class="letters">{s.letters.map(([l, t]) => <li><b aria-hidden="true">{l}</b><span>{t}</span></li>)}</ul>}
+        {s.link && <p><a class="link" href={s.link.href}>{s.link.label}</a></p>}
+      </li>
+    ))}
+  </ul>
+</div>
