@@ -3252,3 +3252,140 @@ export const readings: { title: string; passages: { ref: string; href: string }[
     ],
   },
 ];
+
+// Charts page (/charts/): DBT skills as pictures. The drawings are in src/components/charts/; short labels that sit
+// inside a drawing are written there, and everything else is here. Each chart needs a row in `charts`.
+export const charts = [
+  { id: 'wise-mind', kind: 'Mindfulness', title: 'Wise mind', line: 'Your thinking and your feelings are both telling you something. Wise mind is where you listen to both.' },
+  { id: 'distress-scale', kind: 'Distress tolerance', title: 'Distress scale', line: 'Find the number closest to how you feel, then try the skill beside it.' },
+  { id: 'urge-surfing', kind: 'Mindfulness', title: 'Urge surfing', line: 'A way to get through an urge in your body or your feelings without acting on it.' },
+  { id: 'stop', kind: 'Distress tolerance', title: 'STOP', line: 'Four things to do in a crisis, before you do anything else.' },
+  { id: 'barriers', kind: 'Interpersonal effectiveness', title: 'Five things that get in the way with people', line: 'Why it can be hard to ask for what you need or say no, and what helps.' },
+] as const;
+
+export const minds = [
+  { id: 'rational', name: 'Rational mind', body: 'Ruled by thinking, facts and logic.' },
+  { id: 'wise', name: 'Wise mind', body: 'Your inner wisdom. It brings the other two together.' },
+  { id: 'emotional', name: 'Emotional mind', body: 'Ruled by feelings and urges.' },
+] as const;
+
+// The distress scale (SUDS), highest first, in bands that share a skill. `skills` are ids in `distressSkills`.
+export const distressBands: { skills: string[]; levels: { n: number; name: string; body: string }[] }[] = [
+  {
+    skills: ['stop-skill', 'tipp'],
+    levels: [
+      { n: 10, name: 'Extreme distress', body: 'Out of control. You can’t function or think clearly, only react.' },
+      { n: 9, name: 'High to extreme', body: 'Losing control of your emotions. You feel desperate and could make a choice you’d regret.' },
+    ],
+  },
+  {
+    skills: ['accepts'],
+    levels: [
+      { n: 8, name: 'High distress', body: 'Very uncomfortable feelings that you can’t bear for long.' },
+      { n: 7, name: 'Moderately high', body: 'Tense and losing focus. Staying in control is hard.' },
+    ],
+  },
+  {
+    skills: ['self-soothing'],
+    levels: [
+      { n: 6, name: 'Moderate to strong', body: 'Bad enough that you feel something should be done.' },
+      { n: 5, name: 'Moderate distress', body: 'Uncomfortable, but you can manage it with effort.' },
+    ],
+  },
+  {
+    skills: ['improve'],
+    levels: [{ n: 4, name: 'Mild to moderate', body: 'You can still function, but the feeling is harder to ignore.' }],
+  },
+  {
+    skills: ['pros-and-cons'],
+    levels: [
+      { n: 3, name: 'Mild distress', body: 'Slightly worried, but you can still focus.' },
+      { n: 2, name: 'Minimal distress', body: 'A little upset. You only notice it if you think about it.' },
+    ],
+  },
+  {
+    skills: ['radical-acceptance'],
+    levels: [
+      { n: 1, name: 'No acute distress', body: 'Alert, focused and calm.' },
+      { n: 0, name: 'No distress at all', body: 'Completely relaxed and at peace.' },
+    ],
+  },
+];
+
+// `letters` spells out a skill named by its initials. `link` goes to the fuller version elsewhere on the site.
+export const distressSkills: { id: string; name: string; short: string; body: string; letters?: [string, string][]; link?: { href: string; label: string } }[] = [
+  {
+    id: 'stop-skill', name: 'STOP', short: 'STOP',
+    body: 'Pause before you act on the feeling.',
+    letters: [['S', 'Stop'], ['T', 'Take a step back'], ['O', 'Observe'], ['P', 'Proceed mindfully']],
+    link: { href: '#stop', label: 'See the STOP chart' },
+  },
+  {
+    id: 'tipp', name: 'TIPP', short: 'TIPP',
+    body: 'Calm your body fast, when the feeling is too strong to think. Skip the cold water and hard exercise if you have a heart condition or an eating disorder.',
+    letters: [['T', 'Temperature: cold water on your face'], ['I', 'Intense exercise, for a few minutes'], ['P', 'Paced breathing, with a longer breath out'], ['P', 'Paired muscle relaxation: tense, then let go as you breathe out']],
+    link: { href: '/things-to-try/#cool-a-spike-down-fast', label: 'How to use cold water' },
+  },
+  {
+    id: 'accepts', name: 'Distract with ACCEPTS', short: 'Distract with ACCEPTS',
+    body: 'Give your mind something else to hold while the wave passes.',
+    letters: [['A', 'Activities'], ['C', 'Contributing: help someone'], ['C', 'Comparisons: a time you got through something hard'], ['E', 'Emotions: watch or hear something that brings a different one'], ['P', 'Pushing away: set the problem aside for now'], ['T', 'Thoughts: count, read, do a puzzle'], ['S', 'Sensations: something cold, sour or loud']],
+    link: { href: '/things-to-try/#distract-yourself-on-purpose', label: 'How to distract yourself on purpose' },
+  },
+  {
+    id: 'self-soothing', name: 'Self-soothing', short: 'Self-soothing',
+    body: 'Be kind to each of your senses: something gentle to see, hear, smell, taste and touch.',
+    link: { href: '/things-to-try/#comfort-your-five-senses', label: 'How to comfort your five senses' },
+  },
+  {
+    id: 'improve', name: 'IMPROVE the moment', short: 'IMPROVE',
+    body: 'Make a moment you can’t change a little easier to be in.',
+    letters: [['I', 'Imagery: picture a calm place'], ['M', 'Meaning: look for any in this'], ['P', 'Prayer'], ['R', 'Relaxation'], ['O', 'One thing at a time'], ['V', 'Vacation: a short break'], ['E', 'Encouragement: be on your own side']],
+    link: { href: '/things-to-try/#make-the-moment-a-little-better', label: 'How to make the moment better' },
+  },
+  {
+    id: 'pros-and-cons', name: 'Pros and cons', short: 'Pros and cons',
+    body: 'Write down what’s good and bad about acting on the urge, then what’s good and bad about not acting on it. Do it while you’re calm, and keep the list for when you’re not.',
+  },
+  {
+    id: 'radical-acceptance', name: 'Radical acceptance', short: 'Radical acceptance',
+    body: 'Let what has already happened be real, without approving of it or giving up. Fighting it adds more pain on top.',
+    link: { href: '/things-to-try/#soften-your-face-and-open-your-hands', label: 'Start with your face and hands' },
+  },
+];
+
+export const urgeTips = [
+  { id: 'happen', body: 'Urges and cravings happen to everyone. You can’t get rid of them.' },
+  { id: 'learn', body: 'You can learn to accept them, and ride them out without giving in.' },
+  { id: 'judge', body: 'Don’t judge yourself or feel guilty for having one.' },
+  { id: 'temporary', body: 'It’s temporary. It will pass on its own.' },
+] as const;
+
+export const urgeStages = [
+  { name: 'Trigger', body: 'Something sets the urge off, around you or inside you.' },
+  { name: 'Rise', body: 'The urge gets stronger.' },
+  { name: 'Peak', body: 'It’s as strong as it will get.' },
+  { name: 'Fall', body: 'It loses strength and fades on its own.' },
+];
+
+export const urgeSteps = [
+  'Notice that you’re having an urge.',
+  'Notice your thoughts and feelings, and where in your body you feel it.',
+  'Use your breath as a surfboard. Waves rise and fall, and your breath keeps you upright until this one reaches the shore.',
+  'Go on with your day once the urge has dropped to a level you can manage.',
+];
+
+export const stopSteps = [
+  { id: 's', name: 'Stop', body: 'Freeze. Don’t move a muscle. Your emotions may push you to act without thinking, so don’t just react. Stay in control.' },
+  { id: 't', name: 'Take a step back', body: 'Take a break. Let go. Take a deep breath. Don’t let the feeling make you act on impulse.' },
+  { id: 'o', name: 'Observe', body: 'Notice what’s going on inside and outside you. What’s the situation? What are you thinking and feeling?' },
+  { id: 'p', name: 'Proceed mindfully', body: 'Use wise mind to decide what to do next. Think about:', consider: ['Your goals', 'Your thoughts and feelings', 'The situation', 'Other people’s thoughts and feelings'] },
+] as const;
+
+export const barriers: { name: string; body: string; tip: string; link?: { href: string; label: string } }[] = [
+  { name: 'Worry thoughts', body: 'You know what to say or do, but worry holds you back from doing it.', tip: 'Answer the worry back, use a skill that calms it, or talk it over with someone you trust.' },
+  { name: 'Emotions', body: 'You have the skills, but your feelings get in the way.', tip: 'Notice your breath and find your wise mind. Try paced breathing or one of the distress skills.', link: { href: '#wise-mind', label: 'See wise mind' } },
+  { name: 'Not having the skills yet', body: 'You don’t know what to say or do. People sometimes mistake this for not trying.', tip: 'Watch how others do it, then practise asking for what you need.', link: { href: '/things-to-try/#ask-for-what-you-need', label: 'How to ask for what you need' } },
+  { name: 'Your surroundings', body: 'You have the skills, but the place you’re in, or the people in it, make it hard.', tip: 'Practise radical acceptance.', link: { href: '#radical-acceptance', label: 'What radical acceptance is' } },
+  { name: 'Not being able to decide', body: 'You have the skills, but you can’t decide what to do or what you really want.', tip: 'List the pros and cons of asking or saying no. Then get quiet, and see what your wise mind says.', link: { href: '#pros-and-cons', label: 'How to use pros and cons' } },
+];

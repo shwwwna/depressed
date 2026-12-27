@@ -1,0 +1,26 @@
+---
+// STOP: four squares around a stop sign (one column with the sign on top on narrow screens).
+import { stopSteps } from '../../data/content';
+---
+<figure class="chart stop">
+  <svg class="stop__sign" viewBox="0 0 120 120" aria-hidden="true">
+    <path d="M37 4h46l33 33v46l-33 33H37L4 83V37z" fill="var(--c-plum-fill)" />
+    <path d="M40 11h40l29 29v40l-29 29H40L11 80V40z" fill="none" stroke="var(--c-on-fill)" stroke-width="2.5" />
+    <text x="60" y="70" text-anchor="middle">STOP</text>
+  </svg>
+  <ol class="stop__steps">
+    {stopSteps.map((s) => (
+      <li data-step={s.id}>
+        <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+          {s.id === 's' && <><path d="M22 6h20l14 17-7 27-17 8-17-8-7-27z" fill="var(--c-sea-soft)" stroke="var(--c-sea-ink)" /><path d="M24 44V28a3 3 0 0 1 6 0v-6a3 3 0 0 1 6 0v6a3 3 0 0 1 6 0v11c0 6-4 9-9 9s-7-1-9-4z" fill="var(--c-paper)" stroke="var(--c-sea-ink)" stroke-width="2.5" /></>}
+          {s.id === 't' && <><circle cx="32" cy="34" r="22" fill="var(--c-sage-soft)" stroke="var(--c-sage)" /><path d="M32 22v12l8 5M27 6h10M32 6v6" stroke="var(--c-sage)" /></>}
+          {s.id === 'o' && <><path d="M41 41l15 15" stroke="var(--c-gold-ink)" stroke-width="6" /><circle cx="27" cy="27" r="20" fill="var(--c-gold-soft)" stroke="var(--c-gold-ink)" /><path d="M14 27q13-13 26 0q-13 13-26 0z" fill="var(--c-paper)" stroke="var(--c-gold-ink)" stroke-width="2.5" /><circle cx="27" cy="27" r="3.5" fill="var(--c-gold-ink)" stroke="none" /></>}
+          {s.id === 'p' && <><circle cx="32" cy="32" r="26" fill="var(--c-rose-soft)" stroke="var(--c-rose)" /><path d="M20 32h23M34 22l10 10-10 10" stroke="var(--c-rose)" stroke-width="4" /></>}
+        </svg>
+        <h3>{s.name}</h3>
+        <p>{s.body}</p>
+        {'consider' in s && <ul>{s.consider.map((c) => <li>{c}</li>)}</ul>}
+      </li>
+    ))}
+  </ol>
+</figure>

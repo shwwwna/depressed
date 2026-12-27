@@ -1,0 +1,51 @@
+---
+// An urge as a wave: how strong it is over time, from trigger to fall, with someone surfing it.
+import Breathe from '../Breathe.astro';
+import { urgeTips, urgeStages, urgeSteps } from '../../data/content';
+---
+<ul class="tips">
+  {urgeTips.map((t) => (
+    <li>
+      <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        {t.id === 'happen' && <><path d="M32 6a25 25 0 1 1-13 46.4L6 57l5.2-12A25 25 0 0 1 32 6z" fill="var(--c-sage-soft)" /><path d="M32 19v16M32 43v.5" stroke="var(--c-plum)" stroke-width="5" /></>}
+        {t.id === 'learn' && <><circle cx="32" cy="32" r="26" fill="var(--c-sea-soft)" /><path d="M32 25c-4-4-10-5-16-4v21c6-1 12 0 16 4c4-4 10-5 16-4V21c-6-1-12 0-16 4zM32 25v21" fill="var(--c-paper)" stroke="var(--c-plum)" stroke-width="3" /></>}
+        {t.id === 'judge' && <><circle cx="32" cy="32" r="26" fill="var(--c-rose-soft)" /><path d="M22 22l20 20M42 22L22 42" stroke="var(--c-rose)" stroke-width="5" /></>}
+        {t.id === 'temporary' && <><circle cx="32" cy="32" r="26" fill="var(--c-gold-soft)" /><path d="M22 17h20M22 47h20M25 17c0 9 14 10 14 15s-14 6-14 15M39 17c0 9-14 10-14 15s14 6 14 15" stroke="var(--c-plum)" stroke-width="3" /></>}
+      </svg>
+      <p>{t.body}</p>
+    </li>
+  ))}
+</ul>
+
+<figure class="chart">
+  <svg class="wave" viewBox="0 0 360 236" role="img" aria-label="A line showing how strong an urge is over time. It starts low at the trigger, rises, peaks, then falls back to where it began. Under it is a breaking wave with a small figure surfing it.">
+    <defs>
+      <marker id="wave-tip" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1l7 4-7 4" fill="none" stroke="var(--c-plum)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></marker>
+      <marker id="axis-tip" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1l7 4-7 4" fill="none" stroke="var(--color-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></marker>
+    </defs>
+    <path fill="var(--c-sea)" d="M29 208V180C78 180 98 168 118 134C142 92 166 66 206 66C246 66 272 88 268 124C262 112 252 104 240 108C222 112 210 128 212 150C214 170 232 180 258 180C288 180 300 186 340 181V208Z" />
+    <path fill="none" stroke="var(--c-foam)" stroke-width="3" stroke-linecap="round" d="M268 124C262 112 252 104 240 108C222 112 210 128 212 150M134 134C152 104 170 84 200 80M52 194c10-5 18-5 28 0s18 5 28 0M128 194c10-5 18-5 28 0s18 5 28 0M286 196c8-4 14-4 22 0" />
+    <g fill="var(--c-sea)"><circle cx="262" cy="140" r="3.2" /><circle cx="252" cy="126" r="2.4" /><circle cx="272" cy="150" r="2" /></g>
+    <g class="surfer">
+      <path d="M214 183q26 9 52-3q-22-2-52 3z" fill="var(--c-gold)" stroke="var(--c-line)" stroke-width="1.5" stroke-linejoin="round" />
+      <g fill="none" stroke="var(--c-limb)" stroke-width="2.2" stroke-linecap="round"><path d="M235 171l-3 11M245 171l4 10M228 158l-9-7M252 158l9-6" /></g>
+      <circle cx="240" cy="159" r="13" fill="var(--c-rose-fill)" stroke="var(--c-line)" stroke-width="1.5" />
+      <g fill="none" stroke="var(--c-line)" stroke-width="1.8" stroke-linecap="round"><path d="M235.5 157v.5M244.5 157v.5" stroke-width="2.8" /><path d="M235.5 163q4.5 4 9 0" /></g>
+    </g>
+    <g fill="none" stroke="var(--c-plum)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#wave-tip)">
+      <path d="M38 166C68 165 84 158 100 132" /><path d="M103 126C124 84 150 48 196 46" /><path d="M203 46C250 46 276 66 288 108" /><path d="M290 115C298 150 308 166 342 167" />
+    </g>
+    <g fill="none" stroke="var(--color-muted)" stroke-width="1.5" marker-end="url(#axis-tip)"><path d="M28 209V14" /><path d="M28 209H350" /></g>
+    <g class="wave__label"><text x="36" y="137">Trigger</text><text x="112" y="82" text-anchor="end">Rise</text><text x="200" y="34" text-anchor="middle">Peak</text><text x="302" y="104">Fall</text></g>
+    <g class="wave__axis"><text x="190" y="228" text-anchor="middle">Time</text><text transform="translate(16 112) rotate(-90)" text-anchor="middle">How strong the urge is</text></g>
+  </svg>
+  <dl class="stages">
+    {urgeStages.map((s) => <div><dt>{s.name}</dt><dd>{s.body}</dd></div>)}
+  </dl>
+</figure>
+
+<div class="how">
+  <h3>How to surf it</h3>
+  <ol>{urgeSteps.map((s) => <li>{s}</li>)}</ol>
+  <Breathe />
+</div>

@@ -1,0 +1,27 @@
+---
+// Two overlapping circles: rational mind and emotional mind, with wise mind where they meet.
+import { minds } from '../../data/content';
+---
+<figure class="chart">
+  <svg class="wise" viewBox="0 0 360 232" role="img" aria-label="Two overlapping circles. Rational mind holds past experience, logic, research and statistics. Emotional mind holds feelings, anger, anxiety, sadness, fear and stress. Wise mind is where they overlap: I feel this and I know this, so I will do this.">
+    <circle cx="116" cy="116" r="112" fill="var(--c-sea-soft)" />
+    <circle cx="244" cy="116" r="112" fill="var(--c-rose-soft)" />
+    <path d="M180 24.1a112 112 0 0 1 0 183.8a112 112 0 0 1 0-183.8z" fill="var(--c-plum-soft)" />
+    <g class="wise__name">
+      <text x="68" y="113">Rational</text><text x="68" y="131">mind</text>
+      <text x="180" y="122">Wise mind</text>
+      <text x="292" y="113">Emotional</text><text x="292" y="131">mind</text>
+    </g>
+    <g class="wise__word">
+      <text x="84" y="60">Past experience</text><text x="66" y="82">Logic</text>
+      <text x="66" y="163">Research</text><text x="86" y="185">Statistics</text>
+      <text x="180" y="66">I feel this</text><text x="180" y="82">and I know</text><text x="180" y="98">this,</text>
+      <text x="180" y="150">so I will</text><text x="180" y="166">do this.</text>
+      <text x="262" y="46">Feelings</text><text x="284" y="66">Anger</text><text x="294" y="86">Anxiety</text>
+      <text x="294" y="156">Sadness</text><text x="284" y="176">Fear</text><text x="262" y="196">Stress</text>
+    </g>
+  </svg>
+  <dl class="minds">
+    {minds.map((m) => <div data-mind={m.id}><dt>{m.name}</dt><dd>{m.body}</dd></div>)}
+  </dl>
+</figure>

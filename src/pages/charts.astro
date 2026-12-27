@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Toc from '../components/Toc.astro';
+import WiseMind from '../components/charts/WiseMind.astro';
+import DistressScale from '../components/charts/DistressScale.astro';
+import UrgeSurfing from '../components/charts/UrgeSurfing.astro';
+import Stop from '../components/charts/Stop.astro';
+import Barriers from '../components/charts/Barriers.astro';
+import { charts } from '../data/content';
+import '../styles/charts.css';
+
+const drawings = { 'wise-mind': WiseMind, 'distress-scale': DistressScale, 'urge-surfing': UrgeSurfing, stop: Stop, barriers: Barriers };
+---
+<Base title="Charts" current="try" description="Five DBT skills as simple charts: wise mind, the 0 to 10 distress scale, urge surfing, STOP, and what gets in the way with people.">
+  <Fragment slot="head">
+    <h1>Charts</h1>
+    <p class="lead">Skills from DBT that are easier to see than to read about.</p>
+  </Fragment>
+  <div class="toc-layout">
+  <div class="wrap charts">
+    <p class="plan-now">If you might hurt yourself, leave the charts for later and <a class="link" href="/help/#lines">talk to someone now</a>.</p>
+    {charts.map((c) => {
+      const Drawing = drawings[c.id];
+      return (
+        <section class="chart-part" id={c.id} aria-labelledby={`${c.id}-title`}>
+          <p class="chart-part__kind">{c.kind}</p>
+          <h2 id={`${c.id}-title`}>{c.title}</h2>
+          <p class="chart-part__line">{c.line}</p>
+          <Drawing />
+        </section>
+      );
+    })}
+    <p class="aside list-end">These skills come from <a class="link" href="/about/#methods">dialectical behaviour therapy</a>. Want more like them? <a class="link" href="/things-to-try/by-method/#dbt">See the DBT things to try</a>.</p>
+  </div>
+  <Toc entries={charts.map((c) => ({ id: c.id, label: c.title }))} />
+  </div>
+</Base>
