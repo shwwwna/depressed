@@ -1612,6 +1612,15 @@ export const feelings: Feeling[] = [
     intro: 'You don’t need to feel sure of yourself to start. Small actions, and small promises kept, come first. The feeling follows.',
     steps: [
       {
+        title: 'Doubt the verdict too.',
+        body: '“I’m wrong about everything” comes from the same mind you’re doubting. Don’t give it a free pass.',
+        from: 'CBT',
+        more: [
+          'When “I’m always wrong” shows up, make it smaller and more exact. Write down the one thing that happened: “I missed the deadline,” “I said that badly.” Then ask what you’d call it if a friend had done it. If it really was a mistake, it’s one mistake, and you can deal with one.',
+          'Words like “everything” and “always” are a sign of all-or-nothing thinking, which is common when you’re low. You don’t have to swap it for “I’m always right.” CBT looks for a fairer, more specific version, because that’s easier to believe and gives you something you can act on.',
+        ],
+      },
+      {
         title: 'Act without waiting to feel ready.',
         verse: '2 Corinthians 12:9',
         body: 'Let the doubt come along. Do the small thing anyway, shaky and unsure.',
@@ -1619,6 +1628,16 @@ export const feelings: Feeling[] = [
         more: [
           'Pick one thing you’ve been holding back from because you don’t feel confident: sending a message, speaking up, trying something new. Notice the doubt, say “there’s the doubt,” and do the thing with it still there.',
           'ACT treats confidence as something you do, not a feeling you must have first. Waiting to feel confident usually means waiting a long time, because the feeling grows from experience. Acting with doubt is how that experience is made.',
+        ],
+      },
+      {
+        title: 'If you keep sabotaging yourself, ask what it’s protecting you from.',
+        body: 'Quitting early or pulling away can be a way to avoid failing or being hurt. It’s a pattern, not proof you’re broken.',
+        from: 'CBT',
+        link: HELP,
+        more: [
+          'Think of the last time. What happened just before, what did you do, and what did it spare you from feeling? Write one line for each. Then pick one small thing to do differently next time, like waiting ten minutes before you quit, cancel or send the message.',
+          'Avoiding something brings quick relief, and that relief is what keeps the pattern going, even when it costs you later. Seeing what sets it off gives you a place to step in. If sabotaging yourself includes hurting yourself, or thinking about not wanting to be here, please don’t work on it alone. Talk to someone now.',
         ],
       },
       {
