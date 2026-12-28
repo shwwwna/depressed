@@ -1432,6 +1432,15 @@ export const feelings: Feeling[] = [
         ],
       },
       {
+        title: 'Tell the dirt from the painting.',
+        verse: 'Ephesians 2:10',
+        body: 'A painting covered in dirt is still a painting. What you’ve done, or how you feel, can’t undo who made you.',
+        more: [
+          'Finish two sentences: “Something I regret is…” and “Something that’s still true of me is…” For the second, choose something small and real: you care, you tried, you’re here. If you can’t think of anything, write “God made me,” and leave it at that.',
+          'Genesis says people are made in God’s image. Christians have long said that sin can cover that image but can’t erase it. So when you fail, you’ve harmed something good. You haven’t revealed that you were rotten all along. What’s been dirtied can be cleaned.',
+        ],
+      },
+      {
         title: 'Remember how God handles the bruised.',
         body: 'He doesn’t snap what’s bent or put out what’s barely burning.',
         verse: 'Isaiah 42:3',
@@ -2243,7 +2252,9 @@ export type Item = { title: string; body: string; more: string[]; verse?: string
 // Planet Earth II link is on The Travel Edit, a BBC Studios channel. Awe: Monroy & Keltner, Perspect Psychol Sci 2023;
 // Bai et al., JPSP 2017 (small self). Good-day photos: Speer & Delgado, Nat Hum Behav 2017; Askelund et al., Nat Hum Behav 2019.
 // Laughter: Zhao et al., Complement Ther Clin Pract 2019 (meta-analysis, small trials). Every link was checked live on 2026-12-10; editorial playlists can be retired, so recheck now and then.
-// Items adapted from Sheena's own published notes (rest, habits, experiments, creating, self-talk) lean on:
+// Items adapted from Sheena's own published notes (rest, habits, experiments, creating, self-talk, body first,
+// emotions, suffering, sleep, starting, not rushing, replacing habits) lean on:
+// Torre & Lieberman, Emot Rev 2018 (putting feelings into words, review);
 // Kross et al., JPSP 2014 (own-name self-talk); Conner et al., J Posit Psychol 2018 (everyday creativity);
 // Milkman et al., Manage Sci 2014 (temptation bundling, effect faded over time); He et al., PLoS One 2020 (phone off
 // before bed, small trial); Lally et al., Eur J Soc Psychol 2010 (habits, about 66 days on average, 18 to an estimated 254).
@@ -2499,6 +2510,15 @@ export const library: Group[] = [
             ],
           },
           {
+            title: 'Put down “I should have more faith”',
+            verse: '2 Corinthians 12:9',
+            body: 'Being depressed isn’t proof that your faith is weak. You can beg God to take it away, and still trust him while it’s here.',
+            more: [
+              'Tell God plainly what you want: “Please take this away.” You don’t have to sound calm or grateful first. Then, if you can, add: “Stay with me while it’s here.” If the second part is too hard today, leave it at the first.',
+              'Paul asked three times for his “thorn” to be taken away, and it stayed. The answer he got was grace for living with it, not a complaint about his faith. Jesus suffered too. Getting help isn’t a lack of trust either: you can pray, see a doctor and take medicine, all in the same week.',
+            ],
+          },
+          {
             title: 'Let yourself rest',
             body: 'Rest isn’t laziness. Jesus told tired people to come away and rest.',
             verse: 'Mark 6:31',
@@ -2513,6 +2533,14 @@ export const library: Group[] = [
             more: [
               'Pick the closest one. Heavy: water, food, a short nap. Wired: slow breaths out, something warm, no more caffeine. Foggy: an hour without screens, one gentle thing at a time. Peopled-out: time alone, without apologising for it. Lonely: a short message, or sitting near someone. Sad: let yourself cry, or tell someone kind.',
               'Sleep doesn’t fix every kind of tired, which is why you can lie down for hours and get up no better. Naming what’s missing makes it easier to choose something that helps. If you’ve been exhausted for weeks whatever you do, tell a doctor. Depression can cause it, and so can things like anaemia or thyroid problems.',
+            ],
+          },
+          {
+            title: 'Not sure whether to rest or get up? Test it.',
+            body: 'Picture one small thing, like walking to the gate. If you feel neutral or a little curious, go. If everything tightens, lie down for ten minutes without your phone, then ask again.',
+            more: [
+              'Pick something real and small: the gate, the kitchen, a seat outside. Picture yourself doing it and notice what your body does. Go if it feels all right. If it doesn’t, rest for ten minutes and try the picture again. If the answer is still no, choose something smaller, like sitting up.',
+              'Rest helps until it doesn’t. If a few days of lying down have left you more anxious, or the quiet has filled up with the same thoughts, you may need a gentle nudge more than another nap. This is only a small guess, so you can change your mind afterwards. If the answer has been no for days, tell someone, and tell a doctor.',
             ],
           },
           {
@@ -2559,6 +2587,15 @@ export const library: Group[] = [
             more: [
               'Open a window wide and stand next to it for a minute, breathing slowly. Or step outside the door, onto a balcony or into a garden. Look at the sky, and at something far away. If it’s sunny, let it fall on your face.',
               'Daylight helps set your body clock, which shapes sleep, energy and mood. Outdoor light is far brighter than indoor light, even on dull days. Fresh air and a change of view also break up the sameness of a day indoors.',
+            ],
+          },
+          {
+            title: 'Check five basics before you judge your life',
+            body: 'Have you slept? Eaten? Had water? Moved a little? Seen daylight? Look after the first “no” before you believe what your mind is saying.',
+            links: [{ href: '/help/#lines', label: 'See who to call' }],
+            more: [
+              'Go down the list in order and stop at the first “no.” Do the smallest version of it: a banana, a glass of water, a stretch, a minute at the window, an early night. Then look at the big question again, or leave it until morning.',
+              'A tired, hungry brain doesn’t tell you it’s tired and hungry. It tells you that everything is pointless and everyone is annoyed with you. The basics won’t cure depression, but big conclusions are worth less late at night on an empty stomach. If you’re thinking about ending your life, don’t work through a list first. Call someone now.',
             ],
           },
           {
@@ -2665,6 +2702,15 @@ export const library: Group[] = [
             ],
           },
           {
+            title: 'Find a more exact word than “bad”',
+            body: 'Finish this sentence: “Right now I feel ____, because ____.” Lonely, ashamed, disappointed and overstimulated each need something different.',
+            from: 'DBT',
+            more: [
+              'Try a few words until one fits: sad, scared, resentful, guilty, bored, left out, worn out. More than one can be true. If you don’t know why, write “because I don’t know yet.” Then ask what that feeling might need: company, rest, an apology, a boundary.',
+              '“Bad” gives you nothing to work with. A more exact word gives you somewhere to start, and in studies, putting a feeling into words often took some of the heat out of it. The feeling is real and worth listening to, even when what it says about you isn’t true.',
+            ],
+          },
+          {
             title: 'Draw how it feels',
             body: 'If the feeling were a colour and a shape, what would it be? Put it on paper. It doesn’t need to look like anything.',
             from: 'art therapy',
@@ -2681,6 +2727,15 @@ export const library: Group[] = [
             more: [
               'Pick the thought that hurts most, like “I’m a failure.” Rate how much you believe it, from 0 to 100. Make two columns, evidence for and evidence against, and be as fair as a judge. Then write a balanced thought that fits all the evidence, like “I failed at this, and I’ve done other things well.” Rate the original thought again.',
               'This is a thought record, one of the main tools in CBT. Depression produces thoughts that feel true but leave out half the facts. Writing the evidence down, instead of arguing in your head, makes the fuller picture easier to see.',
+            ],
+          },
+          {
+            title: 'Answer with something you can believe',
+            body: 'Skip the cheerful slogans. Try “This is hard, and I can get through the next hour,” or “I’m upset, and this won’t last forever,” or “I can ask for help.”',
+            from: 'CBT',
+            more: [
+              'Listen for the words “always,” “never” and “I can’t stand this.” Write one calmer sentence that’s still true. You’re allowed to keep the part that hurts: “I hate this, and I’ve got through days like it before.” Save the one that works where you’ll see it on a bad day.',
+              'Forced positivity tends to bounce off, because part of you knows it isn’t true. A coping statement doesn’t pretend that things are fine. It only lets go of the claim that you can’t survive them, and that is usually the part doing the most harm.',
             ],
           },
           {
@@ -2973,6 +3028,22 @@ export const library: Group[] = [
             ],
           },
           {
+            title: 'Start anywhere but the beginning',
+            body: 'Write the last line, the title or the easy bit in the middle. Wash the one cup you like. The first step doesn’t have to be step one.',
+            more: [
+              'Look at the task and find the part you mind least. Do that part, badly if you like. For a message, write the goodbye first. For a messy room, start with whatever is nearest your hand. When you come back to the beginning, something is already there.',
+              'The beginning is often the hardest part, because it’s where you have to decide everything. Skipping it gets you moving with fewer decisions. By the time you return to it, you’re carrying on with something instead of starting it.',
+            ],
+          },
+          {
+            title: 'Cut today down to three things',
+            body: 'Or one. Write down what truly has to happen today, and let the rest wait. Eating counts as one.',
+            more: [
+              'Write everything down, then ask of each thing: “What happens if this waits until tomorrow?” Keep up to three that can’t. Move the rest to another page so they’re out of sight. Leave a gap between the ones you keep.',
+              'On a low day, a long list makes every task look equally urgent, and it’s easy to freeze and do none of them. A short list can be finished. Doing less on purpose is a plan for the energy you have today. It isn’t giving up.',
+            ],
+          },
+          {
             title: 'Do the opposite of what it tells you',
             body: 'If depression says stay in, go out for ten minutes. If it says cancel, go anyway and leave early if you need to. Acting against the feeling can slowly change it.',
             from: 'DBT',
@@ -3122,6 +3193,14 @@ export const library: Group[] = [
             ],
           },
           {
+            title: 'Take an hour for yourself before dark',
+            body: 'If you stay up late because night is the only time that’s yours, give yourself some of that time earlier in the day.',
+            more: [
+              'Choose what you’re really staying up for: quiet, a show, a hobby, talking to a friend. Put a small piece of it in the daytime or early evening, even twenty minutes, and treat it like an appointment. Then let the evening wind down the same way each night: dim the lights, wash, read a page, pray.',
+              'Staying up to get your own time back makes sense, but tomorrow pays for it, and short sleep makes low mood harder to carry. When the day already has something in it for you, there’s less to steal back at midnight. If you go to bed on time and still can’t sleep for weeks, talk to a doctor.',
+            ],
+          },
+          {
             title: 'Look after the basics',
             body: 'Treat any illness, eat regular meals, go easy on alcohol and caffeine, keep your sleep steady and move a little each day. A run-down body makes every feeling harder to handle.',
             from: 'DBT',
@@ -3136,6 +3215,14 @@ export const library: Group[] = [
             more: [
               'Choose the cue first: a meal, a doorway, brushing your teeth. Then make the new thing so small it’s hard to refuse: one stretch, one line of a psalm, one glass of water. Follow it with something you like, such as tea or a song. Add nothing else until it feels ordinary.',
               'Habits grow from a cue, a small action and a reward, not from willpower. In one study it took about 66 days on average for a habit to feel automatic, and for some people much longer, so slow is normal. Missing one day made little difference. If you miss more, just start again at the next cue.',
+            ],
+          },
+          {
+            title: 'Swap a habit instead of only fighting it',
+            body: 'Ask what the habit gives you: comfort, escape, company, something to do. Then set out one kinder thing that gives you a bit of the same.',
+            more: [
+              'Match the swap to the need. For stress: a walk, a shower, slow breaths. For escape: lying down with quiet music. For company: a message to one real person. For boredom: a puzzle or something to make. Leave it where the habit usually happens, and put the habit somewhere awkward to reach.',
+              'A habit that hurts you is usually doing a job, so taking it away leaves the need with nothing. Slipping back isn’t failure, and it can show you what set it off. Start again the same day if you can. If it feels out of your control, or it’s hurting you, get help early. If you drink heavily every day, ask a doctor before you stop, because stopping suddenly can be dangerous.',
             ],
           },
           {
